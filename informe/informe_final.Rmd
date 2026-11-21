@@ -50,9 +50,9 @@ knitr::opts_chunk$set(
 \textbf{Integrante} & \textbf{Código} \\
 \hline
 Pedraza Laboriano, Jonnathan Jesús  &   20231505  \\
-name         &  IDcode   \\
-name         &  IDcode   \\
-name         &  IDcode   \\
+Fuentes        &  IDcode   \\
+Castillo         &  IDcode   \\
+Ríos         &  IDcode   \\
 \hline
 \end{tabular}
 
@@ -81,60 +81,86 @@ name         &  IDcode   \\
 
 # Preámbulo
 
-csdssdss
+## Introducción y motivación
+<!-- Breve contexto sobre el rol de la distribución a priori en la inferencia bayesiana y por qué explorar alternativas más allá de las a priori conjugadas y de Jeffreys. -->
+
+## Objetivos del trabajo
+<!-- Objetivo general y objetivos específicos (teóricos y computacionales en R). -->
+
+---
 
 # Marco Teórico
 
-csdsdsdsdsd
+## Criterios y métricas de evaluación de una distribución a priori
+<!-- Sección clave para definir cómo juzgaremos si un método es "bueno" antes de presentarlos. -->
 
-## Método 1: [Nombre del Método]
+### Propiedades teóricas
+<!-- Propiedad (integrabilidad de la a priori y posterior), invarianza ante reparametrizaciones, comportamiento en las colas y tratabilidad analítica. -->
 
-### Fundamento teórico
+### Métricas de desempeño empírico (para simulación)
+<!-- Sesgo del estimador posterior, Error Cuadrático Medio (ECM/MSE), cobertura frecuentista de los intervalos de credibilidad y análisis de sensibilidad. -->
 
-### Escenarios de aplicación idónea
+## Métodos de construcción de distribuciones a priori
 
-### Pros y contras analíticos
+### Método 1: [Nombre del Método 1]
+#### Fundamento teórico
+#### Ventajas y limitaciones (Pros y contras analíticos)
+#### Escenarios de aplicación idónea
 
-## Método 2: [Nombre del Método]
+### Método 2: [Nombre del Método 2]
+#### Fundamento teórico
+#### Ventajas y limitaciones (Pros y contras analíticos)
+#### Escenarios de aplicación idónea
 
-### Fundamento teórico
+### Método 3: [Nombre del Método 3]
+#### Fundamento teórico
+#### Ventajas y limitaciones (Pros y contras analíticos)
+#### Escenarios de aplicación idónea
 
-### Escenarios de aplicación idónea
+### Método 4: [Nombre del Método 4]
+#### Fundamento teórico
+#### Ventajas y limitaciones (Pros y contras analíticos)
+#### Escenarios de aplicación idónea
 
-### Pros y contras analíticos
+## Cuadro comparativo de los métodos
+<!-- Tabla resumen contrastando los 4 métodos según su fundamento, supuestos requeridos, tratabilidad y escenarios ideales. -->
 
-## Método 3: [Nombre del Método]
+---
 
-### Fundamento teórico
+# Aplicaciones Prácticas en R
 
-### Escenarios de aplicación idónea
-
-### Pros y contras analíticos
-
-## Método 4: [Nombre del Método]
-
-### Fundamento teórico
-
-### Escenarios de aplicación idónea
-
-### Pros y contras analíticos
-
-# Aplicaciones Prácticas
+## Metodología de simulación y entorno computacional
+<!-- Descripción general del diseño de simulación en R (tamaños de muestra pequeños, medianos y grandes; paquetes o funciones base utilizadas; semilla aleatoria). -->
 
 ## Modelo de Bernoulli
+### Formulación teórica y deducción de las a priori
+### Implementación en R y resultados de simulación
+### Evaluación comparativa de los métodos
 
-## Modelo normal con varianza conocida.
+## Modelo Normal con varianza conocida
+### Formulación teórica y deducción de las a priori
+### Implementación en R y resultados de simulación
+### Evaluación comparativa de los métodos
 
-## Modelo exponencial
+## Modelo Exponencial
+### Formulación teórica y deducción de las a priori
+### Implementación en R y resultados de simulación
+### Evaluación comparativa de los métodos
 
-## Modelo de libre elección
+## Modelo de libre elección: [Nombre del Modelo]
+### Justificación de la elección y formulación teórica
+### Implementación en R y resultados de simulación
+### Evaluación comparativa de los métodos
 
+---
 
 # Cierre
 
-## Sintesís
+## Síntesis comparativa de resultados
+<!-- Discusión transversal: qué método funcionó mejor en cada modelo y cómo influyó el tamaño de muestra. -->
 
-## Conclusiones
+## Conclusiones y recomendaciones
+<!-- Hallazgos principales y guía práctica sobre qué método elegir según el problema estadístico. -->
 
 <!-- ═══════════════════════════ REFERENCIAS ═══════════════════════════════ -->
 
