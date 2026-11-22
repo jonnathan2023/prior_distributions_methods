@@ -91,28 +91,28 @@ Ríos         &  IDcode   \\
 
 # Marco Teórico
 
-## Criterios y métricas de evaluación de una distribución a priori
-<!-- Sección clave para definir cómo juzgaremos si un método es "bueno" antes de presentarlos. -->
-
 ### Propiedades teóricas
 <!-- Propiedad (integrabilidad de la a priori y posterior), invarianza ante reparametrizaciones, comportamiento en las colas y tratabilidad analítica. -->
+
+## Criterios y métricas de evaluación de una distribución a priori
+<!-- Sección clave para definir cómo juzgaremos si un método es "bueno" antes de presentarlos. -->
 
 ### Métricas de desempeño empírico (para simulación)
 <!-- Sesgo del estimador posterior, Error Cuadrático Medio (ECM/MSE), cobertura frecuentista de los intervalos de credibilidad y análisis de sensibilidad. -->
 
 ## Métodos de construcción de distribuciones a priori
 
-### Método 1: [Nombre del Método 1]
+### Método 1: Máxima entropía
 #### Fundamento teórico
 #### Ventajas y limitaciones (Pros y contras analíticos)
 #### Escenarios de aplicación idónea
 
-### Método 2: [Nombre del Método 2]
+### Método 2: A priori de potencia
 #### Fundamento teórico
 #### Ventajas y limitaciones (Pros y contras analíticos)
 #### Escenarios de aplicación idónea
 
-### Método 3: [Nombre del Método 3]
+### Método 3: Método de percentiles (iguales de percentiles)
 #### Fundamento teórico
 #### Ventajas y limitaciones (Pros y contras analíticos)
 #### Escenarios de aplicación idónea
@@ -147,7 +147,7 @@ Ríos         &  IDcode   \\
 ### Implementación en R y resultados de simulación
 ### Evaluación comparativa de los métodos
 
-## Modelo de libre elección: [Nombre del Modelo]
+## Modelo de libre elección: modelo Gamma
 ### Justificación de la elección y formulación teórica
 ### Implementación en R y resultados de simulación
 ### Evaluación comparativa de los métodos
