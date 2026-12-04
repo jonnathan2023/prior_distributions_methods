@@ -77,94 +77,152 @@ Ríos         &  IDcode   \\
 \listoffigures
 \newpage
 
-<!-- ═══════════════════════════════════ Contenido ══════════════════ -->
+<!-- ═══════════════════════════════════ CONTENIDO ═══════════════════════════════════ -->
 
-# Preámbulo
+# Introducción
 
 ## Introducción y motivación
-<!-- Breve contexto sobre el rol de la distribución a priori en la inferencia bayesiana y por qué explorar alternativas más allá de las a priori conjugadas y de Jeffreys. -->
+<!-- Contexto sobre el rol de la distribución a priori f(\theta) como representación de la incertidumbre inicial antes de observar los datos \underline{y}. Por qué ir más allá de las distribuciones a priori conjugadas y de la regla de Jeffreys cuando se requiere incorporar información experta puntual, datos históricos ponderados o reglas formales de mínima información en modelos multiparamétricos. -->
 
 ## Objetivos del trabajo
-<!-- Objetivo general y objetivos específicos (teóricos y computacionales en R). -->
+<!-- Objetivo general y objetivos específicos: desarrollar el fundamento teórico de 5 métodos de construcción de distribuciones a priori, clasificarlos, contrastarlos de forma teórica bajo propiedades rigurosas, ilustrar cada método mediante un ejercicio de aplicación en R y analizar los pros y contras -->
+
+## Alcance y estructura del documento
+<!-- Breve descripción de cómo se organiza el trabajo. La comparación entre métodos se realiza solo en el plano teórico; en la parte práctica cada ejercicio ilustra un único método. Los datos son simulados o supuestos, al igual que la información histórica y la de expertos, y se declaran como tales. -->
 
 ---
 
 # Marco Teórico
 
-### Propiedades teóricas
-<!-- Propiedad (integrabilidad de la a priori y posterior), invarianza ante reparametrizaciones, comportamiento en las colas y tratabilidad analítica. -->
+## Clasificación de las distribuciones a priori
+<!-- Se presenta ANTES de los métodos para poder referirse a ella al describir cada uno.
+     1. Según el contenido informativo:
+        - No informativas / objetivas (dejan que los datos "hablen por sí mismos"; ej. Jeffreys, vista en las Unidades 2 y 3; a priori de referencia).
+        - Débilmente informativas (restringen el soporte o la escala sin imponer creencias fuertes).
+        - Informativas / subjetivas (incorporan conocimiento experto o datos históricos).
 
-## Criterios y métricas de evaluación de una distribución a priori
-<!-- Sección clave para definir cómo juzgaremos si un método es "bueno" antes de presentarlos. -->
+## Criterios y propiedades para evaluar una distribución a priori
+<!-- Marco conceptual para determinar qué hace "buena" a una distribución a priori antes de estudiar cada método. Sustenta la contrastación teórica de los métodos. -->
 
-### Métricas de desempeño empírico (para simulación)
-<!-- Sesgo del estimador posterior, Error Cuadrático Medio (ECM/MSE), cobertura frecuentista de los intervalos de credibilidad y análisis de sensibilidad. -->
+### Propiedades teóricas fundamentales
+<!-- 1. Requerimiento de información externa
+     2. Propiedad matemática: integrabilidad de f(\theta) y garantía de que la constante de normalización k = [\int f(\underline{y}|\theta)f(\theta)d\theta]^{-1} sea finita (posterior propia), incluso si la a priori es impropia.
+     3. Invarianza ante reparametrizaciones
+     4. Robustez ante mala especificación y comportamiento en las colas.
+     5. Tratabilidad analítica 
+
+### Herramientas de análisis en las aplicaciones en R
+<!-- En cada aplicación, una vez construida la a priori y obtenida la posterior, se analizan los resultados con:
+     1. Análisis gráfico de actualización: contraste entre la densidad a priori f(\theta), la verosimilitud L(\theta|\underline{y}) y la posterior f(\theta|\underline{y}).
+     2. Estimación puntual bajo funciones de pérdida: Media posterior (pérdida cuadrática), Mediana posterior (pérdida valor absoluto) y Moda posterior (pérdida 0–1).
+     3. Cuantificación de incertidumbre: Intervalo de Credibilidad Central y de Máxima Densidad Posterior (HPD) al 95%.
+     4. Análisis de sensibilidad propio de cada método: impacto del tamaño muestral n (muestra pequeña vs. grande) o de hiperparámetros de control (como el factor de descuento a_0 en la a priori de potencia). No se compara entre métodos. -->
 
 ## Métodos de construcción de distribuciones a priori
+<!-- Cada método se desarrolla con la misma plantilla: fundamento, clasificación, evaluación de propiedades y escenarios idóneos. La contrastación entre métodos se concentra en el cuadro comparativo teórico. -->
 
-### Método 1: Máxima entropía
+### Método 1: Máxima entropía (MaxEnt)
 #### Fundamento teórico
-#### Ventajas y limitaciones (Pros y contras analíticos)
+<!-- Maximización de la entropía de Shannon H(f) = -\int f(\theta)\log f(\theta)d\theta sujeta a restricciones de información conocida (soporte, media o varianza). -->
+#### Clasificación del método
+<!-- Método formal que construye la forma de la a priori. No informativa si solo se restringe el soporte (uniforme); débilmente informativa o informativa cuando se fijan media y/o varianza. Origen: restricciones mínimas conocidas. -->
+#### Evaluación de propiedades (ventajas y limitaciones)
+<!-- Incluir: no es invariante ante reparametrizaciones; depende de la medida de referencia; con restricciones adecuadas suele producir familias conocidas (ej. normal, exponencial). -->
 #### Escenarios de aplicación idónea
 
-### Método 2: A priori de potencia
+### Método 2: A priori de referencia (Reference Priors - Bernardo)
 #### Fundamento teórico
-#### Ventajas y limitaciones (Pros y contras analíticos)
+<!-- Maximización de la divergencia esperada de Kullback-Leibler (información mutua) entre f(\theta) y f(\theta|\underline{y}). Relación directa con la regla de Jeffreys en modelos uniparamétricos y su superioridad frente a Jeffreys multivariada en presencia de parámetros de ruido (nuisance parameters, Unidad 3). -->
+#### Clasificación del método
+<!-- Método formal, no informativo / objetivo. Construye la forma de la a priori sin información externa; suele ser impropia, por lo que se debe verificar que la posterior sea propia. Depende del orden de importancia de los parámetros (parámetro de interés vs. de ruido). -->
+#### Evaluación de propiedades (ventajas y limitaciones)
 #### Escenarios de aplicación idónea
 
-### Método 3: Método de percentiles (iguales de percentiles)
+### Método 3: A priori de potencia (Power Priors)
 #### Fundamento teórico
-#### Ventajas y limitaciones (Pros y contras analíticos)
+<!-- Incorporación de información histórica \underline{y}_0 mediante f(\theta|\underline{y}_0, a_0) \propto [L(\theta|\underline{y}_0)]^{a_0} f_0(\theta), donde a_0 \in [0, 1] controla el peso de los datos previos. -->
+#### Clasificación del método
+<!-- Informativa, basada en datos históricos. Construye la a priori a partir de la verosimilitud de datos previos; a_0 = 0 la reduce a la a priori inicial f_0 y a_0 = 1 equivale a combinar completamente ambos conjuntos de datos. -->
+#### Evaluación de propiedades (ventajas y limitaciones)
 #### Escenarios de aplicación idónea
 
-### Método 4: [Nombre del Método 4]
+### Método 4: Método de cuantiles / percentiles (Quantile Matching)
 #### Fundamento teórico
-#### Ventajas y limitaciones (Pros y contras analíticos)
+<!-- Traducción de creencias subjetivas de expertos (Unidad 1) mediante la igualación de cuantiles teóricos de f(\theta) a percentiles elicitados (ej. mediana y percentil 90). -->
+#### Clasificación del método
+<!-- Informativa / subjetiva, basada en elicitación de expertos. No construye la forma de la a priori: calibra los hiperparámetros de una familia previamente elegida (ej. Beta). -->
+#### Evaluación de propiedades (ventajas y limitaciones)
 #### Escenarios de aplicación idónea
 
-## Cuadro comparativo de los métodos
-<!-- Tabla resumen contrastando los 4 métodos según su fundamento, supuestos requeridos, tratabilidad y escenarios ideales. -->
+### Método 5: Emparejamiento de momentos (Moment Matching)
+#### Fundamento teórico
+<!-- Determinación de hiperparámetros igualando los momentos teóricos de la a priori (\mathbb{E}(\theta) y \text{Var}(\theta)) a valores objetivo establecidos previamente. -->
+#### Clasificación del método
+<!-- Informativa / subjetiva, basada en elicitación de expertos o resúmenes históricos. Al igual que cuantiles, calibra hiperparámetros de una familia elegida de antemano. -->
+#### Evaluación de propiedades (ventajas y limitaciones)
+#### Escenarios de aplicación idónea
+
+## Cuadro comparativo teórico de los métodos
+<!-- Tabla resumen que contrasta los 5 métodos únicamente en el plano teórico, según: clasificación (no informativa / débilmente informativa / informativa), origen de la información (regla formal, datos históricos, expertos), naturaleza (construye la forma vs. calibra hiperparámetros), enfoque (objetivo/subjetivo), propiedad matemática (propia/impropia), invarianza, tratabilidad (conjugada vs. no conjugada) y escenarios ideales. -->
 
 ---
 
 # Aplicaciones Prácticas en R
 
-## Metodología de simulación y entorno computacional
-<!-- Descripción general del diseño de simulación en R (tamaños de muestra pequeños, medianos y grandes; paquetes o funciones base utilizadas; semilla aleatoria). -->
+## Metodología computacional y entorno en R
+<!-- Diseño general: cada modelo se plantea como un ejercicio que ilustra UN método (no se comparan métodos entre sí). Se simulan datos sintéticos con parámetro verdadero \theta conocido (fijando set.seed), se evalúa en muestra pequeña vs. grande, se calcula la constante de normalización k mediante integrate() para a priori no conjugadas, y se usa el Método de Monte Carlo o Muestreo de Rechazo (con función envolvente g(\theta)) cuando la posterior no tiene forma analítica cerrada (Unidad 6). Luego se simulan valores de la posterior y de la predictiva posterior para analizar los resultados. La información previa (percentiles, momentos, datos históricos) es supuesta y se declara como tal. -->
 
-## Modelo de Bernoulli
-### Formulación teórica y deducción de las a priori
-### Implementación en R y resultados de simulación
-### Evaluación comparativa de los métodos
+## Modelo 1: Modelo de Bernoulli — y|\theta \sim \mathcal{B}(\theta)
+<!-- Sugerencia: Aplicar Método de Cuantiles (ajustando una a priori Beta a partir de percentiles de un experto). -->
+### Planteamiento del ejercicio y deducción de la a priori f(\theta)
+### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
+<!-- Gráfico f(\theta) vs L(\theta|\underline{y}) vs f(\theta|\underline{y}); estimadores puntuales (media, mediana, moda); intervalos central y HPD al 95%; distribución predictiva posterior para \tilde{y}. -->
+### Simulación de valores y análisis de resultados (n pequeño vs. grande)
+<!-- Simulación de \theta|\underline{y} y de \tilde{y}|\underline{y}; verificación contra valores exactos; influencia de la a priori según n; propiedades del método observadas en el ejercicio. -->
 
-## Modelo Normal con varianza conocida
-### Formulación teórica y deducción de las a priori
-### Implementación en R y resultados de simulación
-### Evaluación comparativa de los métodos
+## Modelo 2: Modelo Normal con varianza conocida — y|\theta \sim \mathcal{N}(\theta, \sigma^2)
+<!-- Sugerencia: Aplicar Máxima Entropía (demostrando cómo fijar media y varianza en \mathbb{R} produce f(\theta) \sim \mathcal{N}(\mu_0, \tau_0^2)). -->
+### Planteamiento del ejercicio y deducción de la a priori f(\theta)
+### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
+<!-- Gráfico de actualización; estimadores bajo pérdida cuadrática/absoluta/0-1; intervalos al 95%; predicción de \tilde{y}|\underline{y}. -->
+### Simulación de valores y análisis de resultados (n pequeño vs. grande)
 
-## Modelo Exponencial
-### Formulación teórica y deducción de las a priori
-### Implementación en R y resultados de simulación
-### Evaluación comparativa de los métodos
+## Modelo 3: Modelo Exponencial — f(y|\theta) = \theta \exp\{-\theta y\}
+<!-- Sugerencia: Aplicar Emparejamiento de Momentos (ajustando hiperparámetros de una a priori Gamma a partir de un tiempo medio y varianza esperados). -->
+### Planteamiento del ejercicio y deducción de la a priori f(\theta)
+### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
+### Simulación de valores y análisis de resultados (n pequeño vs. grande)
 
-## Modelo de libre elección: modelo Gamma
-### Justificación de la elección y formulación teórica
-### Implementación en R y resultados de simulación
-### Evaluación comparativa de los métodos
+## Modelo 4: Modelo de Poisson — y|\theta \sim \mathcal{P}(\theta)
+<!-- Sugerencia: Aplicar A priori de Potencia incorporando una muestra histórica \underline{y}_0 y evaluando la sensibilidad ante distintos valores de a_0 (ej. a_0 = 0.2 vs. a_0 = 0.8). Con f_0 Gamma la a priori resultante es conjugada: Gamma(\alpha_0 + a_0 \sum y_{0i}, \beta_0 + a_0 n_0). -->
+### Justificación del modelo y planteamiento del ejercicio con la a priori f(\theta|\underline{y}_0, a_0)
+### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
+### Simulación de valores y análisis de resultados según el parámetro a_0
+
+## Modelo 5: Modelo Gamma — y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)
+<!-- Justificación: Modelo multiparamétrico (Unidad 3) con parámetros de ruido, ideal para ilustrar la A priori de Referencia (Bernardo) y mencionar su diferencia con Jeffreys multivariada. La a priori de referencia depende del orden de los parámetros (cuál es el de interés), por lo que debe declararse; al ser posiblemente impropia, verificar que la posterior sea propia.
+     Como la posterior no es conjugada, se aplica integración numérica / muestreo de rechazo . Estrategia sugerida: condicionar en \alpha; dado \alpha, la posterior de \beta tiene forma Gamma (confirmar con la a priori obtenida), de modo que la marginal de \alpha se reduce a una integral unidimensional o a muestreo de rechazo en una sola dimensión. -->
+### Justificación del modelo multiparamétrico y deducción de la a priori de referencia
+### Implementación computacional en R e inferencia marginal
+### Simulación de valores y análisis de resultados
+<!-- Simulación de (\alpha, \beta)|\underline{y} (primero \alpha de su marginal y luego \beta|\alpha); estimadores e intervalos marginales; propiedades del método observadas en el ejercicio. -->
 
 ---
 
 # Cierre
 
-## Síntesis comparativa de resultados
-<!-- Discusión transversal: qué método funcionó mejor en cada modelo y cómo influyó el tamaño de muestra. -->
+## Síntesis de los resultados
+<!-- Resumen de lo observado en cada ejercicio de forma independiente: qué aportó la a priori construida con el método, cómo influyó el tamaño de muestra n (o a_0) en la posterior y qué requerimientos computacionales hubo. Sin comparar métodos entre sí a partir de los resultados numéricos. -->
 
 ## Conclusiones y recomendaciones
-<!-- Hallazgos principales y guía práctica sobre qué método elegir según el problema estadístico. -->
+<!-- Hallazgos principales y guía práctica, basada en la clasificación y en el cuadro comparativo teórico, para elegir entre los 5 métodos según la disponibilidad de información previa, existencia de datos históricos o presencia de parámetros de ruido. -->
+
+## Limitaciones del estudio
+<!-- Datos simulados o supuestos, un solo ejercicio por método, información de expertos e históricos supuesta, y dependencia de la parametrización en algunos métodos (ej. MaxEnt). -->
 
 <!-- ═══════════════════════════ REFERENCIAS ═══════════════════════════════ -->
 
-# Fuentes/Referencias Bibliográficas
+# Fuentes y Referencias Bibliográficas
 
 
 \setlength{\parindent}{0em}
