@@ -2,14 +2,15 @@
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
 
+% ── Matemática (sin bm para evitar conflicto con unicode-math en XeLaTeX) ─────
+\usepackage{amsmath}
+\usepackage{amssymb}
 
 % ── Idioma ────────────────────────────────────────────────────────────────────
 \usepackage[spanish,es-nodecimaldot]{babel}
 
-% ── Imágenes ──────────────────────────────────────────────────────────────────
+% ── Imágenes y control de flotantes ───────────────────────────────────────────
 \usepackage{graphicx}
-
-% ── Float control (H specifier) ───────────────────────────────────────────────
 \usepackage{float}
 
 % ── Tablas ────────────────────────────────────────────────────────────────────
@@ -18,11 +19,19 @@
 \usepackage{array}
 \usepackage{multirow}
 
-% ── Hipervínculos ─────────────────────────────────────────────────────────────
-\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+% ── Hipervínculos (evita Option clash con el hyperref interno de Pandoc) ──────
+\AtBeginDocument{
+  \hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+  }
+}
 
 % ── Encabezado y pie de página ────────────────────────────────────────────────
 \usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\textit{Distribuciones a priori}}
