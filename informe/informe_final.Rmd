@@ -39,7 +39,7 @@ knitr::opts_chunk$set(
 \vspace{0.8cm}
 
 {\large\bfseries Trabajo de investigación:\\[0.15cm]
- Métodos para hallar la distribución a priori}
+ Métodos para determinar la distribución a priori}
 
 \vspace{1.0cm}
 {\normalsize\bfseries Grupo 1:}
@@ -61,7 +61,7 @@ Ríos         &  IDcode   \\
 \textbf{Curso:} Estadística Bayesiana
 
 \vspace{0.3cm}
-\textbf{Docente:} Carlos López de Castilla Vasquéz
+\textbf{Docente:} Carlos López de Castilla Vásquez
 }
 
 \vfill
@@ -71,9 +71,17 @@ Ríos         &  IDcode   \\
 }
 \end{titlepage}
 \newpage
+
 <!-- ═══════════════════════════════════ Listas de índices ══════════════════ -->
+
+\setcounter{tocdepth}{6}
+
 \tableofcontents
+\newpage
+
 \listoftables
+\newpage
+
 \listoffigures
 \newpage
 
@@ -83,11 +91,11 @@ Ríos         &  IDcode   \\
 
 ## Introducción y motivación
 
-La inferencia bayesiana proporciona un marco unificado para cuantificar la incertidumbre a través de la teoría de la probabilidad. A diferencia de la estadística clásica —donde el parámetro poblacional $\theta$ se concibe como una constante fija desconocida—, el paradigma bayesiano modela a $\theta$ (o al vector de parámetros $\bm{\theta}$ en modelos multiparamétricos) como una variable aleatoria cuya incertidumbre inicial, previa a la observación de la muestra $\underline{y} = (y_1, \dots, y_n)$, se expresa mediante la distribución *a priori* $f(\theta)$ (López de Castilla Vásquez, 2026; Robert, 2007). De acuerdo con Gelman et al. (2014), el proceso de análisis bayesiano de datos se articula en tres etapas: (i) plantear un modelo probabilístico completo para todas las cantidades observables y no observables; (ii) condicionar en la muestra observada $\underline{y}$ mediante el Teorema de Bayes para obtener e interpretar la distribución posterior $f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)$ —así como la distribución predictiva posterior $f(\tilde{y}|\underline{y}) = \int f(\tilde{y}|\theta)\,f(\theta|\underline{y})\,d\theta$ para nuevas observaciones $\tilde{y}$—; y (iii) evaluar el ajuste del modelo y la sensibilidad de las conclusiones ante los supuestos formulados.
+La inferencia bayesiana da un marco unificado para cuantificar la incertidumbre a través de la teoría de la probabilidad. En contraste con la estadística clásica —donde el parámetro poblacional $\theta$ se concibe como una constante fija desconocida—, el paradigma bayesiano trata a $\theta$ (o al vector de parámetros $\boldsymbol{\theta}$ en modelos multiparamétricos) como una variable aleatoria con una incertidumbre inicial, que va antes de la observación de la muestra $\underline{y} = (y_1, \dots, y_n)$, se expresa mediante la distribución *a priori* $f(\theta)$ (López de Castilla Vásquez, 2026). De acuerdo con Gelman et al. (2014), el proceso de análisis bayesiano de datos se da en tres etapas: (i) plantear un modelo probabilístico completo para todas las cantidades observables y no observables; (ii) condicionar en la muestra observada $\underline{y}$ mediante el Teorema de Bayes para obtener e interpretar la distribución posterior $f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)$ —así como la distribución predictiva posterior $f(\tilde{y}|\underline{y}) = \int f(\tilde{y}|\theta)\,f(\theta|\underline{y})\,d\theta$ para nuevas observaciones $\tilde{y}$—; y (iii) evaluar el ajuste del modelo y la sensibilidad de las conclusiones ante los supuestos formulados.
 
-En este proceso, la distribución *a priori* $f(\theta)$ cumple un papel central: sintetiza la información disponible (o la falta de ella) antes de observar los datos y, al combinarse con la función de verosimilitud $L(\theta|\underline{y}) = f(\underline{y}|\theta)$, da lugar a una distribución posterior que opera como un compromiso ponderado entre la información previa y la evidencia muestral (Gelman et al., 2014; López de Castilla Vásquez, 2026; Robert, 2007). Sin embargo, como señala Robert (2007), elegir $f(\theta)$ constituye el paso más crítico y debatido del análisis bayesiano, pues rara vez la información disponible especifica de forma única una densidad exacta y una elección poco rigurosa puede condicionar fuertemente las inferencias, en especial cuando el tamaño muestral $n$ es pequeño (Kass & Wasserman, 1996).
+En este proceso, la distribución *a priori* $f(\theta)$ cumple un papel importante: sintetiza la información disponible (o la falta de ella) antes de observar los datos y, al combinarse con la función de verosimilitud $L(\theta|\underline{y}) = f(\underline{y}|\theta)$, da lugar a una distribución posterior que opera como un compromiso ponderado entre la información previa y la evidencia muestral (Gelman et al., 2014; López de Castilla Vásquez, 2026; Robert, 2007). Sin embargo, como señala Robert (2007), elegir $f(\theta)$ constituye el paso más crítico y debatido del análisis bayesiano, pues rara vez la información disponible especifica de forma única una densidad exacta y una elección poco rigurosa puede condicionar fuertemente las inferencias, en especial cuando el tamaño muestral $n$ es pequeño (Kass & Wasserman, 1996).
 
-Ante la dificultad de elicitar creencias subjetivas en todo contexto aplicado, se han desarrollado métodos sistemáticos y formales para construir distribuciones *a priori* (Kass & Wasserman, 1996). Entre los enfoques no informativos, destaca la **regla de Jeffreys**, que construye $f(\theta)$ directamente a partir de la información esperada de Fisher mediante $f(\theta) \propto [J(\theta)]^{1/2}$ en modelos uniparamétricos y $f(\bm{\theta}) \propto |\det(J(\bm{\theta}))|^{1/2}$ en modelos multiparamétricos (Gelman et al., 2014; Kass & Wasserman, 1996; López de Castilla Vásquez, 2026). Su relevancia reside en que garantiza invarianza ante reparametrizaciones uno a uno —evitando las inconsistencias de asignar densidades planas arbitrarias—, por lo que Kass y Wasserman (1996) la consideran el estándar de referencia por defecto en escenarios con muestras grandes. No obstante, limitarse exclusivamente a la regla de Jeffreys o a las familias conjugadas estándar resulta insuficiente frente a múltiples problemas reales: la conjugación ofrece tratabilidad analítica, pero no define por sí sola cómo traducir información experta puntual ni cómo ponderar datos históricos $\underline{y}_0$; a su vez, la regla multivariada de Jeffreys puede producir inferencias marginales inadecuadas en presencia de parámetros de ruido (*nuisance parameters*), depende del diseño muestral y exige verificar que la posterior sea propia cuando $f(\bm{\theta})$ es impropia (Gelman et al., 2014; Kass & Wasserman, 1996; Robert, 2007).
+Ante la dificultad de elicitar creencias subjetivas en todo contexto aplicado, se han desarrollado métodos sistemáticos y formales para construir distribuciones *a priori* (Kass & Wasserman, 1996). Entre los enfoques no informativos, destaca la **regla de Jeffreys**, que construye $f(\theta)$ directamente a partir de la información esperada de Fisher mediante $f(\theta) \propto [J(\theta)]^{1/2}$ en modelos uniparamétricos y $f(\boldsymbol{\theta}) \propto |\det(J(\boldsymbol{\theta}))|^{1/2}$ en modelos multiparamétricos (López de Castilla Vásquez, 2026). Su relevancia reside en que garantiza invarianza ante reparametrizaciones uno a uno —evitando las inconsistencias de asignar densidades planas arbitrarias—, por lo que Kass y Wasserman (1996) la consideran el estándar de referencia por defecto en escenarios con muestras grandes. No obstante, limitarse exclusivamente a la regla de Jeffreys o a las familias conjugadas estándar resulta insuficiente frente a múltiples problemas reales: la conjugación ofrece tratabilidad analítica, pero no define por sí sola cómo traducir información experta puntual ni cómo ponderar datos históricos $\underline{y}_0$; a su vez, la regla multivariada de Jeffreys puede producir inferencias marginales inadecuadas en presencia de parámetros de ruido (*nuisance parameters*), depende del diseño muestral y exige verificar que la posterior sea propia cuando $f(\boldsymbol{\theta})$ es impropia (Gelman et al., 2014; Kass & Wasserman, 1996; Robert, 2007).
 
 La literatura bayesiana dispone de una gran variedad de técnicas para construir distribuciones *a priori* más allá de las conjugadas y de Jeffreys. Además de los métodos que se estudiarán en detalle en este trabajo, existen otras propuestas relevantes documentadas en la literatura, entre ellas el principio de razón insuficiente de Laplace, las distribuciones invariantes basadas en medidas de Haar izquierda y derecha, las verosimilitudes trasladadas por los datos, las *a priori* de emparejamiento de cobertura frecuentista (*coverage matching priors*), las *a priori* de máxima información de datos (*MDIP*) de Zellner y la *a priori* universal de Rissanen basada en teoría de codificación (Kass & Wasserman, 1996). A estas se suman las distribuciones *a priori* débilmente informativas y los modelos jerárquicos (Gelman et al., 2014; Robert, 2007), así como las mixturas de distribuciones conjugadas empleadas para representar creencias iniciales multimodales (López de Castilla Vásquez, 2026; Robert, 2007).
 
@@ -102,149 +110,317 @@ Desarrollar el fundamento teórico, clasificar y contrastar bajo propiedades rig
 **Objetivos específicos**
 
 1. Desarrollar el fundamento teórico de cinco métodos de construcción de distribuciones *a priori*: Máxima Entropía (MaxEnt), A priori de Referencia (Bernardo), A priori de Potencia (*Power Priors*), Método de Cuantiles (*Quantile Matching*) y Emparejamiento de Momentos (*Moment Matching*).
-2. Clasificar cada método según su contenido informativo (no informativo, débilmente informativo o informativo), el origen de la información previa y su naturaleza constructiva (construcción de la forma funcional frente a calibración de hiperparámetros).
-3. Contrastar teóricamente los cinco métodos bajo propiedades matemáticas y estadísticas rigurosas: requerimiento de información externa, propiedad matemática de $f(\theta)$ y existencia de una posterior propia, invarianza ante reparametrizaciones, robustez ante mala especificación y tratabilidad analítica.
-4. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Poisson $\mathcal{P}(\theta)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$, distribución predictiva posterior $f(\tilde{y}|\underline{y})$ y análisis de sensibilidad.
-5. Analizar las ventajas, limitaciones y escenarios idóneos de cada método como criterio práctico para la especificación de distribuciones *a priori*.
+2. Contrastar teóricamente los cinco métodos bajo propiedades matemáticas y estadísticas rigurosas: requerimiento de información externa, propiedad matemática de $f(\theta)$ y existencia de una posterior propia, invarianza ante reparametrizaciones, robustez ante mala especificación y tratabilidad analítica.
+3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Poisson $\mathcal{P}(\theta)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$, distribución predictiva posterior $f(\tilde{y}|\underline{y})$ y análisis de sensibilidad.
+4. Analizar las ventajas, limitaciones y escenarios idóneos de cada método como criterio práctico para la especificación de distribuciones *a priori*.
 
 ## Alcance y estructura del documento
 
 El documento se organiza en tres secciones principales, complementadas por las fuentes bibliográficas y los anexos:
 
-* **Marco Teórico:** presenta la clasificación general de las distribuciones *a priori* y los criterios teóricos e inferenciales para evaluarlas; desarrolla luego los cinco métodos bajo una misma estructura (fundamento, clasificación, evaluación de propiedades y escenarios idóneos) y concluye con un cuadro comparativo teórico.
-* **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con cuantiles, Normal con varianza conocida mediante Máxima Entropía, Exponencial con emparejamiento de momentos, Poisson con *a priori* de potencia y Gamma multiparamétrico con *a priori* de referencia.
-* **Cierre:** sintetiza de forma independiente los hallazgos de cada aplicación, formula conclusiones y recomendaciones basadas en el contraste teórico, y expone las limitaciones del estudio.
+- **Marco Teórico:** presenta la clasificación general de las distribuciones *a priori* y los criterios teóricos e inferenciales para evaluarlas; desarrolla luego los cinco métodos bajo una misma estructura (fundamento, clasificación, evaluación de propiedades y escenarios idóneos) y concluye con un cuadro comparativo teórico.
+- **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con cuantiles, Normal con varianza conocida mediante Máxima Entropía, Exponencial con emparejamiento de momentos, Poisson con *a priori* de potencia y Gamma multiparamétrico con *a priori* de referencia.
+- **Cierre:** sintetiza de forma independiente los hallazgos de cada aplicación, formula conclusiones y recomendaciones basadas en el contraste teórico, y expone las limitaciones del informe.
 
-Respecto al alcance, la comparación entre los cinco métodos se efectúa **únicamente en el plano teórico**; en la parte práctica, cada ejercicio ilustra un solo método para evaluar su comportamiento frente a cambios en el tamaño muestral $n$ (muestra pequeña frente a grande) o en hiperparámetros de control como el factor de descuento $a_0$, sin comparar métodos entre sí a partir de resultados numéricos. Asimismo, todos los conjuntos de datos muestrales $\underline{y}$, los datos históricos $\underline{y}_0$ y la información de expertos (percentiles y momentos objetivo) son **simulados o supuestos**, y se declaran explícitamente como tales en cada aplicación.
+Yendo con el alcance, la comparación entre los cinco métodos se efectúa **únicamente en el plano teórico**; en la parte práctica, cada aplicación ilustra un solo método para evaluar su comportamiento frente a cambios en el tamaño muestral $n$ (muestra pequeña frente a grande) o en hiperparámetros de control como el factor de descuento $a_0$ que ya se verá luego, sin comparar métodos entre sí a partir de resultados numéricos. Asimismo, todos los conjuntos de datos muestrales $\underline{y}$, los datos históricos $\underline{y}_0$ y la información de expertos (percentiles y momentos objetivo) son **simulados o supuestos**, y se declaran explícitamente como tales en cada aplicación.
 
----
 
 # Marco Teórico
 
 ## Clasificación de las distribuciones a priori
-<!-- Se presenta ANTES de los métodos para poder referirse a ella al describir cada uno.
-     1. Según el contenido informativo:
-        - No informativas / objetivas (dejan que los datos "hablen por sí mismos"; ej. Jeffreys, vista en las Unidades 2 y 3; a priori de referencia).
-        - Débilmente informativas (restringen el soporte o la escala sin imponer creencias fuertes).
-        - Informativas / subjetivas (incorporan conocimiento experto o datos históricos).
+
+Antes de estudiar métodos específicos para construir una distribución *a priori* $f(\theta)$, resulta necesario establecer un marco taxonómico que permita categorizar cada propuesta de manera rigurosa. En la práctica bayesiana, las distribuciones *a priori* se distinguen principalmente según su **contenido informativo**, aunque al analizar métodos de construcción conviene complementar esta tipología con el **origen de la información previa** y la **naturaleza constructiva** del procedimiento (Gelman et al., 2014; Kass & Wasserman, 1996; Robert, 2007).
+
+**1. Según el contenido informativo**
+
+- **Distribuciones *a priori* no informativas (u objetivas):** buscan que la distribución posterior $f(\theta|\underline{y})$ esté dominada por la función de verosimilitud $L(\theta|\underline{y})$, bajo la idea intuitiva de «dejar que los datos hablen por sí mismos» cuando no se dispone de información sustantiva previa o no se desea incorporarla (Gelman et al., 2014). En la literatura contemporánea, estas distribuciones no se conciben como una representación absoluta de ignorancia, sino como estándares de referencia adoptados por convención (Kass & Wasserman, 1996; Robert, 2007). Un ejemplo central es la regla de Jeffreys, $f(\theta) \propto [J(\theta)]^{1/2}$ —que en el modelo Bernoulli $\mathcal{B}(\theta)$ conduce a $\mathcal{BE}(1/2, 1/2)$ y, bajo independencia entre localización y escala en el modelo Normal multiparamétrico, a $f(\mu, \sigma^2) \propto \sigma^{-2}$ (López de Castilla Vásquez, 2026)—, así como las *a priori* de referencia de Bernardo (Kass & Wasserman, 1996). Con frecuencia estas especificaciones resultan impropias ($\int f(\theta)\,d\theta = \infty$), lo cual exige verificar que la posterior obtenida sea propia (Gelman et al., 2014; Robert, 2007).
+- **Distribuciones *a priori* débilmente informativas:** son distribuciones propias diseñadas deliberadamente para aportar menos información que el conocimiento real disponible, pero suficiente para regularizar la posterior y restringir el parámetro $\theta$ a escalas o soportes físicamente plausibles sin imponer creencias rígidas (Gelman et al., 2014). De acuerdo con Gelman et al. (2014), pueden construirse desde dos direcciones: partiendo de una *a priori* no informativa y añadiendo restricciones mínimas de escala, o bien ensanchando una *a priori* informativa para reflejar incertidumbre sobre su aplicabilidad al estudio actual (por ejemplo, especificar $\theta \sim \mathcal{N}(0, A^2)$ con un valor contextualmente grande de $A$).
+- **Distribuciones *a priori* informativas (o subjetivas):** incorporan explícitamente conocimiento previo sobre $\theta$, el cual admite dos interpretaciones principales: una *interpretación poblacional*, cuando $\theta$ se concibe como extraído de una población de parámetros respaldada por estudios previos o datos históricos $\underline{y}_0$, y una *interpretación subjetiva de estado de conocimiento*, cuando $f(\theta)$ traduce el juicio cuantificado de expertos (Gelman et al., 2014; Robert, 2007). En muestras pequeñas ejercen una influencia visible sobre la posterior —que actúa como un compromiso entre la información previa y la muestra $\underline{y}$—, mientras que conforme aumenta el tamaño muestral $n$, el peso de la verosimilitud tiende a dominar (Gelman et al., 2014; López de Castilla Vásquez, 2026). Dentro de este grupo se ubican las *a priori* calibradas mediante momentos o cuantiles, las mixturas de distribuciones conjugadas empleadas para creencias multimodales (López de Castilla Vásquez, 2026) y las *a priori* basadas en datos históricos ponderados.
+
+**2. Ejes complementarios de clasificación**
+
+Para caracterizar con mayor precisión los cinco métodos abordados en este trabajo, el nivel de contenido informativo se complementa con dos criterios operativos:
+
+- **Según el origen de la información previa:** se distinguen métodos basados en *reglas formales* derivadas de la distribución fundamental $f(y|\theta)$ o de principios de teoría de la información (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017), métodos sustentados en *datos históricos* $\underline{y}_0$ y métodos basados en *elicitación subjetiva de expertos* (Gelman et al., 2014; Robert, 2007).
+- **Según la naturaleza constructiva:** algunos métodos *construyen la forma funcional* de $f(\theta)$ a partir de un principio de optimización o de la verosimilitud previa (como Máxima Entropía, *a priori* de referencia y *a priori* de potencia), mientras que otros *calibran los hiperparámetros* de una familia paramétrica elegida de antemano (como el método de cuantiles y el emparejamiento de momentos) (Gelman et al., 2014; Muñoz-Cobo et al., 2017; Robert, 2007).
+
+Finalmente, conviene aclarar que la **conjugación** —propiedad por la cual $f(\theta)$ y $f(\theta|\underline{y})$ pertenecen a la misma familia paramétrica, como $\mathcal{BE}(\alpha, \beta)$ para $\mathcal{B}(\theta)$ o $\mathcal{G}(\alpha, \beta)$ para $\mathcal{P}(\theta)$ y $\mathcal{E}(\theta)$— no constituye un nivel de contenido informativo en sí mismo, sino una característica de conveniencia analítica, pues una misma familia conjugada puede configurarse de manera informativa, débilmente informativa o, en el límite, no informativa (Gelman et al., 2014; Robert, 2007).
 
 ## Criterios y propiedades para evaluar una distribución a priori
-<!-- Marco conceptual para determinar qué hace "buena" a una distribución a priori antes de estudiar cada método. Sustenta la contrastación teórica de los métodos. -->
+
+Dado que no existe una única distribución *a priori* universalmente óptima para todo problema estadístico, evaluar y contrastar distintos métodos de construcción exige definir previamente un conjunto de criterios teóricos rigurosos (Kass & Wasserman, 1996; Robert, 2007). Estos criterios permiten juzgar tanto la solidez matemática de la densidad $f(\theta)$ resultante como su comportamiento inferencial al combinarse con la verosimilitud $L(\theta|\underline{y})$, y sustentan la comparación teórica de los cinco métodos que se desarrollan a continuación.
 
 ### Propiedades teóricas fundamentales
-<!-- 1. Requerimiento de información externa
-     2. Propiedad matemática: integrabilidad de f(\theta) y garantía de que la constante de normalización k = [\int f(\underline{y}|\theta)f(\theta)d\theta]^{-1} sea finita (posterior propia), incluso si la a priori es impropia.
-     3. Invarianza ante reparametrizaciones
-     4. Robustez ante mala especificación y comportamiento en las colas.
-     5. Tratabilidad analítica 
+
+1. **Requerimiento de información externa:** evalúa qué insumos necesita el método antes de observar la muestra $\underline{y}$ para especificar $f(\theta)$. En un extremo se ubican las reglas formales que derivan $f(\theta)$ exclusivamente a partir de la distribución fundamental $f(\underline{y}|\theta)$, sin requerir conocimiento externo (por ejemplo, la regla de Jeffreys en el modelo Bernoulli $\mathcal{B}(\theta)$ produce directamente $\theta \sim \mathcal{BE}(1/2, 1/2)$ a partir de $J(\theta)$). En el extremo opuesto se encuentran los métodos informativos que exigen insumos explícitos: desde restricciones parciales de soporte y momentos (Muñoz-Cobo et al., 2017) hasta conocimiento experto o datos históricos, como ocurre al calibrar una *a priori* $\mathcal{G}(3, 5)$ para tasas de mortalidad a partir de revisiones previas (Gelman et al., 2014) o al ajustar una $\mathcal{BE}(\alpha, \beta)$ con la media y un intervalo de credibilidad del $95\%$ suministrados por especialistas (Robert, 2007). Un mayor requerimiento de información externa permite mejorar la precisión en muestras pequeñas, pero incrementa el riesgo de sesgo si dichos insumos están mal calibrados.
+
+2. **Propiedad matemática (integrabilidad de $f(\theta)$ y existencia de una posterior propia):** una distribución *a priori* es *propia* si no depende de los datos y cumple $\int_{\Theta} f(\theta)\,d\theta < \infty$ (normalizable a $1$), e *impropia* si $\int_{\Theta} f(\theta)\,d\theta = \infty$ (Gelman et al., 2014; Robert, 2007). Aunque el enfoque bayesiano admite *a priori* impropias como convenciones de referencia, su validez exige verificar que la constante de normalización posterior
+   $$k = \left[\int_{\Theta} f(\underline{y}|\theta)\,f(\theta)\,d\theta\right]^{-1}$$
+   sea finita, de modo que $f(\theta|\underline{y}) = k\,f(\underline{y}|\theta)\,f(\theta)$ integre a $1$ (Gelman et al., 2014; Robert, 2007). Por ejemplo, en el modelo Normal con varianza conocida $y_i|\theta \sim \mathcal{N}(\theta, \sigma^2)$, la *a priori* plana impropia $f(\theta) \propto 1$ sobre $\mathbb{R}$ produce una posterior propia $\theta|\underline{y} \sim \mathcal{N}(\overline{y}, \sigma^2/n)$ basta con tener $n \ge 1$. En cambio, en el modelo Bernoulli $\mathcal{B}(\theta)$, la *a priori* impropia de Haldane $f(\theta) \propto \theta^{-1}(1-\theta)^{-1}$ conduce a una posterior impropia si $\sum_{i=1}^n y_i = 0$ o $\sum_{i=1}^n y_i = n$, pues la integral normalizadora diverge en los extremos (Gelman et al., 2014; Robert, 2007). Además, Kass y Wasserman (1996) advierten que las *a priori* impropias pueden provocar incoherencia, inadmisibilidad o paradojas de marginalización, problemas que no desaparecen automáticamente al reemplazarlas por *a priori* propias demasiado difusas cuando la verosimilitud es débil.
+
+3. **Invarianza ante reparametrizaciones:** establece que la regla de construcción de $f(\theta)$ no debe depender de la escala elegida para parametrizar el modelo. Formalmente, si $w = h(\theta)$ es una transformación uno a uno y diferenciable, aplicar el método directamente sobre $w$ debe coincidir con transformar $f(\theta)$ mediante la regla del Jacobiano:
+   $$f_w(w) = f_{\theta}\!\left(h^{-1}(w)\right)\left|\frac{d\theta}{dw}\right|$$
+   (Gelman et al., 2014; Kass & Wasserman, 1996). Para ilustrar por qué las densidades uniformes violan este criterio, supóngase que en un problema de escala se asigna una *a priori* plana $f(\sigma^2) \propto 1$ sobre $\sigma^2 > 0$; al reparametrizar mediante $w = \log(\sigma^2)$ (es decir, $\sigma^2 = \exp\{w\}$), el Jacobiano induce $f_w(w) \propto \exp\{w\}$, que deja de ser uniforme y concentra peso creciente hacia valores altos de $w$. En contraste, la regla de Jeffreys $f(\theta) \propto [J(\theta)]^{1/2}$ —o la especificación $f(\sigma^2) \propto (\sigma^2)^{-1}$ para parámetros de escala— satisface la transformación jacobiana y preserva la consistencia inferencial frente a cualquier reparametrización admisible (Gelman et al., 2014; Kass & Wasserman, 1996).
+
+4. **Robustez ante mala especificación y comportamiento en las colas:** mide cuán sensible resulta la distribución posterior $f(\theta|\underline{y})$ cuando la *a priori* discrepa de la evidencia muestral $\underline{y}$, situación particularmente crítica en muestras pequeñas o modelos de alta dimensión (Gelman et al., 2014; Kass & Wasserman, 1996; Robert, 2007). Por ejemplo, en la estimación de una proporción mediante el modelo Bernoulli con *a priori* $\mathcal{BE}(\alpha, \beta)$, asignar una concentración muy alta (como $\alpha + \beta = 200$, equivalente a casi $200$ observaciones previas) desplaza visiblemente el intervalo posterior hacia la media *a priori* si esta se aleja del valor verdadero; por el contrario, emplear una *a priori* con colas más pesadas o más planas lejos del centro inicial permite que la verosimilitud corrija una especificación previa errónea con mayor facilidad (Gelman et al., 2014). Asimismo, desde la perspectiva del análisis formal de sensibilidad, Kass y Wasserman (1996) señalan que evaluar vecindades de *a priori* (como clases $\epsilon$-contaminadas) funciona adecuadamente para *a priori* propias, pero produce cotas triviales ($-\infty$ y $+\infty$) cuando se parte de *a priori* impropias.
+
+5. **Tratabilidad analítica:** refleja la facilidad algebraica y computacional para derivar, normalizar y resumir la distribución posterior $f(\theta|\underline{y})$. Las familias conjugadas naturales —propias de las familias exponenciales— maximizan esta propiedad al garantizar posteriores en forma cerrada cuyos hiperparámetros admiten interpretación como datos previos equivalentes; por ejemplo, en el modelo Poisson $y_i|\theta \sim \mathcal{P}(\theta)$ con *a priori* $\theta \sim \mathcal{G}(\alpha, \beta)$, la posterior resulta inmediatamente $\theta|\underline{y} \sim \mathcal{G}(\alpha + \sum_{i=1}^n y_i,\, \beta + n)$ sin necesidad de evaluar integrales (Gelman et al., 2014; Robert, 2007). En cambio, cuando se emplean *a priori* no conjugadas —como una densidad lineal por tramos en un modelo Bernoulli (Gelman et al., 2014) o distribuciones de máxima entropía sobre soportes acotados que exigen resolver ecuaciones no lineales para sus multiplicadores de Lagrange (Muñoz-Cobo et al., 2017)—, la constante $k$ carece de expresión cerrada y obliga a recurrir a integración numérica o simulación estocástica. Con todo, como resalta Robert (2007), el desarrollo actual de la estadística computacional permite tratar esta propiedad como un factor de conveniencia y no como una barrera que impida representar fielmente la información previa.
 
 ### Herramientas de análisis en las aplicaciones en R
-<!-- En cada aplicación, una vez construida la a priori y obtenida la posterior, se analizan los resultados con:
-     1. Análisis gráfico de actualización: contraste entre la densidad a priori f(\theta), la verosimilitud L(\theta|\underline{y}) y la posterior f(\theta|\underline{y}).
-     2. Estimación puntual bajo funciones de pérdida: Media posterior (pérdida cuadrática), Mediana posterior (pérdida valor absoluto) y Moda posterior (pérdida 0–1).
-     3. Cuantificación de incertidumbre: Intervalo de Credibilidad Central y de Máxima Densidad Posterior (HPD) al 95%.
-     4. Análisis de sensibilidad propio de cada método: impacto del tamaño muestral n (muestra pequeña vs. grande) o de hiperparámetros de control (como el factor de descuento a_0 en la a priori de potencia). No se compara entre métodos. -->
+
+Una vez construida la distribución *a priori* $f(\theta)$ mediante el método correspondiente y obtenida la distribución posterior $f(\theta|\underline{y})$, cada aplicación práctica en R evalúa los resultados inferenciales a través de un protocolo uniforme compuesto por cuatro herramientas:
+
+1. **Análisis gráfico de actualización:** consiste en representar simultáneamente sobre el mismo dominio paramétrico la densidad *a priori* $f(\theta)$, la función de verosimilitud $L(\theta|\underline{y})$ (reescalada para fines comparativos) y la densidad posterior $f(\theta|\underline{y})$. Esta inspección visual permite verificar directamente cómo la posterior opera como un compromiso entre la información inicial y la evidencia contenida en la muestra $\underline{y}$, revelando tanto el desplazamiento de localización como la reducción en la dispersión tras observar los datos (Gelman et al., 2014).
+
+2. **Estimación puntual bajo funciones de pérdida:** desde la teoría de la decisión bayesiana, seleccionar un estimador puntual $a$ para $\theta$ equivale a minimizar la pérdida esperada posterior
+   $$\rho(a, \underline{y}) = \mathbb{E}[L(\theta, a)|\underline{y}] = \int_{\Theta} L(\theta, a)\,f(\theta|\underline{y})\,d\theta$$
+   asociada a una función de pérdida $L(\theta, a)$ (Robert, 2007; López de Castilla Vásquez, 2026). En cada ejercicio se reportan los tres estimadores puntuales clásicos (Gelman et al., 2014; Robert, 2007):
+   - **Media posterior** $\mathbb{E}[\theta|\underline{y}]$: minimiza la pérdida cuadrática $L(\theta, a) = (\theta - a)^2$.
+   - **Mediana posterior** (cuantil $0.50$ de $f(\theta|\underline{y})$): minimiza la pérdida de valor absoluto $L(\theta, a) = |\theta - a|$, resultando más robusta frente a asimetrías pronunciadas o colas pesadas.
+   - **Moda posterior** (estimador máximo *a posteriori*, MAP): corresponde al valor de máxima densidad de $f(\theta|\underline{y})$ y se asocia con la pérdida $0\text{--}1$.
+
+3. **Cuantificación de incertidumbre mediante intervalos de credibilidad al $95\%$:** a diferencia de los intervalos de confianza frecuentistas, un intervalo de credibilidad $C \subset \Theta$ de nivel $100(1-\alpha)\%$ admite una interpretación probabilística directa, satisfaciendo $\Pr(\theta \in C|\underline{y}) = 1 - \alpha$ (Gelman et al., 2014; Robert, 2007). En cada aplicación se construyen y contrastan dos variantes al $95\%$ ($\alpha = 0.05$):
+   - **Intervalo de credibilidad central:** delimitado por los cuantiles posteriores $\alpha/2 = 0.025$ y $1 - \alpha/2 = 0.975$, dejando exactamente $2.5\%$ de probabilidad en cada cola (Gelman et al., 2014).
+   - **Intervalo de Máxima Densidad Posterior (HPD):** región $C_{\text{HPD}} = \{\theta \in \Theta : f(\theta|\underline{y}) \ge c\}$ tal que $\Pr(\theta \in C_{\text{HPD}}|\underline{y}) = 1 - \alpha$, donde ningún punto exterior supera en densidad a los puntos interiores (Gelman et al., 2014; Robert, 2007). En distribuciones unimodales y simétricas ambos intervalos coinciden; en distribuciones asimétricas, el intervalo HPD tiene menor longitud y concentra la región más plausible del parámetro (Gelman et al., 2014).
+
+4. **Análisis de sensibilidad propio de cada método:** evalúa la estabilidad de las conclusiones posteriores frente a cambios en los elementos clave de cada ejercicio, sin efectuar comparaciones numéricas cruzadas entre métodos (Gelman et al., 2014). En los modelos uniparamétricos y multiparamétricos estándar se contrasta el comportamiento de la posterior ante variaciones del tamaño muestral $n$ (muestra pequeña frente a muestra grande), verificando cómo disminuye la influencia relativa de $f(\theta)$ conforme crece la información muestral; por su parte, en la *a priori* de potencia se analiza adicionalmente el efecto de variar el hiperparámetro de descuento $a_0 \in [0, 1]$ que regula el peso de los datos históricos $\underline{y}_0$. Complementariamente, cuando se emplean simulaciones $\theta^{(1)}, \dots, \theta^{(m)}$ desde $f(\theta|\underline{y})$, se contrastan los resúmenes numéricos simulados con los valores analíticos exactos (cuando existen) y se evalúa la distribución predictiva posterior $f(\tilde{y}|\underline{y})$ para nuevas observaciones $\tilde{y}$ (Gelman et al., 2014).
 
 ## Métodos de construcción de distribuciones a priori
-<!-- Cada método se desarrolla con la misma plantilla: fundamento, clasificación, evaluación de propiedades y escenarios idóneos. La contrastación entre métodos se concentra en el cuadro comparativo teórico. -->
+
+A continuación se desarrollan cinco métodos representativos para construir o calibrar distribuciones *a priori* $f(\theta)$ (o $f(\boldsymbol{\theta})$ en modelos multiparamétricos). Con el propósito de mantener una exposición sistemática y homogénea, cada método se aborda bajo una misma estructura: fundamento teórico, clasificación del método, evaluación de propiedades (ventajas y limitaciones) y escenarios de aplicación idónea. La contrastación directa entre los cinco enfoques se concentra al cierre de esta sección en el cuadro comparativo teórico.
 
 ### Método 1: Máxima entropía (MaxEnt)
-#### Fundamento teórico
-<!-- Maximización de la entropía de Shannon H(f) = -\int f(\theta)\log f(\theta)d\theta sujeta a restricciones de información conocida (soporte, media o varianza). -->
+
+#### Conceptos matemáticos previos
+
+En la optimización ordinaria de cálculo diferencial se busca un número real o un vector que maximice una función. En cambio, el principio de máxima entropía busca una **función completa** —específicamente, la densidad *a priori* $f(\theta)$— que maximice una medida integral de incertidumbre sujeta a restricciones sobre $\theta$. Para comprender cómo se deduce dicha densidad de forma rigurosa, conviene recordar tres herramientas matemáticas fundamentales:
+
+##### 1. Funcionales y primera variación (cálculo variacional)
+
+Un **funcional** $\Psi[f]$ es una regla que asigna un número real a cada función admisible $f(\theta)$ perteneciente a un espacio de funciones; en nuestro contexto adopta la forma integral
+$$\Psi[f] = \int_{\Theta} F\big(\theta, f(\theta)\big)\,d\theta$$
+donde el integrando $F$ depende del parámetro $\theta$ y del valor de la densidad $f(\theta)$, pero no de su derivada $f'(\theta)$ (Gelfand & Fomin, 1963).
+
+Para hallar la función $f(\theta)$ que alcanza un extremo de $\Psi[f]$, se procede de manera análoga a la derivada ordinaria: se perturba la función candidata mediante $f(\theta) + t\,\delta f(\theta)$, donde $t \in \mathbb{R}$ es un escalar pequeño y $\delta f(\theta)$ es una variación (función de perturbación) arbitraria admisible. Al expandir $\Psi[f + t\,\delta f]$ alrededor de $t = 0$, la parte lineal principal del incremento recibe el nombre de **primera variación** $\delta\Psi[f]$, y una condición necesaria para que $f(\theta)$ sea un extremo es que esta se anule para toda perturbación admisible (Gelfand & Fomin, 1963; Muñoz-Cobo et al., 2017):
+$$\delta\Psi[f] = \left.\frac{\partial}{\partial t}\,\Psi\big[f + t\,\delta f\big]\right|_{t=0} = \int_{\Theta} \frac{\partial F\big(\theta, f(\theta)\big)}{\partial f}\,\delta f(\theta)\,d\theta = 0$$
+Por el lema fundamental del cálculo variacional, dado que $\delta f(\theta)$ puede elegirse arbitrariamente sobre $\Theta$, la única forma de que esta integral sea cero para cualquier perturbación es que el factor que multiplica a $\delta f(\theta)$ se anule idénticamente en todo el dominio (Gelfand & Fomin, 1963):
+$$\frac{\partial F\big(\theta, f(\theta)\big)}{\partial f} = 0$$
+Esta expresión constituye el caso particular de la ecuación de Euler cuando el integrando no contiene $f'(\theta)$, lo que simplifica el problema variacional a una ecuación algebraica puntual en $f(\theta)$ (Gelfand & Fomin, 1963).
+
+##### 2. Multiplicadores de Lagrange en problemas isoperimétricos
+
+Cuando la función óptima $f(\theta)$ no es completamente libre, sino que debe satisfacer un conjunto de restricciones integrales de igualdad de la forma
+$$\int_{\Theta} G_j\big(\theta, f(\theta)\big)\,d\theta = c_j, \qquad j = 0, 1, \dots, s$$
+(como exigir que $f(\theta)$ integre a $1$ o que posea ciertos momentos conocidos), se configura un **problema isoperimétrico** (Gelfand & Fomin, 1963). De manera análoga al método de Lagrange en varias variables, existen constantes reales $\lambda_0, \lambda_1, \dots, \lambda_s$ (denominadas *multiplicadores de Lagrange*) tales que el extremo restringido coincide con el extremo libre del **funcional lagrangiano aumentado**:
+$$\tilde{\Psi}[f] = \int_{\Theta} F\big(\theta, f(\theta)\big)\,d\theta + \sum_{j=0}^{s} \lambda_j \left[\int_{\Theta} G_j\big(\theta, f(\theta)\big)\,d\theta - c_j\right]$$
+Aplicando el resultado anterior ($\delta\tilde{\Psi}[f] = 0$) al integrando compuesto, la condición necesaria de optimalidad se reduce a
+$$\frac{\partial}{\partial f}\left[F\big(\theta, f(\theta)\big) + \sum_{j=0}^{s} \lambda_j G_j\big(\theta, f(\theta)\big)\right] = 0$$
+de donde se despeja la forma funcional de $f(\theta)$ en términos de los multiplicadores, cuyos valores numéricos se determinan finalmente imponiendo que $f(\theta)$ cumpla las $s + 1$ restricciones originales (Gelfand & Fomin, 1963; Muñoz-Cobo et al., 2017).
+
+##### 3. Optimización convexa y condiciones de Karush-Kuhn-Tucker (KKT)
+
+La condición $\delta\tilde{\Psi}[f] = 0$ es, en general, únicamente necesaria para un extremo (no distingue por sí sola entre máximo, mínimo o punto de silla). Sin embargo, en **optimización convexa**, maximizar un objetivo *estrictamente cóncavo* sobre un conjunto factible convexo —definido por restricciones de igualdad afines y restricciones de desigualdad convexas— garantiza que todo punto estacionario admisible sea el **máximo global y único** del problema (Boyd & Vandenberghe, 2004). En el caso de la entropía, si se considera la función auxiliar $\phi(w) = -w\log w$ para $w > 0$, sus derivadas son
+$$\phi'(w) = -\log w - 1, \qquad \phi''(w) = -\frac{1}{w} < 0$$
+lo que demuestra que $\phi(w)$ es estrictamente cóncava y asegura que la entropía de Shannon $H(f) = \int_{\Theta} \phi(f(\theta))\,d\theta$ herede dicha concavidad estricta respecto a $f$ (Boyd & Vandenberghe, 2004).
+
+Por último, cuando la información previa no fija un momento con exactitud sino mediante una **restricción de desigualdad** de la forma $\mathbb{E}[q_j(\theta)] \le u_j$ (equivalentemente, $\int_{\Theta} q_j(\theta)\,f(\theta)\,d\theta - u_j \le 0$), el método clásico de Lagrange se generaliza mediante las **condiciones de Karush-Kuhn-Tucker (KKT)** (Boyd & Vandenberghe, 2004). Al incorporar estas desigualdades con signo negativo en el funcional lagrangiano de maximización,
+$$\tilde{\Psi}[f] = \int_{\Theta} F\big(\theta, f(\theta)\big)\,d\theta - \sum_{j=1}^{s} \lambda_j \left[\int_{\Theta} q_j(\theta)\,f(\theta)\,d\theta - u_j\right]$$
+(junto con el término de normalización), las condiciones KKT añaden dos requisitos indispensables sobre cada multiplicador asociado a una desigualdad (Boyd & Vandenberghe, 2004; Dudík et al., 2007; Kazama & Tsujii, 2003):
+
+1. **No negatividad:** $\lambda_j \ge 0$, lo que penaliza únicamente las violaciones de la cota ($\mathbb{E}[q_j(\theta)] > u_j$).
+2. **Holgura complementaria:**
+   $$\lambda_j \left(\int_{\Theta} q_j(\theta)\,f(\theta)\,d\theta - u_j\right) = 0$$
+   Esta igualdad exige que, en el óptimo, al menos uno de los dos factores sea cero: si la densidad óptima cumple estrictamente $\mathbb{E}[q_j(\theta)] < u_j$ (*restricción inactiva*), entonces necesariamente $\lambda_j = 0$ y la cota no altera la forma de $f(\theta)$; en cambio, si $\lambda_j > 0$, la restricción debe alcanzarse exactamente en el borde $\mathbb{E}[q_j(\theta)] = u_j$ (*restricción activa*), comportándose allí igual que una restricción de igualdad (Boyd & Vandenberghe, 2004; Kazama & Tsujii, 2003).
+
+#### Fundamento teórico del método de máxima entropía
+
+El principio de máxima entropía (MaxEnt) selecciona, entre todas las densidades *a priori* $f(\theta)$ compatibles con la información parcial disponible sobre $\theta$, aquella que maximiza la incertidumbre y, por tanto, introduce la menor cantidad posible de supuestos adicionales (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017). Para un parámetro continuo $\theta$ con soporte $\Theta \subseteq \mathbb{R}$, dicha incertidumbre se mide mediante la **entropía de Shannon**:
+$$H(f) = -\int_{\Theta} f(\theta)\log f(\theta)\,d\theta$$
+(en el caso discreto, $H(f) = -\sum_i f(\theta_i)\log f(\theta_i)$) (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017).
+
+##### Solución general con restricciones de igualdad
+
+Supóngase que se conoce el soporte $\Theta$ y $s$ restricciones de momentos expresadas como igualdades:
+$$\mathbb{E}[q_j(\theta)] = \int_{\Theta} q_j(\theta)\,f(\theta)\,d\theta = c_j, \qquad j = 0, 1, \dots, s$$
+donde $j = 0$ reserva la condición de normalización fijando $q_0(\theta) = 1$ y $c_0 = 1$ (Muñoz-Cobo et al., 2017). Al construir el funcional lagrangiano
+$$\Psi[f] = -\int_{\Theta} f(\theta)\log f(\theta)\,d\theta + \sum_{j=0}^{s} \lambda_j \left[\int_{\Theta} q_j(\theta)\,f(\theta)\,d\theta - c_j\right]$$
+y anular su primera variación $\delta \Psi[f] = 0$ para toda perturbación admisible $\delta f(\theta)$, se obtiene:
+$$\delta \Psi[f] = \int_{\Theta} \delta f(\theta)\left[-\log f(\theta) - 1 + \sum_{j=0}^{s} \lambda_j q_j(\theta)\right] d\theta = 0$$
+Como $\delta f(\theta)$ es arbitraria, el término entre corchetes debe ser nulo sobre $\Theta$ (Gelfand & Fomin, 1963; Muñoz-Cobo et al., 2017). Despejando $f(\theta)$ se obtiene la **forma exponencial general**:
+$$f(\theta) = \exp\left\{-1 + \lambda_0 + \sum_{j=1}^{s} \lambda_j q_j(\theta)\right\} I_{\Theta}(\theta) \propto \exp\left\{\sum_{j=1}^{s} \lambda_j q_j(\theta)\right\} I_{\Theta}(\theta)$$
+donde $\lambda_0$ fija la constante de normalización y $\lambda_1, \dots, \lambda_s$ se determinan a partir de las $s$ restricciones de momentos (Muñoz-Cobo et al., 2017). Bajo restricciones clásicas, esta expresión recupera directamente familias paramétricas conocidas (Muñoz-Cobo et al., 2017):
+
+| Soporte $\Theta$ | Información previa conocida | Distribución *a priori* resultante |
+| :--- | :--- | :--- |
+| $[a, b]$ | Solo cotas del soporte | Uniforme $\mathcal{U}(a, b)$ |
+| $(0, \infty)$ | Media $\mathbb{E}[\theta] = \mu_0$ | Exponencial $\mathcal{E}(1/\mu_0)$ |
+| $(-\infty, \infty)$ | Media $\mathbb{E}[\theta] = \mu_0$ y varianza $\text{Var}(\theta) = \tau_0^2$ | Normal $\mathcal{N}(\mu_0, \tau_0^2)$ |
+| $(0, \infty)$ | $\mathbb{E}[\theta] = c_1$ y $\mathbb{E}[\log\theta] = c_2$ | Gamma $\mathcal{G}(\alpha, \beta)$ |
+| $[a, b]$ | Media $\mu_0$ (o media y varianza $\tau_0^2$) | Exponencial truncada (o Normal truncada) |
+
+##### Extensión a restricciones con desigualdades
+
+Cuando no se conocen momentos exactos sino intervalos de tolerancia $l_j \le \mathbb{E}[q_j(\theta)] \le u_j$ (es decir, $\mathbb{E}[q_j(\theta)] - u_j \le 0$ y $l_j - \mathbb{E}[q_j(\theta)] \le 0$), el conjunto factible sigue siendo convexo y la solución conserva la misma estructura exponencial, pero con dos multiplicadores **no negativos** ($\lambda_j^{+} \ge 0$ para la cota superior y $\lambda_j^{-} \ge 0$ para la inferior) por cada restricción (Boyd & Vandenberghe, 2004; Dudík et al., 2007; Kazama & Tsujii, 2003):
+$$f(\theta) \propto \exp\left\{\sum_{j=1}^{s} \left(\lambda_j^{-} - \lambda_j^{+}\right) q_j(\theta)\right\} I_{\Theta}(\theta), \qquad \lambda_j^{+}, \lambda_j^{-} \ge 0$$
+En el óptimo, las condiciones KKT de holgura complementaria imponen
+$$\lambda_j^{+}\big(\mathbb{E}[q_j(\theta)] - u_j\big) = 0, \qquad \lambda_j^{-}\big(l_j - \mathbb{E}[q_j(\theta)]\big) = 0$$
+Esto implica dos escenarios posibles para cada restricción (Boyd & Vandenberghe, 2004; Kazama & Tsujii, 2003):
+
+- **Restricción inactiva:** si la solución sin esa cota ya satisface estrictamente $l_j < \mathbb{E}[q_j(\theta)] < u_j$, entonces $\lambda_j^{+} = \lambda_j^{-} = 0$ y el término $q_j(\theta)$ desaparece de $f(\theta)$. Por ejemplo, en $\Theta = [0, 1]$ con $\mathbb{E}[\theta] \le 0.7$, la uniforme $\mathcal{U}(0, 1)$ ya tiene media $0.5 < 0.7$, por lo que la cota no se activa y la solución sigue siendo $\mathcal{U}(0, 1)$.
+- **Restricción activa:** si la solución no restringida violaría el intervalo, la densidad óptima se ajusta exactamente al borde más cercano ($\mathbb{E}[q_j(\theta)] = u_j$ con $\lambda_j^{+} > 0$, o bien $\mathbb{E}[q_j(\theta)] = l_j$ con $\lambda_j^{-} > 0$), comportándose en ese extremo igual que una restricción de igualdad.
+
 #### Clasificación del método
-<!-- Método formal que construye la forma de la a priori. No informativa si solo se restringe el soporte (uniforme); débilmente informativa o informativa cuando se fijan media y/o varianza. Origen: restricciones mínimas conocidas. -->
+
+MaxEnt es un **método formal** que **construye la forma funcional** de $f(\theta)$ a partir de restricciones mínimas conocidas, sin asumir previamente una familia paramétrica (Muñoz-Cobo et al., 2017). Según su contenido informativo, resulta *no informativo* cuando solo se acota el soporte (uniforme), y *débilmente informativo* o *informativo* conforme se fijan valores o intervalos para la media, la varianza u otros momentos.
+
 #### Evaluación de propiedades (ventajas y limitaciones)
-<!-- Incluir: no es invariante ante reparametrizaciones; depende de la medida de referencia; con restricciones adecuadas suele producir familias conocidas (ej. normal, exponencial). -->
+
+- **Ventajas:** evita introducir supuestos arbitrarios más allá de la información declarada; genera distribuciones *a priori* **propias** (y posteriores propias) siempre que las restricciones aseguren la convergencia de la integral normalizadora; bajo restricciones estándar conduce a familias conocidas y conjugadas (como $\mathcal{N}(\mu_0, \tau_0^2)$, $\mathcal{E}(1/\mu_0)$ o $\mathcal{G}(\alpha, \beta)$); y su formulación convexa admite cotas de desigualdad mediante KKT, descartando automáticamente restricciones redundantes (Boyd & Vandenberghe, 2004; Kazama & Tsujii, 2003; Muñoz-Cobo et al., 2017).
+- **Limitaciones:** **no es invariante ante reparametrizaciones** en espacios continuos, ya que maximizar $H(f)$ asume implícitamente una medida de referencia uniforme sobre $\theta$ (extenderlo a entropía relativa exige elegir una medida base $f_0(\theta)$, lo cual plantea un problema análogo al de elegir la *a priori*); en espacios discretos sufre la paradoja de la partición y puede discrepar de la actualización bayesiana directa (Kass & Wasserman, 1996); además, en soportes acotados con momentos fijos (como la exponencial o normal truncadas), hallar los multiplicadores $\lambda_j$ requiere resolver ecuaciones no lineales numéricamente (Muñoz-Cobo et al., 2017).
+
 #### Escenarios de aplicación idónea
 
+Resulta idóneo cuando solo se dispone de información estructural parcial sobre $\theta$ —como su soporte físico junto con su media, su varianza o cotas plausibles en intervalo— y se desea deducir de manera objetiva la distribución *a priori* menos restrictiva compatible con dichos datos, sin postular arbitrariamente una familia paramétrica previa (Boyd & Vandenberghe, 2004; Muñoz-Cobo et al., 2017).
+
 ### Método 2: A priori de referencia (Reference Priors - Bernardo)
+
 #### Fundamento teórico
+
 <!-- Maximización de la divergencia esperada de Kullback-Leibler (información mutua) entre f(\theta) y f(\theta|\underline{y}). Relación directa con la regla de Jeffreys en modelos uniparamétricos y su superioridad frente a Jeffreys multivariada en presencia de parámetros de ruido (nuisance parameters, Unidad 3). -->
+
 #### Clasificación del método
+
 <!-- Método formal, no informativo / objetivo. Construye la forma de la a priori sin información externa; suele ser impropia, por lo que se debe verificar que la posterior sea propia. Depende del orden de importancia de los parámetros (parámetro de interés vs. de ruido). -->
+
 #### Evaluación de propiedades (ventajas y limitaciones)
+
 #### Escenarios de aplicación idónea
 
 ### Método 3: A priori de potencia (Power Priors)
+
 #### Fundamento teórico
+
 <!-- Incorporación de información histórica \underline{y}_0 mediante f(\theta|\underline{y}_0, a_0) \propto [L(\theta|\underline{y}_0)]^{a_0} f_0(\theta), donde a_0 \in [0, 1] controla el peso de los datos previos. -->
+
 #### Clasificación del método
+
 <!-- Informativa, basada en datos históricos. Construye la a priori a partir de la verosimilitud de datos previos; a_0 = 0 la reduce a la a priori inicial f_0 y a_0 = 1 equivale a combinar completamente ambos conjuntos de datos. -->
+
 #### Evaluación de propiedades (ventajas y limitaciones)
+
 #### Escenarios de aplicación idónea
 
 ### Método 4: Método de cuantiles / percentiles (Quantile Matching)
+
 #### Fundamento teórico
+
 <!-- Traducción de creencias subjetivas de expertos (Unidad 1) mediante la igualación de cuantiles teóricos de f(\theta) a percentiles elicitados (ej. mediana y percentil 90). -->
+
 #### Clasificación del método
+
 <!-- Informativa / subjetiva, basada en elicitación de expertos. No construye la forma de la a priori: calibra los hiperparámetros de una familia previamente elegida (ej. Beta). -->
+
 #### Evaluación de propiedades (ventajas y limitaciones)
+
 #### Escenarios de aplicación idónea
 
 ### Método 5: Emparejamiento de momentos (Moment Matching)
+
 #### Fundamento teórico
+
 <!-- Determinación de hiperparámetros igualando los momentos teóricos de la a priori (\mathbb{E}(\theta) y \text{Var}(\theta)) a valores objetivo establecidos previamente. -->
+
 #### Clasificación del método
+
 <!-- Informativa / subjetiva, basada en elicitación de expertos o resúmenes históricos. Al igual que cuantiles, calibra hiperparámetros de una familia elegida de antemano. -->
+
 #### Evaluación de propiedades (ventajas y limitaciones)
+
 #### Escenarios de aplicación idónea
 
 ## Cuadro comparativo teórico de los métodos
+
 <!-- Tabla resumen que contrasta los 5 métodos únicamente en el plano teórico, según: clasificación (no informativa / débilmente informativa / informativa), origen de la información (regla formal, datos históricos, expertos), naturaleza (construye la forma vs. calibra hiperparámetros), enfoque (objetivo/subjetivo), propiedad matemática (propia/impropia), invarianza, tratabilidad (conjugada vs. no conjugada) y escenarios ideales. -->
 
----
 
 # Aplicaciones Prácticas en R
 
 ## Metodología computacional y entorno en R
+
 <!-- Diseño general: cada modelo se plantea como un ejercicio que ilustra UN método (no se comparan métodos entre sí). Se simulan datos sintéticos con parámetro verdadero \theta conocido (fijando set.seed), se evalúa en muestra pequeña vs. grande, se calcula la constante de normalización k mediante integrate() para a priori no conjugadas, y se usa el Método de Monte Carlo o Muestreo de Rechazo (con función envolvente g(\theta)) cuando la posterior no tiene forma analítica cerrada (Unidad 6). Luego se simulan valores de la posterior y de la predictiva posterior para analizar los resultados. La información previa (percentiles, momentos, datos históricos) es supuesta y se declara como tal. -->
 
-## Modelo 1: Modelo de Bernoulli — y|\theta \sim \mathcal{B}(\theta)
+## Modelo 1: Modelo de Bernoulli — \texorpdfstring{$y|\theta \sim \mathcal{B}(\theta)$}{y|theta ~ B(theta)}
+
 <!-- Sugerencia: Aplicar Método de Cuantiles (ajustando una a priori Beta a partir de percentiles de un experto). -->
-### Planteamiento del ejercicio y deducción de la a priori f(\theta)
-### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
+
+### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
+
+### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
+
 <!-- Gráfico f(\theta) vs L(\theta|\underline{y}) vs f(\theta|\underline{y}); estimadores puntuales (media, mediana, moda); intervalos central y HPD al 95%; distribución predictiva posterior para \tilde{y}. -->
-### Simulación de valores y análisis de resultados (n pequeño vs. grande)
+
+### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
+
 <!-- Simulación de \theta|\underline{y} y de \tilde{y}|\underline{y}; verificación contra valores exactos; influencia de la a priori según n; propiedades del método observadas en el ejercicio. -->
 
-## Modelo 2: Modelo Normal con varianza conocida — y|\theta \sim \mathcal{N}(\theta, \sigma^2)
+## Modelo 2: Modelo Normal con varianza conocida — \texorpdfstring{$y|\theta \sim \mathcal{N}(\theta, \sigma^2)$}{y|theta ~ N(theta, sigma^2)}
+
 <!-- Sugerencia: Aplicar Máxima Entropía (demostrando cómo fijar media y varianza en \mathbb{R} produce f(\theta) \sim \mathcal{N}(\mu_0, \tau_0^2)). -->
-### Planteamiento del ejercicio y deducción de la a priori f(\theta)
-### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
+
+### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
+
+### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
+
 <!-- Gráfico de actualización; estimadores bajo pérdida cuadrática/absoluta/0-1; intervalos al 95%; predicción de \tilde{y}|\underline{y}. -->
-### Simulación de valores y análisis de resultados (n pequeño vs. grande)
 
-## Modelo 3: Modelo Exponencial — f(y|\theta) = \theta \exp\{-\theta y\}
+### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
+
+## Modelo 3: Modelo Exponencial — \texorpdfstring{$f(y|\theta) = \theta \exp\{-\theta y\}$}{f(y|theta) = theta exp(-theta y)}
+
 <!-- Sugerencia: Aplicar Emparejamiento de Momentos (ajustando hiperparámetros de una a priori Gamma a partir de un tiempo medio y varianza esperados). -->
-### Planteamiento del ejercicio y deducción de la a priori f(\theta)
-### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
-### Simulación de valores y análisis de resultados (n pequeño vs. grande)
 
-## Modelo 4: Modelo de Poisson — y|\theta \sim \mathcal{P}(\theta)
+### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
+
+### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
+
+### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
+
+## Modelo 4: Modelo de Poisson — \texorpdfstring{$y|\theta \sim \mathcal{P}(\theta)$}{y|theta ~ P(theta)}
+
 <!-- Sugerencia: Aplicar A priori de Potencia incorporando una muestra histórica \underline{y}_0 y evaluando la sensibilidad ante distintos valores de a_0 (ej. a_0 = 0.2 vs. a_0 = 0.8). Con f_0 Gamma la a priori resultante es conjugada: Gamma(\alpha_0 + a_0 \sum y_{0i}, \beta_0 + a_0 n_0). -->
-### Justificación del modelo y planteamiento del ejercicio con la a priori f(\theta|\underline{y}_0, a_0)
-### Obtención de la posterior f(\theta|\underline{y}) e inferencia en R
-### Simulación de valores y análisis de resultados según el parámetro a_0
 
-## Modelo 5: Modelo Gamma — y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)
+### Justificación del modelo y planteamiento del ejercicio con la a priori \texorpdfstring{$f(\theta|\protect\underline{y}_0, a_0)$}{f(theta|y0, a0)}
+
+### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
+
+### Simulación de valores y análisis de resultados según el parámetro \texorpdfstring{$a_0$}{a0}
+
+## Modelo 5: Modelo Gamma — \texorpdfstring{$y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$}{y|(alpha, beta) ~ G(alpha, beta)}
+
 <!-- Justificación: Modelo multiparamétrico (Unidad 3) con parámetros de ruido, ideal para ilustrar la A priori de Referencia (Bernardo) y mencionar su diferencia con Jeffreys multivariada. La a priori de referencia depende del orden de los parámetros (cuál es el de interés), por lo que debe declararse; al ser posiblemente impropia, verificar que la posterior sea propia.
-     Como la posterior no es conjugada, se aplica integración numérica / muestreo de rechazo . Estrategia sugerida: condicionar en \alpha; dado \alpha, la posterior de \beta tiene forma Gamma (confirmar con la a priori obtenida), de modo que la marginal de \alpha se reduce a una integral unidimensional o a muestreo de rechazo en una sola dimensión. -->
+     Como la posterior no es conjugada, se aplica integración numérica / muestreo de rechazo. Estrategia sugerida: condicionar en \alpha; dado \alpha, la posterior de \beta tiene forma Gamma (confirmar con la a priori obtenida), de modo que la marginal de \alpha se reduce a una integral unidimensional o a muestreo de rechazo en una sola dimensión. -->
+
 ### Justificación del modelo multiparamétrico y deducción de la a priori de referencia
+
 ### Implementación computacional en R e inferencia marginal
+
 ### Simulación de valores y análisis de resultados
+
 <!-- Simulación de (\alpha, \beta)|\underline{y} (primero \alpha de su marginal y luego \beta|\alpha); estimadores e intervalos marginales; propiedades del método observadas en el ejercicio. -->
 
----
 
 # Cierre
 
 ## Síntesis de los resultados
+
 <!-- Resumen de lo observado en cada ejercicio de forma independiente: qué aportó la a priori construida con el método, cómo influyó el tamaño de muestra n (o a_0) en la posterior y qué requerimientos computacionales hubo. Sin comparar métodos entre sí a partir de los resultados numéricos. -->
 
 ## Conclusiones y recomendaciones
+
 <!-- Hallazgos principales y guía práctica, basada en la clasificación y en el cuadro comparativo teórico, para elegir entre los 5 métodos según la disponibilidad de información previa, existencia de datos históricos o presencia de parámetros de ruido. -->
 
 ## Limitaciones del estudio
+
 <!-- Datos simulados o supuestos, un solo ejercicio por método, información de expertos e históricos supuesta, y dependencia de la parametrización en algunos métodos (ej. MaxEnt). -->
 
 <!-- ═══════════════════════════ REFERENCIAS ═══════════════════════════════ -->
@@ -263,9 +439,6 @@ López de Castilla Vásquez, C. (2026). *Apuntes de clase de Estadística Bayesi
 Muñoz-Cobo, J. L., Mendizábal, R., Miquel, A., Berna, C., & Escrivá, A. (2017). Use of the principles of maximum entropy and maximum relative entropy for the determination of uncertain parameter distributions in engineering applications. *Entropy*, 19(9), 486. https://doi.org/10.3390/e19090486
 
 Robert, C. P. (2007). *The Bayesian choice: From decision-theoretic foundations to computational implementation* (2nd ed.). Springer.
-
-\setlength{\parindent}{0em}
-\setlength{\leftskip}{0em}
 
 <!-- ══════════════════════════════ ANEXOS ═════════════════════════════════ -->
 
