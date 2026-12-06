@@ -393,15 +393,89 @@ A partir de las propiedades evaluadas, las *a priori* de referencia de Bernardo 
 
 #### Fundamento teórico
 
-<!-- Incorporación de información histórica \underline{y}_0 mediante f(\theta|\underline{y}_0, a_0) \propto [L(\theta|\underline{y}_0)]^{a_0} f_0(\theta), donde a_0 \in [0, 1] controla el peso de los datos previos. -->
+La especificación de distribuciones *a priori* informativas constituye uno de los desafíos centrales de la inferencia bayesiana, debido a la dificultad de cuantificar y traducir opiniones subjetivas de expertos en densidades de probabilidad bien calibradas. Cuando se dispone de información previa proveniente de estudios similares, la **distribución *a priori* de potencia** (*power prior*), formalizada por Ibrahim y Chen (2000) y sistematizada en Ibrahim et al. (2015), ofrece un mecanismo sistemático y guiado por datos para construir una *a priori* informativa de manera objetiva.
+
+##### Formulación general y componentes clave
+
+Sean $\underline{y} = (y_1, \dots, y_n)$ los datos del estudio actual con función de verosimilitud $L(\boldsymbol{\theta}|\underline{y})$ y $\underline{y}_0 = (y_{01}, \dots, y_{0n_0})$ los datos históricos provenientes de un estudio previo similar con función de verosimilitud $L(\boldsymbol{\theta}|\underline{y}_0)$, donde $\boldsymbol{\theta}$ representa el vector de parámetros de interés. La formulación básica de la *a priori* de potencia se define como (Ibrahim & Chen, 2000; Ibrahim et al., 2015):
+$$f(\boldsymbol{\theta}|\underline{y}_0, a_0) \propto \big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0}\,f_0(\boldsymbol{\theta})$$
+donde intervienen tres componentes fundamentales:
+
+- **Datos históricos ($\underline{y}_0$) y actuales ($\underline{y}$):** ambos alimentan funciones de verosimilitud bajo un modelo estadístico común (lineal, lineal generalizado, de supervivencia o de efectos aleatorios).
+- **Distribución *a priori* inicial $f_0(\boldsymbol{\theta})$:** representa el conocimiento sobre $\boldsymbol{\theta}$ antes de observar los datos históricos $\underline{y}_0$. En la práctica suele elegirse como una distribución no informativa o impropia (por ejemplo, $f_0(\boldsymbol{\theta}) \propto 1$) o propia débilmente informativa. Si $f_0(\boldsymbol{\theta})$ es impropia, la *a priori* de potencia será propia siempre que $\int_{\Theta} [L(\boldsymbol{\theta}|\underline{y}_0)]^{a_0}\,f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta} < \infty$, condición que se verifica con las mismas técnicas empleadas para probar la propiedad de una distribución posterior estándar (Ibrahim et al., 2015).
+- **Parámetro de descuento o precisión ($a_0 \in [0, 1]$):** escalar que cuantifica el grado de compatibilidad o heterogeneidad entre $\underline{y}_0$ y $\underline{y}$, controlando el peso relativo de los datos históricos sobre la inferencia actual. Dado que $\underline{y}_0$ proviene del pasado, resulta científicamente antinatural otorgarle mayor peso que a los datos actuales, motivo por el cual se restringe al intervalo $[0, 1]$ (Ibrahim et al., 2015).
+
+Al combinar esta *a priori* con la verosimilitud de los datos actuales mediante el Teorema de Bayes (López de Castilla Vásquez, 2026), se obtiene la distribución posterior:
+$$f(\boldsymbol{\theta}|\underline{y}, \underline{y}_0, a_0) \propto L(\boldsymbol{\theta}|\underline{y})\,\big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0}\,f_0(\boldsymbol{\theta})$$
+El parámetro $a_0$ controla directamente la forma y la dispersión de la *a priori*: conforme $a_0$ disminuye, las colas de $f(\boldsymbol{\theta}|\underline{y}_0, a_0)$ se vuelven más pesadas, reflejando mayor incertidumbre respecto a la información histórica. En los extremos del dominio se recuperan dos casos clásicos (Ibrahim et al., 2015):
+
+- Si $a_0 = 0$, entonces $f(\boldsymbol{\theta}|\underline{y}_0, a_0 = 0) \equiv f_0(\boldsymbol{\theta})$, lo que equivale a no incorporar datos históricos.
+- Si $a_0 = 1$, la *a priori* de potencia coincide exactamente con la actualización bayesiana completa de $f_0(\boldsymbol{\theta})$ usando $\underline{y}_0$, otorgando el mismo peso a los datos históricos y a los actuales (*full borrowing*).
+
+Asimismo, cuando existen $K_0$ estudios históricos independientes $\underline{y}_0 = (\underline{y}_{01}, \dots, \underline{y}_{0K_0})$, la formulación se extiende de forma natural asignando un parámetro de descuento específico $a_{0k} \in [0, 1]$ a cada fuente histórica, con $\mathbf{a}_0 = (a_{01}, \dots, a_{0K_0})$ (Ibrahim et al., 2015):
+$$f(\boldsymbol{\theta}|\underline{y}_0, \mathbf{a}_0) \propto \left[\prod_{k=1}^{K_0} \big[L(\boldsymbol{\theta}|\underline{y}_{0k})\big]^{a_{0k}}\right] f_0(\boldsymbol{\theta})$$
+
+##### Derivación analítica en modelos de forma cerrada
+
+Una propiedad práctica relevante de la *a priori* de potencia con $a_0$ fijo es que preserva soluciones exactas en familias conjugadas, permitiendo visualizar el efecto del descuento histórico sin recurrir a simulación MCMC (Ibrahim et al., 2015).
+
+1. **Modelo Bernoulli (conjugado Beta–Bernoulli):** supóngase que las observaciones del estudio actual $\underline{y} = (y_1, \dots, y_n)$ y del estudio histórico $\underline{y}_0 = (y_{01}, \dots, y_{0n_0})$ son independientes con $y_i|\theta \sim \mathcal{B}(\theta)$ y $y_{0i}|\theta \sim \mathcal{B}(\theta)$. Denotando el total de éxitos por $s = \sum_{i=1}^{n} y_i$ y $s_0 = \sum_{i=1}^{n_0} y_{0i}$, las funciones de verosimilitud son $L(\theta|\underline{y}) = \theta^{s}(1-\theta)^{n-s}$ y $L(\theta|\underline{y}_0) = \theta^{s_0}(1-\theta)^{n_0-s_0}$. Al adoptar una *a priori* inicial uniforme $f_0(\theta) = 1$ para $\theta \in (0, 1)$ —equivalente a $\mathcal{BE}(1, 1)$—, la *a priori* de potencia resulta:
+   $$f(\theta|\underline{y}_0, a_0) \propto \big[\theta^{s_0}(1 - \theta)^{n_0 - s_0}\big]^{a_0} \cdot 1 = \theta^{(a_0 s_0 + 1) - 1}(1 - \theta)^{(a_0(n_0 - s_0) + 1) - 1}$$
+   Reconociendo el núcleo de la distribución Beta, se obtiene $\theta|\underline{y}_0, a_0 \sim \mathcal{BE}(\alpha_0, \beta_0)$ con $\alpha_0 = a_0 s_0 + 1$ y $\beta_0 = a_0(n_0 - s_0) + 1$. Al incorporar los datos actuales $\underline{y}$, la distribución posterior mantiene la forma Beta:
+   $$\theta|\underline{y}, \underline{y}_0, a_0 \sim \mathcal{BE}(\alpha_n, \beta_n), \qquad \alpha_n = s + a_0 s_0 + 1, \qquad \beta_n = (n - s) + a_0(n_0 - s_0) + 1$$
+   En esta expresión se observa directamente que $a_0 n_0$ actúa como el **tamaño muestral histórico efectivo** incorporado al estudio actual, mientras que la media posterior es $\overline{\theta}(a_0) = \alpha_n / (\alpha_n + \beta_n)$.
+
+2. **Modelo de Regresión Lineal Normal:** considérese un modelo lineal $\underline{y}|\boldsymbol{\beta} \sim \mathcal{N}(X\boldsymbol{\beta}, \sigma^2 I_n)$ y $\underline{y}_0|\boldsymbol{\beta} \sim \mathcal{N}(X_0\boldsymbol{\beta}, \sigma^2 I_{n_0})$, con varianza $\sigma^2$ conocida y *a priori* inicial impropia $f_0(\boldsymbol{\beta}) \propto 1$. La *a priori* de potencia resulta normal multivariada con varianza escalada por $a_0^{-1}$ (Ibrahim et al., 2015):
+   $$\boldsymbol{\beta}|\underline{y}_0, a_0 \sim \mathcal{N}\!\left((X_0^{T} X_0)^{-1} X_0^{T} \underline{y}_0,\; \frac{\sigma^2}{a_0}(X_0^{T} X_0)^{-1}\right)$$
+   y la distribución posterior exacta de $\boldsymbol{\beta}$ está dada por:
+   $$\boldsymbol{\beta}|\underline{y}, \underline{y}_0, a_0 \sim \mathcal{N}\!\left(\big[X^{T}X + a_0 X_0^{T}X_0\big]^{-1}\big[X^{T}\underline{y} + a_0 X_0^{T}\underline{y}_0\big],\; \sigma^2\big[X^{T}X + a_0 X_0^{T}X_0\big]^{-1}\right)$$
+   Cuando $a_0 = 0$, la media posterior coincide con el estimador de mínimos cuadrados ordinarios basado únicamente en $\underline{y}$; cuando $a_0 = 1$, coincide con la estimación conjunta de $\underline{y}$ y $\underline{y}_0$.
+
+##### Selección de $a_0$ y criterios cuantitativos (DIC y MLC)
+
+Existen dos grandes estrategias para tratar $a_0$: considerarlo un **parámetro aleatorio** dentro de una especificación jerárquica (por ejemplo, asignando $a_0 \sim \mathcal{BE}(c, c)$ mediante la *normalized power prior*) o fijarlo como un **escalar conocido** acompañado de análisis de sensibilidad y criterios cuantitativos de selección. Ibrahim et al. (2015) recomiendan el enfoque de $a_0$ fijo apoyado en valores guía cuantitativos por su interpretabilidad y viabilidad computacional, destacando dos criterios principales:
+
+- **Criterio de Información de Devianza (DIC):** evalúa el equilibrio entre el ajuste del modelo a los datos actuales y su complejidad efectiva $p_D(a_0)$:
+  $$\text{DIC}(a_0) = \text{Dev}(\overline{\boldsymbol{\theta}}) + 2\,p_D(a_0) = 2\,\mathbb{E}\big[\text{Dev}(\boldsymbol{\theta})\,|\,\underline{y}, \underline{y}_0, a_0\big] - \text{Dev}(\overline{\boldsymbol{\theta}}), \qquad a_{0,\text{DIC}}^{\text{opt}} = \arg\min_{0 \le a_0 \le 1} \text{DIC}(a_0)$$
+  donde $\overline{\boldsymbol{\theta}} = \mathbb{E}[\boldsymbol{\theta}|\underline{y}, \underline{y}_0, a_0]$ y $\text{Dev}(\boldsymbol{\theta}) = -2\log L(\boldsymbol{\theta}|\underline{y})$. En el modelo Bernoulli, mediante la función digamma $\psi(z) = \frac{d}{dz}\log\Gamma(z)$, el DIC admite expresión cerrada con $\mathbb{E}[\text{Dev}(\theta)|\underline{y}, \underline{y}_0, a_0] = -2[s(\psi(\alpha_n) - \psi(\alpha_n + \beta_n)) + (n - s)(\psi(\beta_n) - \psi(\alpha_n + \beta_n))]$ y $\text{Dev}(\overline{\theta}) = -2[s\log\overline{\theta} + (n - s)\log(1 - \overline{\theta})]$; en el modelo Normal de media (intercepto, con medias muestrales $\overline{y}$ y $\overline{y}_0$), se simplifica a $\text{DIC}(a_0) = n\log(2\pi\sigma^2) + \sigma^{-2}\sum_{i=1}^n(y_i - \overline{y})^2 + 2b_0 + (1 - b_0)^2 (\overline{y} - \overline{y}_0)^2/(\sigma^2/n)$ con $b_0 = n/(n + a_0 n_0)$ (Ibrahim et al., 2015).
+- **Criterio de Verosimilitud Marginal (MLC):** mide la compatibilidad predictiva entre la *a priori* de potencia y los datos actuales a través de la evidencia marginal $m(a_0)$:
+  $$m(a_0) = \frac{\int_{\Theta} L(\boldsymbol{\theta}|\underline{y})\,\big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta}}{\int_{\Theta} \big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta}}, \qquad a_{0,\text{MLC}}^{\text{opt}} = \arg\min_{0 < a_0 \le 1} \big[-2\log m(a_0)\big]$$
+  En el modelo Bernoulli con $f_0(\theta) = 1$, la integral se resuelve exactamente mediante la función Beta completa $B(\cdot, \cdot)$ como $-2\log m(a_0) = -2[\log B(\alpha_n, \beta_n) - \log B(\alpha_0, \beta_0)]$.
+
+Al evaluar DIC y MLC sobre una grilla de $a_0 \in [0, 1]$, se refleja el compromiso entre varianza y sesgo: ante heterogeneidad moderada entre $\underline{y}_0$ y $\underline{y}$, las curvas exhiben un mínimo interior ($0 < a_0^{\text{opt}} < 1$) donde la reducción de incertidumbre compensa el sesgo potencial; cuando ambos conjuntos son altamente compatibles, el mínimo tiende hacia $a_0 = 1$ (Ibrahim et al., 2015).
 
 #### Clasificación del método
 
-<!-- Informativa, basada en datos históricos. Construye la a priori a partir de la verosimilitud de datos previos; a_0 = 0 la reduce a la a priori inicial f_0 y a_0 = 1 equivale a combinar completamente ambos conjuntos de datos. -->
+De acuerdo con los ejes taxonómicos establecidos, la *a priori* de potencia es un método **informativo** —modulable de forma continua desde *no informativo* en $a_0 = 0$ hasta *plenamente informativo* en $a_0 = 1$— que se sustenta en **datos históricos observables** $\underline{y}_0$ (bajo una interpretación poblacional de estudios previos comparables). Según su naturaleza constructiva, **construye directamente la forma funcional** de la distribución *a priori* a partir de la verosimilitud histórica elevada a la potencia $a_0$, sin requerir elicitar subjetivamente cada hiperparámetro por separado (Ibrahim & Chen, 2000; Ibrahim et al., 2015).
 
 #### Evaluación de propiedades (ventajas y limitaciones)
 
+Al contrastar la *a priori* de potencia frente a las cinco propiedades teóricas fundamentales se identifican sus principales fortalezas y restricciones operativas (Ibrahim et al., 2015):
+
+1. **Requerimiento de información externa:**
+   - *Ventaja:* ofrece una elicitación objetiva y parsimoniosa a partir de datos históricos observables $\underline{y}_0$, reduciendo la especificación subjetiva a un único parámetro escalar $a_0 \in [0, 1]$ y aplicándose con generalidad a modelos lineales, GLMs, supervivencia, efectos aleatorios y selección de variables.
+   - *Limitación:* exige disponer de registros históricos comparables y asumir un vector de parámetros compartido $\boldsymbol{\theta}$ entre $\underline{y}_0$ y $\underline{y}$; ante diferencias estructurales entre estudios se requieren variantes avanzadas como *partial borrowing* o *commensurate power priors*.
+2. **Propiedad matemática (integrabilidad de $f(\boldsymbol{\theta})$ y existencia de posterior propia):**
+   - *Ventaja:* al ser una verosimilitud elevada a una potencia, hereda directamente las condiciones de propiedad y normalidad asintótica ($n_0 \to \infty$) de la teoría de verosimilitud; además, si $f_0(\boldsymbol{\theta})$ es propia, tanto la *a priori* de potencia como la posterior son automáticamente propias.
+   - *Limitación:* si $f_0(\boldsymbol{\theta})$ es impropia, debe verificarse la convergencia de $\int_{\Theta} [L(\boldsymbol{\theta}|\underline{y}_0)]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta} < \infty$ (especialmente cuando $a_0$ es muy cercano a cero o $n_0$ es pequeño).
+3. **Invarianza ante reparametrizaciones:**
+   - *Ventaja parcial:* dado que la función de verosimilitud $L(\boldsymbol{\theta}|\underline{y}_0)$ es invariante ante reparametrizaciones uno a uno $\boldsymbol{\omega} = h(\boldsymbol{\theta})$, el factor $[L(\boldsymbol{\theta}|\underline{y}_0)]^{a_0}$ preserva dicha invarianza; la invarianza global de $f(\boldsymbol{\theta}|\underline{y}_0, a_0)$ queda entonces heredada de la *a priori* inicial $f_0(\boldsymbol{\theta})$ (si $f_0$ es invariante, como la regla de Jeffreys, la *a priori* de potencia también lo será).
+   - *Limitación:* si se adopta una *a priori* inicial plana impropia $f_0(\boldsymbol{\theta}) \propto 1$, la invarianza se pierde por el factor del Jacobiano en $f_0$.
+4. **Robustez ante mala especificación y comportamiento en las colas:**
+   - *Ventaja:* el parámetro $a_0$ regula de manera explícita el grosor de las colas de la *a priori* (menores valores de $a_0$ ensanchan las colas) y permite controlar el préstamo efectivo ($a_0 n_0$) mediante análisis de sensibilidad.
+   - *Limitación:* existe riesgo de conflicto entre datos históricos y actuales; elegir un $a_0$ alto cuando $\underline{y}_0$ y $\underline{y}$ son incompatibles introduce sesgo, eleva el error cuadrático medio (rMSE) y reduce la cobertura de los intervalos de credibilidad. Asimismo, cuando $n \ll n_0$ sin conflicto evidente, criterios como DIC y MLC pueden empujar $a_0 \to 1$ (*sobre-préstamo*), permitiendo que lo histórico domine al estudio actual. Por ello, los óptimos de DIC o MLC deben interpretarse solo como valores guía acompañados de un análisis de sensibilidad que incluya $a_0 = 0$ y $a_0 = 1$ (Ibrahim et al., 2015).
+5. **Tratabilidad analítica:**
+   - *Ventaja:* con $a_0$ fijo conserva soluciones cerradas en familias exponenciales conjugadas y facilita la implementación de integración numérica o muestreo MCMC en modelos complejos, reduciendo la amplitud de los intervalos de credibilidad y los tamaños muestrales requeridos en diseño experimental.
+   - *Limitación:* en modelos no conjugados multiparamétricos o en la formulación jerárquica normalizada con $a_0$ aleatorio, la constante normalizadora $\int_{\Theta} [L(\boldsymbol{\theta}|\underline{y}_0)]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta}$ es analíticamente intratable fuera del modelo lineal normal y exige métodos numéricos o de simulación.
+
 #### Escenarios de aplicación idónea
+
+La *a priori* de potencia resulta especialmente idónea cuando se cumplen tres condiciones simultáneas: (i) existen datos históricos estructurados de estudios previos comparables, (ii) la muestra actual es limitada, costosa o éticamente restringida, y (iii) es necesario regular de forma explícita y auditable cuánta información pasada se incorpora (Ibrahim et al., 2015). Su ámbito de mayor adopción corresponde a la bioestadística y los ensayos clínicos con controles históricos —con respaldo regulatorio, como el de la FDA para dispositivos médicos—, además de confiabilidad industrial y estudios ambientales:
+
+- **Estudios con brazo control reducido (Propiedades 1 y 4):** en el ensayo clínico de espondilitis anquilosante de Baeten et al. (2013), para limitar la exposición de pacientes a placebo, el estudio actual contó con solo $n = 6$ pacientes en el grupo control ($s = 1$ respondedor, $16.7\%$), apoyándose en $8$ ensayos históricos previos con $n_0 = 533$ pacientes ($s_0 = 127$ respondedores, $23.8\%$). Bajo el modelo $\mathcal{B}(\theta)$ con conjugación Beta, $a_0$ permite regular el tamaño muestral efectivo prestado ($a_0 n_0$) para estrechar el intervalo de credibilidad sin que los $533$ registros históricos anulen la evidencia del ensayo actual.
+- **Diseño bayesiano de no inferioridad (Propiedades 1 y 5):** en el análisis de stents coronarios presentado por Chen et al. (2011) e Ibrahim et al. (2015), se incorporaron dos estudios históricos del dispositivo control (TAXUS-IV con $44/535 = 8.2\%$ fallas y TAXUS-V con $33/304 = 10.9\%$ fallas) mediante una *a priori* de potencia, lo que permitió reducir el tamaño muestral total necesario de $1{,}480$ a $1{,}080$ pacientes manteniendo una potencia estadística del $80\%$.
+
+Por el contrario, conviene evitar la formulación básica —o recurrir a extensiones como *partial borrowing* o *commensurate power priors*— cuando existan cambios estructurales marcados entre los estudios históricos y actuales o cuando los modelos no compartan el mismo vector de parámetros $\boldsymbol{\theta}$ (Ibrahim et al., 2015).
 
 ### Quantile Matching
 
@@ -1181,16 +1255,318 @@ Los resultados muestran en la práctica las propiedades del método de referenci
 
 ## Modelo 5: Modelo Gamma multiparamétrico — \texorpdfstring{$y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$}{y|(alpha, beta) ~ G(alpha, beta)}
 
-<!-- Justificación: Modelo multiparamétrico con 2 parámetros, ideal para ilustrar la A priori de Potencia (Power Prior) incorporando una muestra histórica \underline{y}_0 mediante f(\alpha, \beta|\underline{y}_0, a_0) \propto [L(\alpha, \beta|\underline{y}_0)]^{a_0} f_0(\alpha, \beta) y evaluando la sensibilidad ante distintos valores del parámetro de descuento a_0 \in [0, 1] (ej. a_0 = 0.2 vs. a_0 = 0.8).
-     Como la posterior conjunta no es conjugada en (\alpha, \beta), se aplica integración numérica / muestreo de rechazo. Estrategia sugerida: si f_0(\alpha, \beta) = f_0(\alpha) f_0(\beta|\alpha) con \beta|\alpha \sim \mathcal{G}(c_0, d_0) (o f_0(\beta) \propto \beta^{-1}), dado \alpha, la condicional de \beta resulta Gamma, de modo que la marginal de \alpha se reduce a una integral unidimensional para integrar con integrate() y simular (\alpha, \beta) por composición. -->
-
 ### Justificación del modelo multiparamétrico y planteamiento con la a priori \texorpdfstring{$f(\alpha, \beta|\protect\underline{y}_0, a_0)$}{f(alpha, beta|y0, a0)}
+
+En ingeniería de confiabilidad, los tiempos hasta la falla $y_i > 0$ de componentes mecánicos o hidráulicos suelen presentar asimetría positiva y tasas de fallo no constantes, por lo que la distribución Exponencial resulta restrictiva y se requiere un **modelo Gamma biparamétrico** $y_i|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ con parámetro de forma $\alpha > 0$ y parámetro de tasa $\beta > 0$ desconocidos simultáneamente ($\boldsymbol{\theta} = (\alpha, \beta)$). Este escenario multiparamétrico resulta ideal para ilustrar la ***a priori* de potencia** (*power prior*), ya que permite incorporar registros históricos $\underline{y}_0$ de una generación anterior del componente regulando su peso mediante $a_0 \in [0, 1]$ y, a la vez, exige métodos numéricos y de simulación por carecer de familia conjugada cerrada en $(\alpha, \beta)$.
+
+Como ejercicio aplicado —declarando explícitamente que ambos conjuntos son **datos sintéticos simulados** en R—, se analiza el tiempo de operación hasta la falla (en cientos de horas) de válvulas hidráulicas de precisión:
+
+- **Datos históricos $\underline{y}_0$ ($n_0 = 60$):** registros de la generación previa del componente, simulados con `set.seed(2026)` desde $\mathcal{G}(\alpha_{\text{hist}} = 3.0,\; \beta_{\text{hist}} = 0.60)$ (media poblacional $\mu_{\text{hist}} = 5.00$ cientos de horas).
+- **Datos actuales $\underline{y}$ ($n = 15$):** ensayo acelerado de tamaño muestral reducido sobre la nueva línea de manufactura, simulados con `set.seed(2027)` desde $\mathcal{G}(\alpha_{\text{verdadero}} = 3.5,\; \beta_{\text{verdadero}} = 0.65)$ (media poblacional $\mu_{\text{verdadero}} \approx 5.38$ cientos de horas), representando un escenario de alta compatibilidad con ligera mejora operativa.
+
+Siguiendo la notación del curso (López de Castilla Vásquez, 2026), el modelo se especifica en tres pasos:
+
+1. **Distribución fundamental:** para cada unidad evaluada,
+   $$y_i|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta), \qquad f(y|\alpha, \beta) = \frac{\beta^{\alpha}}{\Gamma(\alpha)}\,y^{\alpha - 1}\exp\{-\beta y\}\,I_{(0, \infty)}(y)$$
+2. **Funciones de verosimilitud:** denotando los estadísticos suficientes $S = \sum_{i=1}^{n} y_i$, $P = \sum_{i=1}^{n} \log(y_i)$ para la muestra actual y $S_0 = \sum_{i=1}^{n_0} y_{0i}$, $P_0 = \sum_{i=1}^{n_0} \log(y_{0i})$ para la histórica:
+   $$L(\alpha, \beta|\underline{y}) = \frac{\beta^{n\alpha}}{[\Gamma(\alpha)]^{n}}\exp\big\{(\alpha - 1)P - \beta S\big\}, \qquad \big[L(\alpha, \beta|\underline{y}_0)\big]^{a_0} = \frac{\beta^{a_0 n_0 \alpha}}{[\Gamma(\alpha)]^{a_0 n_0}}\exp\big\{a_0(\alpha - 1)P_0 - a_0 \beta S_0\big\}$$
+3. **Construcción de la *a priori* de potencia $f(\alpha, \beta|\underline{y}_0, a_0)$ y factorización posterior:** se adopta una *a priori* inicial propia y débilmente informativa de componentes independientes $f_0(\alpha, \beta) = f_0(\alpha)\,f_0(\beta)$, con $\alpha \sim \mathcal{G}(c_1 = 1,\; d_1 = 0.01)$ y $\beta \sim \mathcal{G}(c_0 = 1,\; d_0 = 0.01)$ —equivalentes a exponenciales $\mathcal{E}(0.01)$ de media $100$ y desviación estándar $100$—, lo que garantiza la propiedad de $f(\alpha, \beta|\underline{y}_0, a_0)$ y de la posterior para todo $a_0 \in [0, 1]$. Definiendo el tamaño muestral efectivo $n^* = n + a_0 n_0$ y los estadísticos combinados $S^* = S + a_0 S_0$ y $P^* = P + a_0 P_0$, el núcleo de la distribución posterior conjunta es:
+   $$f(\alpha, \beta|\underline{y}, \underline{y}_0, a_0) \propto \frac{\beta^{n^*\alpha + c_0 - 1}}{[\Gamma(\alpha)]^{n^*}}\exp\big\{(\alpha - 1)P^* - (S^* + d_0)\beta\big\}\,\alpha^{c_1 - 1}\exp\{-d_1\alpha\}$$
+   Factorizando la densidad conjunta como $f(\alpha, \beta|\underline{y}, \underline{y}_0, a_0) = f(\beta|\alpha, \underline{y}, \underline{y}_0, a_0)\,f(\alpha|\underline{y}, \underline{y}_0, a_0)$, se observa que la **posterior condicional de $\beta$ dado $\alpha$** es exactamente Gamma:
+   $$\beta|\alpha, \underline{y}, \underline{y}_0, a_0 \sim \mathcal{G}\!\left(n^*\alpha + c_0,\; S^* + d_0\right)$$
+   Integrando $\beta \in (0, \infty)$ analíticamente se obtiene el núcleo unidimensional exacto de la **posterior marginal de $\alpha$**:
+   $$f(\alpha|\underline{y}, \underline{y}_0, a_0) \propto \frac{\Gamma(n^*\alpha + c_0)}{[\Gamma(\alpha)]^{n^*}\,(S^* + d_0)^{n^*\alpha + c_0}}\,\alpha^{c_1 - 1}\exp\big\{(\alpha - 1)P^* - d_1\alpha\big\}$$
+   Esta reducción permite hallar la constante de normalización $k$ mediante `integrate()`, calcular exactamente los momentos e intervalos HPD de $\alpha$, y simular $(\alpha, \beta)$ por **muestreo de rechazo** para $\alpha$ seguido de **muestreo por composición** para $\beta|\alpha$.
 
 ### Implementación computacional en R e inferencia marginal
 
+```{r m5-datos-posterior}
+library(ggplot2)
+
+alpha.hist.true <- 3.0; beta.hist.true <- 0.60
+alpha.true.m5   <- 3.5; beta.true.m5   <- 0.65
+
+RNGkind(sample.kind = "Rejection")
+set.seed(2026)
+n0.m5 <- 60
+y0.m5 <- rgamma(n0.m5, shape = alpha.hist.true, rate = beta.hist.true)
+
+set.seed(2027)
+n.m5 <- 15
+y.m5 <- rgamma(n.m5, shape = alpha.true.m5, rate = beta.true.m5)
+
+S0.m5 <- sum(y0.m5); P0.m5 <- sum(log(y0.m5)); y0.bar.m5 <- mean(y0.m5)
+S.m5  <- sum(y.m5);  P.m5  <- sum(log(y.m5));  y.bar.m5  <- mean(y.m5)
+
+c1.m5 <- 1; d1.m5 <- 0.01
+c0.m5 <- 1; d0.m5 <- 0.01
+
+log_nucleo_alpha <- function(a, n_eff, S_eff, P_eff) {
+  lgamma(n_eff * a + c0.m5) - n_eff * lgamma(a) -
+    (n_eff * a + c0.m5) * log(S_eff + d0.m5) +
+    (c1.m5 - 1) * log(a) + (a - 1) * P_eff - d1.m5 * a
+}
+
+construir_marginal_alpha <- function(n_eff, S_eff, P_eff, upper_init = 30) {
+  opt_mode <- optimize(function(a) log_nucleo_alpha(a, n_eff, S_eff, P_eff),
+                       interval = c(0.05, upper_init), maximum = TRUE, tol = 1e-10)
+  a_mode  <- opt_mode$maximum
+  log_max <- opt_mode$objective
+  eps <- 1e-4
+  d2 <- (log_nucleo_alpha(a_mode + eps, n_eff, S_eff, P_eff) - 2 * log_max +
+           log_nucleo_alpha(a_mode - eps, n_eff, S_eff, P_eff)) / (eps^2)
+  sd_approx <- if (is.finite(d2) && d2 < 0) sqrt(-1 / d2) else max(0.5, a_mode)
+  a_low  <- max(1e-4, a_mode - 8 * sd_approx)
+  a_high <- a_mode + 10 * sd_approx
+
+  nucleo <- function(a) exp(log_nucleo_alpha(a, n_eff, S_eff, P_eff) - log_max)
+  int_res <- integrate(nucleo, lower = a_low, upper = a_high, rel.tol = 1e-10)
+  k <- 1 / int_res$value
+  list(dens = function(a) k * nucleo(a), k = k, log_Z = log_max + log(int_res$value),
+       mode = a_mode, sd_approx = sd_approx, low = a_low, high = a_high)
+}
+
+muestrear_posterior_m5 <- function(n_eff, S_eff, P_eff, marg, m = 5000, seed = 500) {
+  K_f <- n_eff * log((S_eff + d0.m5) / n_eff) - P_eff + d1.m5
+  rate_g  <- min(marg$mode / (2.5 * marg$sd_approx^2), 0.5 * K_f)
+  shape_g <- max(1.05, marg$mode * rate_g)
+  if (shape_g >= n_eff + c1.m5 - 0.5) {
+    shape_g <- 0.5 * (n_eff + c1.m5)
+    rate_g  <- shape_g / marg$mode
+  }
+  ratio_fn <- function(a) marg$dens(a) / dgamma(a, shape = shape_g, rate = rate_g)
+  M <- 1.05 * optimize(ratio_fn, interval = c(marg$low, marg$high), maximum = TRUE, tol = 1e-8)$objective
+
+  RNGkind(sample.kind = "Rejection")
+  set.seed(seed)
+  alpha.sim <- numeric(m)
+  aceptados <- 0L; intentos <- 0L
+  while (aceptados < m) {
+    a_prop <- rgamma(1, shape = shape_g, rate = rate_g)
+    u <- runif(1)
+    intentos <- intentos + 1L
+    if (a_prop > 0 && u <= marg$dens(a_prop) / (M * dgamma(a_prop, shape = shape_g, rate = rate_g))) {
+      aceptados <- aceptados + 1L
+      alpha.sim[aceptados] <- a_prop
+    }
+  }
+  beta.sim <- rgamma(m, shape = n_eff * alpha.sim + c0.m5, rate = S_eff + d0.m5)
+  list(alpha = alpha.sim, beta = beta.sim, mu = alpha.sim / beta.sim,
+       tasa_aceptacion = m / intentos, intentos = intentos, M = M)
+}
+
+calc_hpd_q <- function(q_fn) {
+  if (requireNamespace("TeachingDemos", quietly = TRUE)) {
+    TeachingDemos::hpd(q_fn, conf = 0.95)
+  } else {
+    opt <- optimize(function(u) q_fn(u + 0.95) - q_fn(u), interval = c(0, 0.05), tol = 1e-7)
+    c(q_fn(opt$minimum), q_fn(opt$minimum + 0.95))
+  }
+}
+
+resumen_m5 <- function(a0, m = 5000, seed = 500) {
+  n_eff <- n.m5 + a0 * n0.m5
+  S_eff <- S.m5 + a0 * S0.m5
+  P_eff <- P.m5 + a0 * P0.m5
+  marg  <- construir_marginal_alpha(n_eff, S_eff, P_eff)
+
+  media_a <- integrate(function(a) a * marg$dens(a), lower = marg$low, upper = marg$high, rel.tol = 1e-9)$value
+  m2_a    <- integrate(function(a) a^2 * marg$dens(a), lower = marg$low, upper = marg$high, rel.tol = 1e-9)$value
+  var_a   <- m2_a - media_a^2; de_a <- sqrt(var_a); moda_a <- marg$mode
+
+  F.post.a <- function(x) {
+    if (x <= marg$low) return(0)
+    if (x >= marg$high) return(1)
+    integrate(marg$dens, lower = marg$low, upper = x, rel.tol = 1e-9)$value
+  }
+  q.post.a  <- function(p) uniroot(function(x) F.post.a(x) - p, interval = c(marg$low, marg$high), tol = 1e-8)$root
+  mediana_a <- q.post.a(0.5)
+  ic_cent_a <- c(q.post.a(0.025), q.post.a(0.975))
+  ic_hpd_a  <- calc_hpd_q(q.post.a)
+
+  sim <- muestrear_posterior_m5(n_eff, S_eff, P_eff, marg, m = m, seed = seed)
+
+  dens_b   <- function(b) sapply(b, function(bv) mean(dgamma(bv, shape = n_eff * sim$alpha + c0.m5, rate = S_eff + d0.m5)))
+  F.post.b <- function(b) mean(pgamma(b, shape = n_eff * sim$alpha + c0.m5, rate = S_eff + d0.m5))
+  b_low <- max(1e-4, min(sim$beta) * 0.5); b_high <- max(sim$beta) * 1.5
+  q.post.b  <- function(p) uniroot(function(x) F.post.b(x) - p, interval = c(b_low, b_high), tol = 1e-7)$root
+  media_b   <- mean(sim$beta); de_b <- sd(sim$beta); mediana_b <- q.post.b(0.5)
+  moda_b    <- optimize(dens_b, interval = c(quantile(sim$beta, 0.1), quantile(sim$beta, 0.9)),
+                        maximum = TRUE, tol = 1e-6)$maximum
+  ic_cent_b <- c(q.post.b(0.025), q.post.b(0.975))
+  ic_hpd_b  <- calc_hpd_q(q.post.b)
+
+  dev_fn   <- function(a, b) -2 * (n.m5 * a * log(b) - n.m5 * lgamma(a) + (a - 1) * P.m5 - b * S.m5)
+  E_dev    <- mean(dev_fn(sim$alpha, sim$beta))
+  dev_bar  <- dev_fn(media_a, media_b)
+  DIC      <- 2 * E_dev - dev_bar
+  neg2_log_m <- if (a0 > 0) -2 * (marg$log_Z - construir_marginal_alpha(a0 * n0.m5, a0 * S0.m5, a0 * P0.m5)$log_Z) else NA_real_
+
+  list(a0 = a0, n_eff = n_eff, marg = marg, sim = sim, dens_b = dens_b,
+       alpha_res = c(media = media_a, mediana = mediana_a, moda = moda_a, var = var_a, de = de_a,
+                     q1 = ic_cent_a[1], q2 = ic_cent_a[2], hpd1 = ic_hpd_a[1], hpd2 = ic_hpd_a[2]),
+       beta_res  = c(media = media_b, mediana = mediana_b, moda = moda_b, de = de_b,
+                     q1 = ic_cent_b[1], q2 = ic_cent_b[2], hpd1 = ic_hpd_b[1], hpd2 = ic_hpd_b[2]),
+       mu_res    = c(media = mean(sim$mu), mediana = median(sim$mu), de = sd(sim$mu),
+                     q1 = unname(quantile(sim$mu, 0.025)), q2 = unname(quantile(sim$mu, 0.975))),
+       DIC = DIC, neg2_log_m = neg2_log_m)
+}
+
+a0.grid.m5 <- c(0, 0.2, 0.5, 0.8, 1.0)
+lista.sens.m5 <- lapply(a0.grid.m5, function(a0) resumen_m5(a0, m = 5000, seed = 500))
+res.a0.0  <- lista.sens.m5[[1]]
+res.base  <- lista.sens.m5[[3]] # a0 = 0.50
+int.check.m5 <- integrate(res.base$marg$dens, lower = res.base$marg$low, upper = res.base$marg$high)$value
+
+a0.fino.m5 <- seq(0.05, 1.00, by = 0.05)
+mlc.fino.m5 <- sapply(a0.fino.m5, function(a0) {
+  mp <- construir_marginal_alpha(n.m5 + a0 * n0.m5, S.m5 + a0 * S0.m5, P.m5 + a0 * P0.m5)
+  m0 <- construir_marginal_alpha(a0 * n0.m5, a0 * S0.m5, a0 * P0.m5)
+  -2 * (mp$log_Z - m0$log_Z)
+})
+a0.opt.mlc.m5 <- a0.fino.m5[which.min(mlc.fino.m5)]
+```
+
+En los datos simulados, la muestra histórica ($n_0 = 60$) presenta una media empírica $\overline{y}_0 = `r round(y0.bar.m5, 4)`$ (con $S_0 = `r round(S0.m5, 2)`$, $P_0 = `r round(P0.m5, 2)`$), mientras que la muestra actual ($n = 15$) registra $\overline{y} = `r round(y.bar.m5, 4)`$ (con $S = `r round(S.m5, 2)`$, $P = `r round(P.m5, 2)`$). Tomando como escenario base de referencia un descuento intermedio $a_0 = 0.50$ —que incorpora $a_0 n_0 = 30$ observaciones históricas efectivas para un total efectivo $n^* = 45$—, la integración numérica con `integrate()` sobre la marginal de $\alpha$ entrega la constante normalizadora $k = `r round(res.base$marg$k, 4)`$ (verificando $\int f(\alpha|\underline{y}, \underline{y}_0, 0.5)\,d\alpha = `r round(int.check.m5, 6)`$).
+
+```{r m5-fig-actualizacion, fig.cap="Modelo 5 (A priori de Potencia): actualización bayesiana marginal de alpha y beta con a0 = 0.50."}
+marg.prior.05 <- construir_marginal_alpha(0.5 * n0.m5, 0.5 * S0.m5, 0.5 * P0.m5)
+sim.prior.05  <- muestrear_posterior_m5(0.5 * n0.m5, 0.5 * S0.m5, 0.5 * P0.m5, marg.prior.05, m = 5000, seed = 501)
+dens.b.prior  <- function(b) sapply(b, function(bv) mean(dgamma(bv, shape = 0.5 * n0.m5 * sim.prior.05$alpha + c0.m5, rate = 0.5 * S0.m5 + d0.m5)))
+
+grid.a.m5 <- seq(1.0, 7.5, length.out = 300)
+grid.b.m5 <- seq(0.15, 1.50, length.out = 300)
+
+df.act.m5 <- rbind(
+  data.frame(
+    valor = rep(grid.a.m5, 3),
+    densidad = c(marg.prior.05$dens(grid.a.m5), res.a0.0$marg$dens(grid.a.m5), res.base$marg$dens(grid.a.m5)),
+    curva = rep(c("A priori de potencia (a0 = 0.5)", "Evidencia actual (a0 = 0)", "Posterior (a0 = 0.5)"), each = length(grid.a.m5)),
+    parametro = "Parámetro de forma (alpha)"
+  ),
+  data.frame(
+    valor = rep(grid.b.m5, 3),
+    densidad = c(dens.b.prior(grid.b.m5), res.a0.0$dens_b(grid.b.m5), res.base$dens_b(grid.b.m5)),
+    curva = rep(c("A priori de potencia (a0 = 0.5)", "Evidencia actual (a0 = 0)", "Posterior (a0 = 0.5)"), each = length(grid.b.m5)),
+    parametro = "Parámetro de tasa (beta)"
+  )
+)
+df.act.m5$curva <- factor(df.act.m5$curva, levels = c("A priori de potencia (a0 = 0.5)", "Evidencia actual (a0 = 0)", "Posterior (a0 = 0.5)"))
+
+df.vline.m5 <- data.frame(
+  parametro = c("Parámetro de forma (alpha)", "Parámetro de tasa (beta)"),
+  verdadero = c(alpha.true.m5, beta.true.m5)
+)
+
+ggplot(df.act.m5, aes(x = valor, y = densidad, color = curva, linetype = curva)) +
+  geom_line(linewidth = 0.95) +
+  geom_vline(data = df.vline.m5, aes(xintercept = verdadero), linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  facet_wrap(~ parametro, scales = "free") +
+  scale_color_manual(values = c("#7F8C8D", "#E67E22", "#1F4E79")) +
+  labs(x = "Valor del parámetro", y = "Densidad marginal", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Como muestra el gráfico de actualización, para ambos parámetros $(\alpha, \beta)$ la distribución posterior con $a_0 = 0.50$ se posiciona como un compromiso entre la *a priori* de potencia derivada de $\underline{y}_0$ y la evidencia pura de la muestra actual ($a_0 = 0$), reduciendo marcadamente la dispersión posterior y cubriendo con holgura los valores verdaderos ($\alpha_{\text{verdadero}} = 3.5$, $\beta_{\text{verdadero}} = 0.65$).
+
+A partir de las distribuciones posteriores marginales en $a_0 = 0.50$ se obtienen los siguientes resúmenes inferenciales:
+
+- **Estimación puntual bajo funciones de pérdida:** debido a la ligera asimetría positiva de ambas marginales, los tres estimadores difieren entre sí:
+  - Para $\alpha$: media posterior (pérdida cuadrática) $= `r round(res.base$alpha_res["media"], 4)`$, mediana posterior (pérdida absoluta) $= `r round(res.base$alpha_res["mediana"], 4)`$ y moda posterior MAP (pérdida $0\text{--}1$) $= `r round(res.base$alpha_res["moda"], 4)`$.
+  - Para $\beta$: media posterior $= `r round(res.base$beta_res["media"], 4)`$, mediana posterior $= `r round(res.base$beta_res["mediana"], 4)`$ y moda posterior MAP $= `r round(res.base$beta_res["moda"], 4)`$.
+  - Adicionalmente, la vida media poblacional derivada $\mu = \alpha/\beta$ alcanza una media posterior de $`r round(res.base$mu_res["media"], 4)`$ cientos de horas (IC central $95\%$: $[`r round(res.base$mu_res["q1"], 4)`,\; `r round(res.base$mu_res["q2"], 4)`]$), muy cercana al valor verdadero $\mu_{\text{verdadero}} = 5.3846$.
+- **Intervalos de credibilidad al $95\%$ (central frente a HPD):** empleando las funciones cuantiles numéricas `q.post` y `hpd(q.post, conf = 0.95)`, para $\alpha$ el intervalo central es $[`r round(res.base$alpha_res["q1"], 4)`,\; `r round(res.base$alpha_res["q2"], 4)`]$ (amplitud $= `r round(res.base$alpha_res["q2"] - res.base$alpha_res["q1"], 4)`$) frente a un intervalo HPD más estrecho de $[`r round(res.base$alpha_res["hpd1"], 4)`,\; `r round(res.base$alpha_res["hpd2"], 4)`]$ (amplitud $= `r round(res.base$alpha_res["hpd2"] - res.base$alpha_res["hpd1"], 4)`$); de forma análoga, para $\beta$ el intervalo central es $[`r round(res.base$beta_res["q1"], 4)`,\; `r round(res.base$beta_res["q2"], 4)`]$ (amplitud $= `r round(res.base$beta_res["q2"] - res.base$beta_res["q1"], 4)`$) frente al HPD $[`r round(res.base$beta_res["hpd1"], 4)`,\; `r round(res.base$beta_res["hpd2"], 4)`]$ (amplitud $= `r round(res.base$beta_res["hpd2"] - res.base$beta_res["hpd1"], 4)`$).
+
 ### Simulación de valores y análisis de resultados según el parámetro \texorpdfstring{$a_0$}{a0}
 
-<!-- Simulación de (\alpha, \beta)|\underline{y} (primero \alpha de su marginal y luego \beta|\alpha) para distintos valores de a_0; estimadores e intervalos marginales; propiedades del método observadas en el ejercicio. -->
+```{r m5-montecarlo}
+h.media.a <- mean(res.base$sim$alpha)
+ee.media.a <- sd(res.base$sim$alpha) / sqrt(5000)
+h.var.a <- var(res.base$sim$alpha)
+prob.gt3.exact <- integrate(res.base$marg$dens, lower = 3, upper = res.base$marg$high, rel.tol = 1e-9)$value
+h.prob.gt3 <- mean(res.base$sim$alpha > 3)
+ee.prob.gt3 <- sqrt(var(res.base$sim$alpha > 3) / 5000)
+
+tab.mc.m5 <- data.frame(
+  Cantidad = c(
+    "$\\mathbb{E}[\\alpha|\\underline{y}, \\underline{y}_0, 0.5]$",
+    "$\\text{Var}(\\alpha|\\underline{y}, \\underline{y}_0, 0.5)$",
+    "$\\Pr(\\alpha > 3|\\underline{y}, \\underline{y}_0, 0.5)$"
+  ),
+  Exacto = sprintf("%.4f", c(res.base$alpha_res["media"], res.base$alpha_res["var"], prob.gt3.exact)),
+  MonteCarlo = sprintf("%.4f", c(h.media.a, h.var.a, h.prob.gt3)),
+  EE_MC = c(sprintf("%.4f", ee.media.a), "--", sprintf("%.4f", ee.prob.gt3))
+)
+
+knitr::kable(
+  tab.mc.m5,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r"),
+  col.names = c("Cantidad inferencial", "Integración exacta", "Muestreo de rechazo ($\\bar{h}$)", "Error estándar ($EE_{\\bar{h}}$)"),
+  caption = "Modelo 5: verificación del muestreo de rechazo (m = 5000) frente a la integración numérica exacta para alpha (a0 = 0.50)."
+)
+```
+
+Para generar muestras de la posterior conjunta no conjugada $(\alpha, \beta)|\underline{y}, \underline{y}_0, a_0$ (`set.seed(500)`), se implementó un **muestreo de rechazo con bucle `while`** hasta completar exactamente $m = 5{,}000$ realizaciones aceptadas de $\alpha$ empleando una envolvente Gamma de colas más pesadas que la marginal objetivo (alcanzando una tasa de aceptación de $`r round(100 * res.base$sim$tasa_aceptacion, 2)`\%$ en $`r res.base$sim$intentos`$ propuestas), seguido de **muestreo por composición** $\beta^{(j)}|\alpha^{(j)} \sim \mathcal{G}(n^*\alpha^{(j)} + c_0,\; S^* + d_0)$. Como confirma la tabla de verificación, las aproximaciones simuladas concuerdan con los valores exactos de integración unidimensional dentro de su error estándar $EE_{\bar{h}}$.
+
+A continuación se evalúa la sensibilidad de la posterior conjunta frente al parámetro de descuento $a_0 \in \{0,\; 0.2,\; 0.5,\; 0.8,\; 1.0\}$, reportando conjuntamente los criterios cuantitativos $\text{DIC}(a_0)$ y $\text{MLC}(a_0) = -2\log m(a_0)$.
+
+```{r m5-tabla-sensibilidad}
+tab.sens.m5 <- do.call(rbind, lapply(lista.sens.m5, function(r) {
+  data.frame(
+    a0 = sprintf("%.1f", r$a0),
+    n_eff = sprintf("%.0f", r$n_eff),
+    a_med = sprintf("%.3f", r$alpha_res["media"]),
+    a_de  = sprintf("%.3f", r$alpha_res["de"]),
+    a_ic  = sprintf("[%.2f, %.2f]", r$alpha_res["q1"], r$alpha_res["q2"]),
+    b_med = sprintf("%.3f", r$beta_res["media"]),
+    b_de  = sprintf("%.3f", r$beta_res["de"]),
+    b_ic  = sprintf("[%.2f, %.2f]", r$beta_res["q1"], r$beta_res["q2"]),
+    DIC   = sprintf("%.2f", r$DIC),
+    MLC   = ifelse(is.na(r$neg2_log_m), "--", sprintf("%.2f", r$neg2_log_m))
+  )
+}))
+
+knitr::kable(
+  tab.sens.m5,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("c", "r", "r", "r", "c", "r", "r", "c", "r", "r"),
+  col.names = c("$a_0$", "$n^*$", "$\\mathbb{E}[\\alpha]$", "DE($\\alpha$)", "IC 95\\% ($\\alpha$)",
+                "$\\mathbb{E}[\\beta]$", "DE($\\beta$)", "IC 95\\% ($\\beta$)", "DIC", "MLC"),
+  caption = "Modelo 5: sensibilidad de las posteriores marginales de (alpha, beta) y criterios DIC/MLC frente a a0."
+)
+```
+
+```{r m5-fig-sensibilidad, fig.cap="Modelo 5 (A priori de Potencia): sensibilidad de las densidades posteriores marginales de alpha y beta frente al parámetro de descuento a0."}
+df.sens.m5 <- do.call(rbind, lapply(lista.sens.m5, function(r) {
+  lbl <- paste0("a0 = ", sprintf("%.1f", r$a0))
+  rbind(
+    data.frame(valor = grid.a.m5, densidad = r$marg$dens(grid.a.m5), escenario = lbl, parametro = "Parámetro de forma (alpha)"),
+    data.frame(valor = grid.b.m5, densidad = r$dens_b(grid.b.m5),    escenario = lbl, parametro = "Parámetro de tasa (beta)")
+  )
+}))
+df.sens.m5$escenario <- factor(df.sens.m5$escenario, levels = paste0("a0 = ", sprintf("%.1f", a0.grid.m5)))
+
+ggplot(df.sens.m5, aes(x = valor, y = densidad, color = escenario, linetype = escenario)) +
+  geom_line(linewidth = 0.9) +
+  geom_vline(data = df.vline.m5, aes(xintercept = verdadero), linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  facet_wrap(~ parametro, scales = "free") +
+  scale_color_manual(values = c("#95A5A6", "#5DADE2", "#2E86C1", "#1F618D", "#154360")) +
+  labs(x = "Valor del parámetro", y = "Densidad marginal", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+El análisis de sensibilidad confirma empíricamente las propiedades teóricas de la *a priori* de potencia (Ibrahim et al., 2015):
+
+- **Reducción progresiva de la incertidumbre:** al aumentar $a_0$ de $0$ (sin datos históricos, $n^* = 15$) a $1.0$ (préstamo completo, $n^* = 75$), la desviación estándar posterior de $\alpha$ se reduce en $`r round((1 - lista.sens.m5[[5]]$alpha_res["de"] / res.a0.0$alpha_res["de"]) * 100, 1)`\%$ (de $`r round(res.a0.0$alpha_res["de"], 3)`$ a $`r round(lista.sens.m5[[5]]$alpha_res["de"], 3)`$) y la de $\beta$ en $`r round((1 - lista.sens.m5[[5]]$beta_res["de"] / res.a0.0$beta_res["de"]) * 100, 1)`\%$ (de $`r round(res.a0.0$beta_res["de"], 3)`$ a $`r round(lista.sens.m5[[5]]$beta_res["de"], 3)`$), estrechando drásticamente los intervalos de credibilidad al $95\%$.
+- **Comportamiento de los criterios guía (DIC y MLC) y cautela ante el sobre-préstamo:** dada la alta compatibilidad entre $\underline{y}_0$ y $\underline{y}$, tanto DIC como MLC descienden monótonamente alcanzando su mínimo en $a_{0,\text{MLC}}^{\text{opt}} = `r sprintf("%.2f", a0.opt.mlc.m5)`$. Sin embargo, en concordancia con la advertencia teórica de Ibrahim et al. (2015), dado que $n = 15 \ll n_0 = 60$, fijar $a_0 = 1$ permitiría que los datos históricos representen el $80\%$ de la muestra efectiva y desplacen la media posterior de $\alpha$ hacia los registros pasados ($\mathbb{E}[\alpha] \approx 3.09$ frente a $\alpha_{\text{verdadero}} = 3.5$). Por ello, el análisis de sensibilidad valida la adopción de un descuento intermedio como $a_0 \in [0.2, 0.5]$, que captura gran parte de la ganancia de precisión sin sacrificar la influencia de la muestra actual.
+- **Propiedades computacionales verificadas:** aunque el modelo Gamma biparamétrico carece de conjugación conjunta en $(\alpha, \beta)$, la factorización condicional $\beta|\alpha \sim \mathcal{G}(\cdot, \cdot)$ redujo la integración numérica a una sola dimensión (`integrate()`), permitiendo ejecutar el muestreo de rechazo con bucle `while` y la estimación de intervalos HPD marginales de forma exacta y computacionalmente eficiente.
 
 
 # Cierre
@@ -1214,13 +1590,21 @@ Los resultados muestran en la práctica las propiedades del método de referenci
 \setlength{\parindent}{0em}
 \setlength{\leftskip}{0em}
 
+Baeten, D., Baraliakos, X., Braun, J., Sieper, J., Emery, P., van der Heijde, D., McInnes, I., van Laar, J. M., Landewé, R., Wordsworth, P., Wollenhaupt, J., Kellner, H., Paramarta, J., Wei, J., Brachat, A., Bek, S., Laurent, D., Li, Y., Wang, Y. A., ... Hueber, W. (2013). Anti-interleukin-17A monoclonal antibody secukinumab in treatment of ankylosing spondylitis: A randomised, double-blind, placebo-controlled trial. *The Lancet*, 382(9906), 1705–1713.
+
 Boyd, S., & Vandenberghe, L. (2004). *Convex optimization*. Cambridge University Press.
+
+Chen, M.-H., Ibrahim, J. G., Lam, P., Yu, A., & Zhang, Y. (2011). Bayesian design of non-inferiority trials for medical devices using historical data. *Biometrics*, 67(3), 1163–1170.
 
 Dudík, M., Phillips, S. J., & Schapire, R. E. (2007). Maximum entropy density estimation with generalized regularization and an application to species distribution modeling. *Journal of Machine Learning Research*, 8, 1217–1260.
 
 Gelfand, I. M., & Fomin, S. V. (1963). *Calculus of variations* (R. A. Silverman, Trad.). Prentice-Hall.
 
 Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2014). *Bayesian data analysis* (3rd ed.). Chapman & Hall/CRC.
+
+Ibrahim, J. G., & Chen, M.-H. (2000). Power prior distributions for regression models. *Statistical Science*, 15(1), 46–60.
+
+Ibrahim, J. G., Chen, M.-H., Gwon, Y., & Chen, F. (2015). The power prior: Theory and applications. *Statistics in Medicine*, 34(28), 3724–3749.
 
 Kass, R. E., & Wasserman, L. (1996). The selection of prior distributions by formal rules. *Journal of the American Statistical Association*, 91(435), 1343–1370.
 
