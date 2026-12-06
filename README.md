@@ -33,11 +33,11 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 ### 2. Aplicaciones Prácticas en R (`comandos/mt_aplicaciones.R` e informe)
 Implementación independiente de un método por modelo paramétrico (integración numérica con `integrate()`, Monte Carlo y muestreo de rechazo cuando corresponde):
 
-- [ ] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Método de Cuantiles*
+- [ ] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Emparejamiento de Momentos*
 - [ ] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Máxima Entropía (MaxEnt)*
-- [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Emparejamiento de Momentos*
-- [ ] **Modelo 4 — Poisson** $y|\theta \sim \mathcal{P}(\theta)$ $\longrightarrow$ *A priori de Potencia*
-- [ ] **Modelo 5 — Gamma multiparamétrico** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Referencia (Bernardo)*
+- [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Método de Cuantiles*
+- [ ] **Modelo 4 — Gamma uniparamétrico** $y|\theta \sim \mathcal{G}(\theta, \beta_0)$ $\longrightarrow$ *A priori de Referencia (Bernardo)*
+- [ ] **Modelo 5 — Gamma multiparamétrico (2 parámetros)** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Potencia*
 
 ### 3. Cierre y Compilación
 - [ ] **Síntesis de resultados, conclusiones, recomendaciones y limitaciones**
