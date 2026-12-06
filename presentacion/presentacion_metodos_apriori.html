@@ -1,1 +1,121 @@
-
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinco métodos para determinar una distribución a priori</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--gold:#d4af37;--gold2:#f3dc8a;--tx:#ece6d6;--mu:#8d8672;--ln:#2a2619;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:300 clamp(14px,1.5vw,19px)/1.5 Jost,system-ui,sans-serif}
+.idx{display:flex;flex-direction:column;align-items:center;gap:2.4vh}.row{display:flex;gap:1.4vw;justify-content:center;flex-wrap:wrap;width:100%}.row .card{text-align:center;cursor:pointer}.sm{padding:.8em 1.6em;min-width:150px;color:var(--mu)}.sm b{font-size:1.3em;display:inline;margin-right:.5em}.mt{flex:1 1 150px;max-width:210px;padding:1.8em 1em;border-color:var(--gold);background:linear-gradient(160deg,#2a2009,#141416);font-family:'Cormorant Garamond',serif;font-size:1.2em;color:var(--gold2);box-shadow:0 0 34px rgba(212,175,55,.14)}.mk{display:block;font-size:3em;color:var(--gold);line-height:1}.mt em{display:block;font:300 .55em Jost,sans-serif;letter-spacing:.3em;color:var(--mu);margin-bottom:.8em}.mt:hover{transform:translateY(-8px) scale(1.04)!important;box-shadow:0 0 44px rgba(212,175,55,.3)}.sm:hover{color:var(--gold2)}#tr{position:fixed;inset:0;z-index:40;pointer-events:none;background:linear-gradient(105deg,#0a0a0b 42%,#d4af37 50%,#0a0a0b 58%);transform:translateX(-110%)}#tr.run{animation:wp .95s cubic-bezier(.7,0,.3,1)}@keyframes wp{0%{transform:translateX(-110%)}45%,55%{transform:translateX(0)}100%{transform:translateX(110%)}}.sl.on>*{animation:up .8s both}.sl.on>*:nth-child(2){animation-delay:.1s}.sl.on>*:nth-child(3){animation-delay:.2s}.sl.on>*:nth-child(4){animation-delay:.3s}@keyframes up{from{opacity:0;transform:translateY(22px)}}.cov{display:grid;grid-template-columns:1.5fr 1fr;gap:4vw;align-items:center}.lg{justify-self:center;width:min(30vw,340px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold);cursor:pointer;animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(212,175,55,.2))}.lg img{width:100%;height:100%;object-fit:contain}@keyframes fl{50%{transform:translateY(-12px)}}#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1.4vw;align-items:stretch}.ar{align-self:center;color:var(--gold);font-size:2em;animation:nd 1.6s ease-in-out infinite}@keyframes nd{50%{transform:translateX(6px)}}.flow b{font-size:1.7em;margin:.3em 0}h1{background:linear-gradient(90deg,#b8932b,#f3dc8a,#b8932b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}@keyframes sh{to{background-position:-200% 0}}.card:hover{box-shadow:0 0 28px rgba(212,175,55,.18)}.sl{z-index:1;position:absolute;inset:0;padding:6vh 7vw 9vh;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .6s;overflow-y:auto;background:radial-gradient(ellipse at 80% 0,#1d1708 0,transparent 55%)}
+.sl.on{opacity:1;pointer-events:auto;transform:none}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--gold2)}
+h1{font-size:clamp(34px,6vw,86px);line-height:1.02}h2{font-size:clamp(28px,4vw,56px);margin-bottom:2vh}h3{font-size:1.5em}
+.ey{letter-spacing:.3em;text-transform:uppercase;font-size:.7em;color:var(--gold);margin-bottom:1.5vh}
+.rule{width:80px;height:1px;background:var(--gold);margin:3vh 0}
+.grid{display:grid;gap:1.6vw;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:4px;padding:1.6em;transition:.3s;cursor:default}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2em;color:var(--gold);font-weight:400;line-height:1}
+.idx .card{cursor:pointer}.idx .card:hover{background:#1c180c}
+.f{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(18px,2.4vw,34px);color:var(--gold2);padding:.7em 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin:1.5vh 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+.chip{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:.2em .9em;border-radius:99px;font-size:.75em;margin-top:1.5vh}
+.pc li{list-style:none;padding:.7em 0;border-bottom:1px solid var(--ln)}
+.pro li:before{content:"✦ ";color:var(--gold)}.con li:before{content:"✕ ";color:#a35a4a}
+svg{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.sd{font-size:.8em;color:var(--mu);margin-top:1vh}.sd span{color:var(--gold2)}
+table{border-collapse:collapse;width:100%}th,td{padding:.6em;text-align:center;border-bottom:1px solid var(--ln);font-size:.85em}th{color:var(--gold);font-weight:400}td:first-child{text-align:left;font-family:'Cormorant Garamond',serif;font-size:1.3em;color:var(--gold2)}
+.dot{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:rgba(212,175,55,calc(var(--v)*.18));color:#fff;font-size:.85em}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:2px;background:var(--gold);transition:.5s;z-index:20}
+#nav{position:fixed;right:5vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;z-index:20;color:var(--mu);font-size:.8em}
+button{background:none;border:1px solid var(--gold);color:var(--gold);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;transition:.3s}button:hover{background:var(--gold);color:#000}
+#ib{position:fixed;left:5vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));z-index:20;transform:scale(0);transition:.5s cubic-bezier(.3,1.6,.5,1);font-size:20px}#ib.on{transform:scale(1)}
+#ov{position:fixed;inset:0;z-index:30;background:rgba(5,5,6,.96);padding:8vh 7vw;opacity:0;pointer-events:none;transition:.4s;overflow:auto}#ov.on{opacity:1;pointer-events:auto}
+@media(max-width:700px){.cov{grid-template-columns:1fr}.lg{width:55vw}.two,.flow{grid-template-columns:1fr}.ar{transform:rotate(90deg);text-align:center;animation:none}.sl{padding:5vh 6vw 12vh}}
+</style></head><body>
+<canvas id="bg"></canvas><div id="bar"></div><div id="deck"></div>
+<button id="ib" title="Índice">◈</button>
+<div id="nav"><span id="ct"></span><button id="pv">←</button><button id="nx">→</button></div>
+<div id="ov"><div class="ey" style="text-align:center">Índice</div><div class="idx" id="ovg"></div></div>
+<script>
+const lg=x=>{let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of [76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5])s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)};
+const gam=(k,r)=>x=>x<=0?0:Math.exp(k*Math.log(r)+(k-1)*Math.log(x)-r*x-lg(k));
+const bet=(a,b)=>x=>x<=0||x>=1?0:Math.exp(lg(a+b)-lg(a)-lg(b)+(a-1)*Math.log(x)+(b-1)*Math.log(1-x));
+const nor=s=>x=>Math.exp(-x*x/(2*s*s))/(s*2.5066);
+const lgn=(m,s)=>x=>x<=0?0:Math.exp(-Math.pow(Math.log(x/m),2)/(2*s*s))/(x*s*2.5066);
+function plot(fn,x0,x1,cap){let p=[],mx=0;for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200,y=fn(x);p.push([x,y]);mx=Math.max(mx,y)}mx=Math.min(mx,cap||99)*1.1;
+const d=p.map(([x,y],i)=>`${i?'L':'M'}${(40+(x-x0)/(x1-x0)*540).toFixed(1)},${(250-Math.min(y,mx)/mx*220).toFixed(1)}`).join('');
+return `<svg viewBox="0 0 600 280"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".45"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><path d="${d}L580,250L40,250Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#f3dc8a" stroke-width="2.5"/><path d="M40,250H580" stroke="#8d8672"/><text x="40" y="272" fill="#8d8672" font-size="13">${x0}</text><text x="580" y="272" fill="#8d8672" font-size="13" text-anchor="end">${x1}</text><text x="310" y="272" fill="#8d8672" font-size="13" text-anchor="middle">θ</text></svg>`}
+const M=[
+{n:'Principio de Máxima Entropía',r:'Modelo Normal, σ² conocida',f:['max H(π) = −∫ π ln π','π(θ) ∝ exp{ −Σ λᵢ gᵢ(θ) }'],
+ c:[['σ',.5,3,.1,1]],ch:v=>[plot(nor(v[0]),-6,6),'N(0,σ²): máxima entropía con media y varianza fijas'],
+ pro:['Añade solo lo que se sabe','Solución única y cerrada','Conecta con la familia exponencial'],con:['Depende de elegir las restricciones','No invariante a reparametrizaciones','Puede no tener solución'],
+ es:['Media y varianza conocidas → Normal','Soporte acotado, sin más datos → Uniforme','Solo media positiva → Exponencial']},
+{n:'A priori de Referencia (Bernardo)',r:'Modelo Gamma uniparamétrico',f:['π(θ) ∝ exp{ E[ ln p(θ | yⁿ) ] },  n → ∞','Jeffreys: π(θ) ∝ √I(θ)'],
+ c:[],ch:()=>[plot(bet(.5,.5),0,1,4),'Ejemplo Bernoulli: Beta(½, ½), la referencia de Jeffreys'],
+ pro:['Mínima influencia subjetiva','Invariante ante reparametrización','Buenas propiedades frecuentistas'],con:['Cálculo difícil con varios parámetros','Suele ser impropia','Depende del orden de los parámetros'],
+ es:['Sin información previa fiable','Análisis objetivo o regulatorio','Línea base para el análisis de sensibilidad']},
+{n:'A priori de Potencia',r:'Modelo Gamma de dos parámetros',f:['π(θ | D₀, a₀) ∝ L(θ | D₀)^a₀ · π₀(θ)','0 ≤ a₀ ≤ 1'],
+ c:[['a₀',0,1,.05,.5]],ch:v=>[plot(gam(1+v[0]*10,v[0]*8+.5),0,4),'Datos históricos (n=10): a₀ regula su peso en la a priori'],
+ pro:['Incorpora datos históricos','a₀ controla cuánto pesan','Suele conservar conjugación'],con:['Elegir a₀ es delicado','Exige datos previos comparables','Riesgo de conflicto a priori–datos'],
+ es:['Ensayos clínicos con control histórico','Estudios que se repiten en el tiempo','Existen datos previos disponibles']},
+{n:'Método de Cuantiles',r:'Modelo Exponencial',f:['F(qᵢ ; φ) = pᵢ ,   i = 1…k','LogN: σ = ln(q₉₅ / q₅₀) / 1,645'],
+ c:[['q₉₅ / q₅₀',1.5,8,.1,3]],ch:v=>[plot(lgn(1,Math.log(v[0])/1.645),0,8),'Mediana = 1; el cuantil 95 fija la dispersión'],
+ pro:['Intuitivo para expertos','Los cuantiles son fáciles de elicitar','Sirve para cualquier familia'],con:['La solución no siempre es única','Controla poco las colas','Sensible al sesgo del experto'],
+ es:['Elicitación con expertos','Parámetros positivos o de escala','Se cuenta con pocas cifras de opinión']},
+{n:'Emparejamiento de Momentos',r:'Modelo Bernoulli',f:['E[θ] = μ ,   Var[θ] = σ²','Beta: a = μ( μ(1−μ)/σ² − 1 ),  b = a(1−μ)/μ'],
+ c:[['media μ',.1,.9,.01,.3],['desv. σ',.05,.25,.01,.12]],ch:v=>{const m=v[0],k=Math.max(m*(1-m)/(v[1]*v[1])-1,.6);return[plot(bet(m*k,(1-m)*k),0,1,8),`Beta(${(m*k).toFixed(1)}; ${((1-m)*k).toFixed(1)}) con esa media y desviación`]},
+ pro:['Cálculo inmediato','Conjugadas explícitas','Fácil de comunicar'],con:['Ignora la forma completa','Momentos mal elicitados sesgan','No garantiza colas razonables'],
+ es:['Media y varianza aproximadas conocidas','Proporciones (Bernoulli)','Prototipado rápido']}];
+const EX=[{t:'Normal con σ² conocida',d:'yᵢ | θ ~ N(θ, 1), n = 5, ȳ = 1,2. Se sabe E[θ] = 0 y Var[θ] = 4',m:'MEP con media y varianza fijas ⇒ π = N(0, 4)',big:'N(1,14; 0,19)',r:'Posterior conjugada: media 6/5,25 y varianza 1/5,25'},{t:'Gamma con forma θ desconocida',d:'yᵢ | θ ~ G(θ, β₀) con β₀ conocido y sin información previa',m:'Referencia: π(θ) ∝ √ψ′(θ), con ψ′ la función trigamma',big:'integrate()',r:'Constante normalizante y posterior calculadas numéricamente en R'},{t:'Gamma de dos parámetros',d:'Estudio histórico con n₀ = 20 y estudio actual con n = 10',m:'Potencia con a₀ = 0,5: L(θ | D₀)^0,5 · π₀(θ)',big:'n efectivo = 20',r:'Los datos históricos aportan 10 observaciones equivalentes'},{t:'Exponencial f(y | θ) = θe^(−θy)',d:'Un experto da mediana 0,5 y cuantil 95 % de 1,5 para θ',m:'Cuantiles: resolver F(q; a, b) = p numéricamente',big:'≈ Gamma(2; 3,4)',r:'Hiperparámetros hallados con uniroot u optim en R'},{t:'Bernoulli y | θ ~ B(θ)',d:'Tasa esperada 30 % con σ = 0,12; luego se observan 7 éxitos en 20',m:'Momentos: a = 4,07 y b = 9,51 ⇒ a priori Beta',big:'Beta(11,1; 22,5)',r:'Posterior con media ≈ 0,33'}];
+const val=M.map(m=>m.c.map(c=>c[4]));
+const P=[['Info externa','Cuánta información ajena a los datos exige'],['Integrabilidad','¿Es propia? ∫π(θ)dθ < ∞'],['Invarianza','Misma a priori bajo θ → g(θ)'],['Robustez','Resiste mala especificación y colas pesadas'],['Tratabilidad','Posterior analítica o simulable']];
+const sc=[[3,4,2,3,3],[5,3,5,4,2],[2,5,3,3,3],[2,5,2,3,4],[2,5,2,2,5]];
+const S=[];
+S.push({t:'Portada',h:`<div class="cov"><div><div class="ey">Universidad Nacional Agraria La Molina · Estadística Bayesiana</div><h1>Cinco métodos para determinar<br>una distribución a priori</h1><div class="rule"></div><p style="color:var(--mu)">Máxima Entropía · Referencia · Potencia · Cuantiles · Momentos</p></div><label class="lg" id="lgo"><input type="file" accept="image/*" hidden id="lf"><img src="logo.png" alt="Logo UNALM" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none">Logo UNALM<br><small style="color:var(--mu)">clic para cargar</small></span></label></div>`});
+S.push({t:'Índice',h:'__IDX__'});
+S.push({t:'Introducción',h:`<div class="ey">Introducción</div><h2>¿Por qué importa la a priori?</h2><div class="f" style="text-align:center">π(θ | y) ∝ L(y | θ) · <span style="color:var(--gold)">π(θ)</span></div><div class="grid"><div class="card"><b>01</b>Resume el conocimiento previo del problema</div><div class="card"><b>02</b>Pesa más cuando hay pocos datos</div><div class="card"><b>03</b>Cambia estimadores, intervalos y decisiones</div></div>`});
+S.push({t:'Propiedades',h:`<div class="ey">Propiedades</div><h2>Cinco criterios para juzgar una a priori</h2><div class="grid">${P.map((p,i)=>`<div class="card"><b>${i+1}</b><h3>${p[0]}</h3><p style="color:var(--mu);font-size:.85em">${p[1]}</p></div>`).join('')}</div>`});
+M.forEach((m,i)=>{const k=i+1;
+S.push({t:`M${k} · Fundamento`,m:i,h:`<div class="two"><div><div class="ey">Método ${k} · Fundamento y fórmulas</div><h2>${m.n}</h2><div class="f">${m.f[0]}</div><div class="f" style="font-size:clamp(15px,1.8vw,26px);margin-top:0;border-top:0">${m.f[1]}</div><span class="chip">Aplicación en R: ${m.r}</span></div><div class="card">${m.c.map((c,j)=>`<input type="range" data-m="${i}" data-k="${j}" min="${c[1]}" max="${c[2]}" step="${c[3]}" value="${c[4]}"><div class="sd">${c[0]} = <span id="v${i}${j}">${c[4]}</span></div>`).join('')}<div id="ch${i}"></div><div class="sd" id="nt${i}"></div></div></div>`});
+S.push({t:`M${k} · Ventajas`,h:`<div class="ey">Método ${k} · ${m.n}</div><h2>Ventajas y desventajas</h2><div class="two" style="align-items:start"><div class="card"><h3>Ventajas</h3><ul class="pc pro">${m.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card"><h3>Desventajas</h3><ul class="pc con">${m.con.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`});
+S.push({t:`M${k} · Escenarios`,h:`<div class="ey">Método ${k} · ${m.n}</div><h2>Escenarios idóneos</h2><div class="grid">${m.es.map((x,j)=>`<div class="card"><b>${j+1}</b><p style="margin-top:.8em">${x}</p></div>`).join('')}</div>`});
+const e=EX[i];S.push({t:`M${k} · Ejemplo`,h:`<div class="ey">Método ${k} · Ejemplo de aplicación</div><h2>${e.t}</h2><div class="flow"><div class="card"><div class="ey">Datos</div>${e.d}</div><span class="ar">→</span><div class="card"><div class="ey">Método</div>${e.m}</div><span class="ar">→</span><div class="card"><div class="ey">Resultado</div><b>${e.big}</b>${e.r}</div></div>`});});
+S.push({t:'Comparación',h:`<div class="ey">Contraste</div><h2>Los métodos frente a frente</h2><div style="overflow-x:auto"><table><tr><th></th>${P.map(p=>`<th>${p[0]}</th>`).join('')}</tr>${M.map((m,i)=>`<tr><td>${m.n.replace('A priori de ','').replace('Principio de ','')}</td>${sc[i].map(v=>`<td><span class="dot" style="--v:${v}">${v}</span></td>`).join('')}</tr>`).join('')}</table></div><p class="sd">Valoración cualitativa 1–5 (mayor = mejor cumplimiento); ajústala con tu criterio.</p>`});
+S.push({t:'Conclusión',h:`<div class="ey">Conclusión</div><h2>¿Qué método elegir?</h2><div class="grid"><div class="card"><b>I</b>Sin información: <i>Referencia</i></div><div class="card"><b>II</b>Con datos históricos: <i>Potencia</i></div><div class="card"><b>III</b>Con expertos: <i>Cuantiles o Momentos</i></div><div class="card"><b>IV</b>Con restricciones claras: <i>Máxima Entropía</i></div></div><p class="sd" style="margin-top:3vh">Siempre conviene un análisis de sensibilidad entre varias a prioris.</p>`});
+S.push({t:'Bibliografía',h:`<div class="ey">Referencias</div><h2>Bibliografía</h2><ul class="pc" style="max-width:900px;font-size:.9em">${['Jaynes, E. T. (1957). Information theory and statistical mechanics. <i>Physical Review</i>, 106.','Bernardo, J. M. (1979). Reference posterior distributions for Bayesian inference. <i>JRSS B</i>, 41.','Berger, J. O., Bernardo, J. M. y Sun, D. (2009). The formal definition of reference priors. <i>Annals of Statistics</i>, 37.','Ibrahim, J. G. y Chen, M.-H. (2000). Power prior distributions for regression models. <i>Statistical Science</i>, 15.','Robert, C. P. (2007). <i>The Bayesian Choice</i>. Springer.','Gelman, A. et al. (2013). <i>Bayesian Data Analysis</i> (3.ª ed.). CRC Press.'].map(x=>`<li>${x}</li>`).join('')}</ul>`});
+const idx=[['Introducción',2],['Propiedades',3],...M.map((m,i)=>['M'+(i+1)+' · '+m.n,4+i*4]),['Comparación',24],['Conclusión',25],['Bibliografía',26]];
+const cd=(x,i)=>`<div class="card ${i>1&&i<7?'mt':'sm'}" onclick="jump(${x[1]})">${i>1&&i<7?`<span class="mk">${i-1}</span><em>MÉTODO</em>${M[i-2].n}`:`<b>${String(i+1).padStart(2,'0')}</b>${x[0]}`}</div>`;
+const rw=(a,b)=>`<div class="row">${idx.slice(a,b).map((x,j)=>cd(x,a+j)).join('')}</div>`;
+const ig=rw(0,2)+rw(2,7)+rw(7,10);
+S[1].h=`<div class="ey" style="text-align:center">Índice interactivo</div><h2 style="text-align:center">Elige a dónde ir</h2><div class="idx">${ig}</div>`;
+document.getElementById('ovg').innerHTML=ig;
+document.getElementById('deck').innerHTML=S.map(s=>`<section class="sl">${s.h}</section>`).join('');
+const sl=[...document.querySelectorAll('.sl')];let cur=0;
+function draw(i){const m=M[i],[h,n]=m.ch(val[i]);document.getElementById('ch'+i).innerHTML=h;document.getElementById('nt'+i).textContent=n}
+M.forEach((_,i)=>draw(i));
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.m===undefined)return;const i=+t.dataset.m,k=+t.dataset.k;val[i][k]=+t.value;document.getElementById('v'+i+k).textContent=t.value;draw(i)});
+function go(i){cur=Math.max(0,Math.min(sl.length-1,i));sl.forEach((s,j)=>{const o=j-cur;s.style.transform='translateX('+o*45+'vw)';s.style.opacity=Math.abs(o)<1?1:0;s.classList.toggle('on',j==cur)});document.getElementById('bar').style.width=(cur+1)/sl.length*100+'%';document.getElementById('ct').textContent=(cur+1)+' / '+sl.length;document.getElementById('ib').classList.toggle('on',cur>1)}
+function ov(f){document.getElementById('ov').classList.toggle('on',f)}
+function jump(i){ov(0);go(i)}
+document.getElementById('lf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('lgo').innerHTML='<img src="'+r.result+'" alt="Logo UNALM">'};r.readAsDataURL(f)};
+document.getElementById('ib').onclick=()=>ov(1);
+document.getElementById('ov').onclick=e=>{if(e.target.id=='ov')ov(0)};
+document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(cur+1);if(e.key=='ArrowLeft')go(cur-1);if(e.key=='Escape')ov(0);if(e.key=='i')ov(1)};
+let tx=0;document.ontouchstart=e=>tx=e.touches[0].clientX;document.ontouchend=e=>{if(e.target.type=='range')return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))};
+(()=>{const cv=document.getElementById('bg'),c=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,mx=-999,my=-999,t=0,cam=0;const ps=[];
+function rs(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,0,0);W=innerWidth;H=innerHeight}
+rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+for(let i=0;i<75;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.6,z:.3+Math.random()*.7});
+function fr(){t++;const dc=(cur*W*.7-cam)*.04;cam+=dc;c.clearRect(0,0,W,H);for(let k=0;k<3;k++){const nx=((W*(.2+.5*k)-cam*(.15+k*.07))%(W*1.8)+W*1.8)%(W*1.8)-W*.4,ny=H*(.3+.25*k),ng=c.createRadialGradient(nx,ny,0,nx,ny,380);ng.addColorStop(0,'rgba(212,175,55,.07)');ng.addColorStop(1,'rgba(212,175,55,0)');c.fillStyle=ng;c.fillRect(0,0,W,H)}
+const g=c.createRadialGradient(mx,my,0,mx,my,260);g.addColorStop(0,'rgba(212,175,55,.14)');g.addColorStop(1,'rgba(212,175,55,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+c.lineWidth=1;for(let k=0;k<4;k++){c.setLineDash([8,14]);c.lineDashOffset=-t*(.5+k*.25)-cam*.5;c.strokeStyle='rgba(212,175,55,'+(.1+k*.03)+')';c.beginPath();for(let x=0;x<=W;x+=12){const y=H*(.18+.22*k)+Math.sin((x+cam*(.6+k*.2))*.006+t*.008+k*1.7)*45+Math.exp(-Math.pow((x-mx)/160,2))*(my-H*(.18+.22*k))*.08;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+for(let k=0;k<5;k++){c.save();c.translate(((W*(.86-.4*k)-cam*(.4+k*.1))%(W*1.8)+W*1.8)%(W*1.8)-W*.3,H*(.15+.18*(k%4)));c.rotate(t*.0025*(k%2?-1:1));c.setLineDash([4+k*3,10]);c.lineDashOffset=t*.6;c.strokeStyle='rgba(243,220,138,.16)';c.beginPath();c.ellipse(0,0,90+(k%3)*55,60+(k%3)*38,k,0,6.283);c.stroke();c.restore()}
+c.setLineDash([]);for(const p of ps){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<150){p.vx+=dx/d*.04;p.vy+=dy/d*.04}p.vx*=.99;p.vy*=.99;p.x+=p.vx-dc*p.z+Math.sin(t*.01+p.y)*.05;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0}
+for(let i=0;i<ps.length;i++){const a=ps[i];for(let j=i+1;j<ps.length;j++){const b=ps[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){c.strokeStyle='rgba(212,175,55,'+(.18*(1-d/110))+')';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}const dm=Math.hypot(a.x-mx,a.y-my);if(dm<170){c.strokeStyle='rgba(243,220,138,'+(.5*(1-dm/170))+')';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(mx,my);c.stroke()}c.fillStyle='rgba(243,220,138,.75)';c.beginPath();c.arc(a.x,a.y,a.r,0,6.283);c.fill()}
+if(!rm)requestAnimationFrame(fr)}
+rm?fr():requestAnimationFrame(fr)})();
+go(0);
+</script></body></html>

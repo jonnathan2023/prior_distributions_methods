@@ -27,13 +27,13 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 - [ ] **Método 2 — *A priori* de Referencia (Bernardo)**
 - [ ] **Método 3 — *A priori* de Potencia (*Power Priors*)**
 - [ ] **Método 4 — Método de Cuantiles (*Quantile Matching*)**
-- [ ] **Método 5 — Emparejamiento de Momentos (*Moment Matching*)**
+- [x] **Método 5 — Emparejamiento de Momentos (*Moment Matching*):** deducción cerrada para familias conjugadas (Beta, Gamma, Normal) y evaluación por propiedades
 - [ ] **Cuadro comparativo teórico**
 
 ### 2. Aplicaciones Prácticas en R (`comandos/` e informe)
 Implementación independiente de un método por modelo paramétrico (integración numérica con `integrate()`, Monte Carlo y muestreo de rechazo con tamaño de muestra fijo cuando corresponde):
 
-- [ ] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Emparejamiento de Momentos*
+- [x] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Emparejamiento de Momentos*
 - [x] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Principio de Máxima Entropía (MEP)*
 - [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Método de Cuantiles*
 - [ ] **Modelo 4 — Gamma uniparamétrico** $y|\theta \sim \mathcal{G}(\theta, \beta_0)$ $\longrightarrow$ *A priori de Referencia (Bernardo)*
@@ -57,6 +57,8 @@ prior_distributions_methods/
 │   ├── informe_final.pdf                            # Informe compilado
 │   ├── preamble.tex                                 # Configuración de formato y estilo LaTeX
 │   └── logo.png                                     # Imagen institucional
+│
+├── .gitignore                                       # Archivos temporales excluidos de Git
 │
 ├── comandos/                                        # Scripts computacionales (uno por modelo)
 │   ├── modelo_1_bernoulli.R                         # Bernoulli - Emparejamiento de Momentos
