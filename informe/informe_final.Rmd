@@ -126,7 +126,7 @@ El documento se organiza en tres secciones principales, complementadas por las f
 
 - **Desarrollo Teórico:** presenta la clasificación general de las distribuciones *a priori* y los criterios teóricos e inferenciales para evaluarlas; desarrolla luego los cinco métodos bajo una misma estructura (fundamento, clasificación, evaluación de propiedades y escenarios idóneos) y concluye con un cuadro comparativo teórico.
 
-- **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con emparejamiento de momentos, Normal con varianza conocida mediante Máxima Entropía, Exponencial con método de cuantiles, Gamma uniparamétrico con *a priori* de referencia y Gamma multiparamétrico con *a priori* de potencia.
+- **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con emparejamiento de momentos, Normal con varianza conocida mediante Máxima Entropía, Exponencial con método de cuantiles, Gamma uniparamétrico con *a priori* de referencia y Gamma multiparamétrico con *a priori* de potencia. Cada ejercicio presenta exactamente dos gráficos estándar: actualización bayesiana de $\theta$ y sensibilidad posterior.
 - **Cierre:** sintetiza de forma independiente los hallazgos de cada aplicación, formula conclusiones y recomendaciones basadas en el contraste teórico, y expone las limitaciones del informe.
 
 Yendo con el alcance, la comparación entre los cinco métodos se efectúa **únicamente en el plano teórico**; en la parte práctica, cada aplicación ilustra un solo método para evaluar su comportamiento frente a cambios en el tamaño muestral $n$ (muestra pequeña frente a grande) o en hiperparámetros de control como el factor de descuento $a_0$ que ya se verá luego, sin comparar métodos entre sí a partir de resultados numéricos. Asimismo, todos los conjuntos de datos muestrales $\underline{y}$, los datos históricos $\underline{y}_0$ y la información de expertos (percentiles y momentos objetivo) son **simulados o supuestos**, y se declaran explícitamente como tales en cada aplicación.
@@ -178,9 +178,9 @@ Dado que no existe una única distribución *a priori* universalmente óptima pa
 
 ### Herramientas de análisis en las aplicaciones en R
 
-Una vez construida la distribución *a priori* $f(\theta)$ mediante el método correspondiente y obtenida la distribución posterior $f(\theta|\underline{y})$, cada aplicación práctica en R evalúa los resultados inferenciales a través de un protocolo uniforme compuesto por cuatro herramientas:
+Una vez construida la distribución *a priori* $f(\theta)$ mediante el método correspondiente y obtenida la distribución posterior $f(\theta|\underline{y})$, cada aplicación práctica en R evalúa los resultados inferenciales a través de un protocolo uniforme compuesto por cuatro herramientas (con exactamente **dos gráficos por ejercicio**: el de actualización de $\theta$ en la herramienta 1 y el de sensibilidad en la herramienta 4):
 
-1. **Análisis gráfico de actualización:** consiste en representar simultáneamente sobre el mismo dominio paramétrico la densidad *a priori* $f(\theta)$, la función de verosimilitud $L(\theta|\underline{y})$ (reescalada para fines comparativos) y la densidad posterior $f(\theta|\underline{y})$. Esta inspección visual permite verificar directamente cómo la posterior opera como un compromiso entre la información inicial y la evidencia contenida en la muestra $\underline{y}$, revelando tanto el desplazamiento de localización como la reducción en la dispersión tras observar los datos (Gelman et al., 2014).
+1. **Análisis gráfico de actualización (Gráfico 1):** consiste en representar simultáneamente sobre el mismo dominio paramétrico la densidad *a priori* $f(\theta)$, la función de verosimilitud $L(\theta|\underline{y})$ (reescalada para fines comparativos) y la densidad posterior $f(\theta|\underline{y})$. Esta inspección visual permite verificar directamente cómo la posterior opera como un compromiso entre la información inicial y la evidencia contenida en la muestra $\underline{y}$, revelando tanto el desplazamiento de localización como la reducción en la dispersión tras observar los datos (Gelman et al., 2014).
 
 2. **Estimación puntual bajo funciones de pérdida:** desde la teoría de la decisión bayesiana, seleccionar un estimador puntual $a$ para $\theta$ equivale a minimizar la pérdida esperada posterior
    $$\rho(a, \underline{y}) = \mathbb{E}[L(\theta, a)|\underline{y}] = \int_{\Theta} L(\theta, a)\,f(\theta|\underline{y})\,d\theta$$
@@ -193,7 +193,7 @@ Una vez construida la distribución *a priori* $f(\theta)$ mediante el método c
    - **Intervalo de credibilidad central:** delimitado por los cuantiles posteriores $\alpha/2 = 0.025$ y $1 - \alpha/2 = 0.975$, dejando exactamente $2.5\%$ de probabilidad en cada cola.
    - **Intervalo de Máxima Densidad Posterior (HPD):** región $C_{\text{HPD}} = \{\theta \in \Theta : f(\theta|\underline{y}) \ge c\}$ tal que $\Pr(\theta \in C_{\text{HPD}}|\underline{y}) = 1 - \alpha$, donde ningún punto exterior supera en densidad a los puntos interiores. En distribuciones unimodales y simétricas ambos intervalos coinciden; en distribuciones asimétricas, el intervalo HPD tiene menor longitud y concentra la región más plausible del parámetro (Gelman et al., 2014; López de Castilla Vásquez, 2026).
 
-4. **Análisis de sensibilidad propio de cada método:** evalúa la estabilidad de las conclusiones posteriores frente a cambios en los elementos clave de cada ejercicio, sin efectuar comparaciones numéricas cruzadas entre métodos. En los modelos uniparamétricos y multiparamétricos estándar se contrasta el comportamiento de la posterior ante variaciones del tamaño muestral $n$ (muestra pequeña frente a muestra grande), verificando cómo disminuye la influencia relativa de $f(\theta)$ conforme crece la información muestral; por su parte, en la *a priori* de potencia se analiza adicionalmente el efecto de variar el hiperparámetro de descuento $a_0 \in [0, 1]$ que regula el peso de los datos históricos $\underline{y}_0$. Complementariamente, cuando se emplean simulaciones $\theta^{(1)}, \dots, \theta^{(m)}$ desde $f(\theta|\underline{y})$, se contrastan los resúmenes numéricos simulados con los valores analíticos exactos cuando estos existen (Gelman et al., 2014; López de Castilla Vásquez, 2026).
+4. **Análisis de sensibilidad propio de cada método (Gráfico 2):** evalúa la estabilidad de las conclusiones posteriores frente a cambios en los elementos clave de cada ejercicio, sin efectuar comparaciones numéricas cruzadas entre métodos. En los modelos uniparamétricos y multiparamétricos estándar se contrasta numérica y gráficamente el comportamiento de la posterior ante variaciones del tamaño muestral $n$ (muestra pequeña frente a muestra grande, superponiendo la *a priori* con ambas posteriores), verificando cómo disminuye la influencia relativa de $f(\theta)$ conforme crece la información muestral; por su parte, en la *a priori* de potencia se analiza adicionalmente el efecto de variar el hiperparámetro de descuento $a_0 \in [0, 1]$ que regula el peso de los datos históricos $\underline{y}_0$. Complementariamente, cuando se emplean simulaciones $\theta^{(1)}, \dots, \theta^{(m)}$ desde $f(\theta|\underline{y})$, se contrastan los resúmenes numéricos simulados en tabla con los valores analíticos exactos cuando estos existen, sin añadir gráficos adicionales de simulación (Gelman et al., 2014; López de Castilla Vásquez, 2026).
 
 ## Métodos de construcción de distribuciones a priori
 
@@ -388,7 +388,7 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ## Metodología computacional y entorno en R
 
-<!-- Diseño general: cada modelo se plantea como un ejercicio que ilustra UN método (no se comparan métodos entre sí). Se simulan datos sintéticos con parámetro verdadero \theta conocido (fijando set.seed), se evalúa en muestra pequeña vs. grande, se calcula la constante de normalización k mediante integrate() para a priori no conjugadas, y se usa el Método de Monte Carlo o Muestreo de Rechazo (con función envolvente g(\theta) y bucle while hasta completar un tamaño fijo m de valores aceptados) cuando la posterior no tiene forma analítica cerrada. Luego se simulan valores de la posterior para analizar los resultados. La información previa (percentiles, momentos, datos históricos) es supuesta y se declara como tal. -->
+<!-- Diseño general: cada modelo se plantea como un ejercicio que ilustra UN método (no se comparan métodos entre sí). Se simulan datos sintéticos con parámetro verdadero \theta conocido (fijando set.seed), se evalúa en muestra pequeña vs. grande, se calcula la constante de normalización k mediante integrate() para a priori no conjugadas, y se usa el Método de Monte Carlo o Muestreo de Rechazo (con función envolvente g(\theta) y bucle while hasta completar un tamaño fijo m de valores aceptados) cuando la posterior no tiene forma analítica cerrada. Cada modelo incluye únicamente dos gráficos: actualización de \theta y sensibilidad. La información previa (percentiles, momentos, datos históricos) es supuesta y se declara como tal. -->
 
 ## Modelo 1: Modelo de Bernoulli — \texorpdfstring{$y|\theta \sim \mathcal{B}(\theta)$}{y|theta ~ B(theta)}
 
@@ -398,11 +398,11 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
 
-<!-- Gráfico f(\theta) vs L(\theta|\underline{y}) vs f(\theta|\underline{y}); estimadores puntuales (media, mediana, moda); intervalos central y HPD al 95%. -->
+<!-- Gráfico 1 (actualización): f(\theta) vs L(\theta|\underline{y}) vs f(\theta|\underline{y}); estimadores puntuales (media, mediana, moda); intervalos central y HPD al 95%. -->
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
 
-<!-- Simulación de \theta|\underline{y}; verificación contra valores exactos; influencia de la a priori según n; propiedades del método observadas en el ejercicio. -->
+<!-- Simulación de \theta|\underline{y} en tabla frente a valores exactos; Gráfico 2 (sensibilidad): a priori vs posterior (n pequeño) vs posterior (n grande); propiedades del método observadas en el ejercicio. -->
 
 ## Modelo 2: Modelo Normal con varianza conocida — \texorpdfstring{$y|\theta \sim \mathcal{N}(\theta, \sigma^2)$}{y|theta ~ N(theta, sigma^2)}
 
@@ -576,16 +576,6 @@ knitr::kable(
 ```
 
 Utilizando el método de Monte Carlo (`set.seed(500)`), se simularon $m = 5{,}000$ realizaciones independientes $\theta^{(1)}, \dots, \theta^{(m)}$ desde $\mathcal{N}(`r round(mu.n, 4)`,\; `r round(tau2.n, 4)`)$. Como muestra la tabla anterior, las aproximaciones $\bar{h}$ concuerdan estrechamente con los valores analíticos exactos dentro de su error estándar $EE_{\bar{h}}$, obteniéndose además un intervalo empírico al $95\%$ de $[`r round(ic.mc[1], 4)`,\; `r round(ic.mc[2], 4)`]$ para $\theta|\underline{y}$.
-
-```{r m2-fig-mc, fig.cap="Modelo 2 (MEP): histograma de 5000 simulaciones Monte Carlo frente a la densidad posterior exacta (n = 10)."}
-ggplot(data.frame(theta = theta.sim), aes(x = theta)) +
-  geom_histogram(aes(y = after_stat(density)), bins = 35,
-                 fill = "#59A14F", color = "white", alpha = 0.65) +
-  stat_function(fun = dnorm, args = list(mean = mu.n, sd = tau.n),
-                color = "#1F4E79", linewidth = 1) +
-  labs(x = expression(theta ~ "(peso medio en lb)"), y = "Densidad") +
-  theme_minimal(base_size = 10)
-```
 
 Finalmente, se contrasta la muestra pequeña ($n = 10$) con la muestra grande completa ($n = 100$) generada bajo $\theta_{\text{verdadero}} = 150\text{ lb}$, cuyos resultados numéricos y gráficos se comparan en la tabla y figura siguientes.
 
