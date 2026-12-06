@@ -97,7 +97,7 @@ Ríos & IDcode \\
 
 ## Introducción y motivación
 
-La inferencia bayesiana da un marco unificado para cuantificar la incertidumbre a través de la teoría de la probabilidad. En contraste con la estadística clásica —donde el parámetro poblacional $\theta$ se concibe como una constante fija desconocida—, el paradigma bayesiano trata a $\theta$ (o al vector de parámetros $\boldsymbol{\theta}$ en modelos multiparamétricos) como una variable aleatoria con una incertidumbre inicial, que va antes de la observación de la muestra $\underline{y} = (y_1, \dots, y_n)$ y se expresa mediante la distribución *a priori* $f(\theta)$ (López de Castilla Vásquez, 2026). De acuerdo con Gelman et al. (2014), el proceso de análisis bayesiano de datos se da en tres etapas: (i) plantear un modelo probabilístico completo para todas las cantidades observables y no observables; (ii) condicionar en la muestra observada $\underline{y}$ mediante el Teorema de Bayes para obtener e interpretar la distribución posterior $f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)$ —así como la distribución predictiva posterior $f(\tilde{y}|\underline{y}) = \int f(\tilde{y}|\theta)\,f(\theta|\underline{y})\,d\theta$ para nuevas observaciones $\tilde{y}$—; y (iii) evaluar el ajuste del modelo y la sensibilidad de las conclusiones ante los supuestos formulados.
+La inferencia bayesiana da un marco unificado para cuantificar la incertidumbre a través de la teoría de la probabilidad. En contraste con la estadística clásica —donde el parámetro poblacional $\theta$ se concibe como una constante fija desconocida—, el paradigma bayesiano trata a $\theta$ (o al vector de parámetros $\boldsymbol{\theta}$ en modelos multiparamétricos) como una variable aleatoria con una incertidumbre inicial, que va antes de la observación de la muestra $\underline{y} = (y_1, \dots, y_n)$ y se expresa mediante la distribución *a priori* $f(\theta)$ (López de Castilla Vásquez, 2026). De acuerdo con Gelman et al. (2014), el proceso de análisis bayesiano de datos se da en tres etapas: (i) plantear un modelo probabilístico completo para todas las cantidades observables y no observables; (ii) condicionar en la muestra observada $\underline{y}$ mediante el Teorema de Bayes para obtener e interpretar la distribución posterior $f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)$; y (iii) evaluar el ajuste del modelo y la sensibilidad de las conclusiones ante los supuestos formulados.
 
 En este proceso, la distribución *a priori* $f(\theta)$ cumple un papel importante: sintetiza la información disponible (o la falta de ella) antes de observar los datos y, al combinarse con la función de verosimilitud $L(\theta|\underline{y})$, da lugar a una distribución posterior que opera como un compromiso ponderado entre la información previa y la evidencia muestral (Gelman et al., 2014). Sin embargo, elegir $f(\theta)$ constituye el paso más crítico y debatido del análisis bayesiano, pues rara vez la información disponible especifica de forma única una densidad exacta y una elección poco rigurosa puede condicionar fuertemente las inferencias, en especial cuando el tamaño muestral $n$ es pequeño (Kass & Wasserman, 1996).
 
@@ -117,7 +117,7 @@ Desarrollar el fundamento teórico, clasificar y contrastar bajo propiedades rig
 
 1. Desarrollar el fundamento teórico de cinco métodos de construcción de distribuciones *a priori*: Principio de Máxima Entropía (MEP), A priori de Referencia (Bernardo), A priori de Potencia (*Power Priors*), Método de Cuantiles (*Quantile Matching*) y Emparejamiento de Momentos (*Moment Matching*).
 2. Contrastar teóricamente los cinco métodos bajo propiedades matemáticas y estadísticas rigurosas: requerimiento de información externa, propiedad matemática de $f(\theta)$ y existencia de una posterior propia, invarianza ante reparametrizaciones, robustez ante mala especificación y tratabilidad analítica.
-3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Gamma uniparamétrico $\mathcal{G}(\theta, \beta_0)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$, distribución predictiva posterior $f(\tilde{y}|\underline{y})$ y análisis de sensibilidad.
+3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Gamma uniparamétrico $\mathcal{G}(\theta, \beta_0)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$ y análisis de sensibilidad.
 4. Analizar las ventajas, limitaciones y escenarios idóneos de cada método como criterio práctico para la especificación de distribuciones *a priori*.
 
 ## Alcance y estructura del documento
@@ -193,7 +193,7 @@ Una vez construida la distribución *a priori* $f(\theta)$ mediante el método c
    - **Intervalo de credibilidad central:** delimitado por los cuantiles posteriores $\alpha/2 = 0.025$ y $1 - \alpha/2 = 0.975$, dejando exactamente $2.5\%$ de probabilidad en cada cola.
    - **Intervalo de Máxima Densidad Posterior (HPD):** región $C_{\text{HPD}} = \{\theta \in \Theta : f(\theta|\underline{y}) \ge c\}$ tal que $\Pr(\theta \in C_{\text{HPD}}|\underline{y}) = 1 - \alpha$, donde ningún punto exterior supera en densidad a los puntos interiores. En distribuciones unimodales y simétricas ambos intervalos coinciden; en distribuciones asimétricas, el intervalo HPD tiene menor longitud y concentra la región más plausible del parámetro (Gelman et al., 2014; López de Castilla Vásquez, 2026).
 
-4. **Análisis de sensibilidad propio de cada método:** evalúa la estabilidad de las conclusiones posteriores frente a cambios en los elementos clave de cada ejercicio, sin efectuar comparaciones numéricas cruzadas entre métodos. En los modelos uniparamétricos y multiparamétricos estándar se contrasta el comportamiento de la posterior ante variaciones del tamaño muestral $n$ (muestra pequeña frente a muestra grande), verificando cómo disminuye la influencia relativa de $f(\theta)$ conforme crece la información muestral; por su parte, en la *a priori* de potencia se analiza adicionalmente el efecto de variar el hiperparámetro de descuento $a_0 \in [0, 1]$ que regula el peso de los datos históricos $\underline{y}_0$. Complementariamente, cuando se emplean simulaciones $\theta^{(1)}, \dots, \theta^{(m)}$ desde $f(\theta|\underline{y})$, se contrastan los resúmenes numéricos simulados con los valores analíticos exactos (cuando existen) y se evalúa la distribución predictiva posterior $f(\tilde{y}|\underline{y})$ para nuevas observaciones $\tilde{y}$ (Gelman et al., 2014; López de Castilla Vásquez, 2026).
+4. **Análisis de sensibilidad propio de cada método:** evalúa la estabilidad de las conclusiones posteriores frente a cambios en los elementos clave de cada ejercicio, sin efectuar comparaciones numéricas cruzadas entre métodos. En los modelos uniparamétricos y multiparamétricos estándar se contrasta el comportamiento de la posterior ante variaciones del tamaño muestral $n$ (muestra pequeña frente a muestra grande), verificando cómo disminuye la influencia relativa de $f(\theta)$ conforme crece la información muestral; por su parte, en la *a priori* de potencia se analiza adicionalmente el efecto de variar el hiperparámetro de descuento $a_0 \in [0, 1]$ que regula el peso de los datos históricos $\underline{y}_0$. Complementariamente, cuando se emplean simulaciones $\theta^{(1)}, \dots, \theta^{(m)}$ desde $f(\theta|\underline{y})$, se contrastan los resúmenes numéricos simulados con los valores analíticos exactos cuando estos existen (Gelman et al., 2014; López de Castilla Vásquez, 2026).
 
 ## Métodos de construcción de distribuciones a priori
 
@@ -327,7 +327,7 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 #### Fundamento teórico
 
-<!-- Maximización de la divergencia esperada de Kullback-Leibler (información mutua) entre f(\theta) y f(\theta|\underline{y}). Relación directa con la regla de Jeffreys en modelos uniparamétricos y su superioridad frente a Jeffreys multivariada en presencia de parámetros de ruido (nuisance parameters, Unidad 3). -->
+<!-- Maximización de la divergencia esperada de Kullback-Leibler (información mutua) entre f(\theta) y f(\theta|\underline{y}). Relación directa con la regla de Jeffreys en modelos uniparamétricos y su superioridad frente a Jeffreys multivariada en presencia de parámetros de ruido (nuisance parameters). -->
 
 #### Clasificación del método
 
@@ -355,7 +355,7 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 #### Fundamento teórico
 
-<!-- Traducción de creencias subjetivas de expertos (Unidad 1) mediante la igualación de cuantiles teóricos de f(\theta) a percentiles elicitados (ej. mediana y percentil 90). -->
+<!-- Traducción de creencias subjetivas de expertos mediante la igualación de cuantiles teóricos de f(\theta) a percentiles elicitados (ej. mediana y percentil 90). -->
 
 #### Clasificación del método
 
@@ -388,7 +388,7 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ## Metodología computacional y entorno en R
 
-<!-- Diseño general: cada modelo se plantea como un ejercicio que ilustra UN método (no se comparan métodos entre sí). Se simulan datos sintéticos con parámetro verdadero \theta conocido (fijando set.seed), se evalúa en muestra pequeña vs. grande, se calcula la constante de normalización k mediante integrate() para a priori no conjugadas, y se usa el Método de Monte Carlo o Muestreo de Rechazo (con función envolvente g(\theta)) cuando la posterior no tiene forma analítica cerrada (Unidad 6). Luego se simulan valores de la posterior y de la predictiva posterior para analizar los resultados. La información previa (percentiles, momentos, datos históricos) es supuesta y se declara como tal. -->
+<!-- Diseño general: cada modelo se plantea como un ejercicio que ilustra UN método (no se comparan métodos entre sí). Se simulan datos sintéticos con parámetro verdadero \theta conocido (fijando set.seed), se evalúa en muestra pequeña vs. grande, se calcula la constante de normalización k mediante integrate() para a priori no conjugadas, y se usa el Método de Monte Carlo o Muestreo de Rechazo (con función envolvente g(\theta) y bucle while hasta completar un tamaño fijo m de valores aceptados) cuando la posterior no tiene forma analítica cerrada. Luego se simulan valores de la posterior para analizar los resultados. La información previa (percentiles, momentos, datos históricos) es supuesta y se declara como tal. -->
 
 ## Modelo 1: Modelo de Bernoulli — \texorpdfstring{$y|\theta \sim \mathcal{B}(\theta)$}{y|theta ~ B(theta)}
 
@@ -398,23 +398,259 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
 
-<!-- Gráfico f(\theta) vs L(\theta|\underline{y}) vs f(\theta|\underline{y}); estimadores puntuales (media, mediana, moda); intervalos central y HPD al 95%; distribución predictiva posterior para \tilde{y}. -->
+<!-- Gráfico f(\theta) vs L(\theta|\underline{y}) vs f(\theta|\underline{y}); estimadores puntuales (media, mediana, moda); intervalos central y HPD al 95%. -->
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
 
-<!-- Simulación de \theta|\underline{y} y de \tilde{y}|\underline{y}; verificación contra valores exactos; influencia de la a priori según n; propiedades del método observadas en el ejercicio. -->
+<!-- Simulación de \theta|\underline{y}; verificación contra valores exactos; influencia de la a priori según n; propiedades del método observadas en el ejercicio. -->
 
 ## Modelo 2: Modelo Normal con varianza conocida — \texorpdfstring{$y|\theta \sim \mathcal{N}(\theta, \sigma^2)$}{y|theta ~ N(theta, sigma^2)}
 
-<!-- Sugerencia: Aplicar Máxima Entropía (demostrando cómo fijar media y varianza en \mathbb{R} produce f(\theta) \sim \mathcal{N}(\mu_0, \tau_0^2)). -->
-
 ### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
+
+Como punto de partida se adapta el **Ejercicio 8 del Capítulo 2 de Gelman et al. (2014, p. 58)** sobre la estimación del peso medio corporal $\theta$ (en libras) en una población universitaria grande. En la formulación original de Gelman et al. (2014), la desviación estándar poblacional es conocida ($\sigma = 20\text{ lb}$, es decir, $\sigma^2 = 400$), se toma como referencia nominal el valor $180\text{ lb}$, se postula directamente una distribución *a priori* $\mathcal{N}(180, 40^2)$ y se evalúa el efecto del tamaño muestral ($n = 10$ frente a $n = 100$) sobre una media muestral $\overline{y} = 150\text{ lb}$.
+
+Para ilustrar de forma rigurosa el **Principio de Máxima Entropía (MEP)** en presencia de **restricciones de desigualdad (KKT)** y ajustarse al protocolo computacional del trabajo, se introducen tres adaptaciones explícitas respecto al enunciado original:
+
+1. **Sustitución de la *a priori* postulada por restricciones en inecuación (información previa supuesta):** un estudio de bienestar universitario no conoce la forma funcional de $f(\theta)$ ni un valor puntual exacto para $\mu_0$, pero dispone de dos cotas estructurales sobre el peso medio $\theta \in \mathbb{R}$ de estudiantes de pregrado:
+   - *Cota de dispersión cuadrática respecto al referente nacional ($180\text{ lb}$):* $\mathbb{E}\big[(\theta - 180)^2\big] \le 400\text{ lb}^2$ (ajustada de $40^2$ a $20^2 = 400$ para reflejar una cohorte estudiantil más homogénea que la población adulta total y permitir un compromiso visible entre *a priori* y datos en muestra pequeña).
+   - *Cota superior de localización para población joven:* evaluaciones nutricionales previas establecen que el peso medio esperado de estudiantes jóvenes no excede $164\text{ lb}$, esto es, $\mathbb{E}[\theta] \le 164\text{ lb}$.
+2. **Generación de datos sintéticos individuales:** en lugar de fijar únicamente $\overline{y} = 150$, se simulan en R las observaciones individuales $\underline{y} = (y_1, \dots, y_n)$ desde $y_i|\theta_{\text{verdadero}} \sim \mathcal{N}(150, 20^2)$ con parámetro verdadero conocido $\theta_{\text{verdadero}} = 150\text{ lb}$ (`set.seed(2026)`), evaluando primero una muestra pequeña ($n = 10$) y luego una muestra grande ($n = 100$) que extiende la primera.
+
+Siguiendo el flujo metodológico del curso (López de Castilla Vásquez, 2026), el modelo queda especificado en tres pasos:
+
+1. **Distribución fundamental:** para cada estudiante $i = 1, \dots, n$,
+   $$y_i|\theta \sim \mathcal{N}(\theta, \sigma^2), \qquad f(y|\theta) = \frac{1}{\sqrt{2\pi}\,\sigma}\exp\left\{-\frac{1}{2\sigma^2}(y - \theta)^2\right\}, \qquad \sigma = 20$$
+2. **Función de verosimilitud:** dada la muestra aleatoria $\underline{y} = (y_1, \dots, y_n)$,
+   $$L(\theta|\underline{y}) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi}\,\sigma}\exp\left\{-\frac{1}{2\sigma^2}(y_i - \theta)^2\right\} \propto \exp\left\{-\frac{n}{2\sigma^2}\left(\theta^2 - 2\theta\overline{y}\right)\right\}$$
+3. **Deducción paso a paso de la distribución *a priori* $f(\theta)$ mediante MEP con inecuaciones:**
+   - *Paso 1 — Planteamiento variacional:* dado que no se postula una familia previa, se busca la densidad $f(\theta)$ sobre $\Theta = \mathbb{R}$ que maximice la entropía de Shannon
+     $$H(f) = -\int_{-\infty}^{\infty} f(\theta)\log f(\theta)\,d\theta$$
+     sujeta a tres restricciones integrales: la condición de normalización $\int_{-\infty}^{\infty} f(\theta)\,d\theta = 1$, la cota de dispersión cuadrática $\int_{-\infty}^{\infty} (\theta - 180)^2 f(\theta)\,d\theta - 400 \le 0$ y la cota superior de localización $\int_{-\infty}^{\infty} \theta\,f(\theta)\,d\theta - 164 \le 0$.
+   - *Paso 2 — Funcional lagrangiano aumentado y primera variación:* introduciendo el multiplicador $\lambda_0 \in \mathbb{R}$ (para la igualdad de normalización) y los multiplicadores KKT $\lambda_1^{+}, \lambda_2^{+} \ge 0$ (para las cotas superiores de localización y dispersión, respectivamente), se construye:
+     $$\tilde{\Psi}[f] = \int_{-\infty}^{\infty}\Big[-f(\theta)\log f(\theta) + \lambda_0 f(\theta) - \lambda_2^{+}(\theta - 180)^2 f(\theta) - \lambda_1^{+}\theta f(\theta)\Big] d\theta - \lambda_0 + 400\lambda_2^{+} + 164\lambda_1^{+}$$
+     Anulando la primera variación $\delta\tilde{\Psi}[f] = 0$ —es decir, derivando el integrando compuesto respecto a $f(\theta)$ e igualando a cero—, resulta:
+     $$-\log f(\theta) - 1 + \lambda_0 - \lambda_2^{+}(\theta - 180)^2 - \lambda_1^{+}\theta = 0$$
+     De aquí se despeja la forma funcional exponencial cuadrática:
+     $$f(\theta) = \exp\{-1 + \lambda_0\}\,\exp\left\{-\lambda_2^{+}(\theta - 180)^2 - \lambda_1^{+}\theta\right\}$$
+   - *Paso 3 — Análisis de las condiciones KKT (restricciones activas frente a inactivas):* en el óptimo, los multiplicadores deben cumplir no negatividad ($\lambda_1^{+}, \lambda_2^{+} \ge 0$) y las condiciones de holgura complementaria:
+     $$\lambda_2^{+}\Big(\mathbb{E}\big[(\theta - 180)^2\big] - 400\Big) = 0, \qquad \lambda_1^{+}\Big(\mathbb{E}[\theta] - 164\Big) = 0$$
+     Primero, para que la integral $\int_{-\infty}^{\infty} f(\theta)\,d\theta$ converja es indispensable que $\lambda_2^{+} > 0$ (pues con $\lambda_2^{+} = 0$ el exponente lineal en $\theta$ divergiría en $\pm\infty$); por holgura complementaria, la primera desigualdad queda activa en el borde $\mathbb{E}[(\theta - 180)^2] = 400$. Segundo, si la cota de localización permaneciera inactiva ($\lambda_1^{+} = 0$), la densidad resultante sería $f(\theta) \propto \exp\{-\lambda_2^{+}(\theta - 180)^2\}$, es decir, $\mathcal{N}(180, 400)$, cuya media $\mathbb{E}[\theta] = 180$ viola la segunda restricción ($\mathbb{E}[\theta] \le 164$). En consecuencia, la segunda desigualdad **también debe activarse** ($\lambda_1^{+} > 0$), imponiendo $\mathbb{E}[\theta] = 164$.
+   - *Paso 4 — Completación de cuadrados e identificación de hiperparámetros:* reordenando el exponente de $f(\theta)$ como un cuadrado perfecto en $\theta$:
+     $$-\lambda_2^{+}(\theta - 180)^2 - \lambda_1^{+}\theta = -\lambda_2^{+}\left[(\theta - 180)^2 + \frac{\lambda_1^{+}}{\lambda_2^{+}}\theta\right] = -\lambda_2^{+}\left[\theta - \left(180 - \frac{\lambda_1^{+}}{2\lambda_2^{+}}\right)\right]^2 + C$$
+     donde $C$ agrupa los términos constantes independientes de $\theta$ (absorbidos por $\exp\{-1+\lambda_0\}$). Comparando con el exponente estándar $-\frac{1}{2\tau_0^2}(\theta - \mu_0)^2$ de una distribución normal, se obtiene la relación exacta entre parámetros y multiplicadores:
+     $$\tau_0^2 = \frac{1}{2\lambda_2^{+}}, \qquad \mu_0 = 180 - \frac{\lambda_1^{+}}{2\lambda_2^{+}} = 180 - \lambda_1^{+}\tau_0^2$$
+   - *Paso 5 — Resolución explícita y verificación KKT:* imponiendo las dos igualdades de borde activas ($\mu_0 = \mathbb{E}[\theta] = 164$ y la descomposición $\mathbb{E}[(\theta - 180)^2] = \text{Var}(\theta) + (\mu_0 - 180)^2 = 400$), se despeja inmediatamente la varianza previa:
+     $$\tau_0^2 = 400 - (164 - 180)^2 = 400 - 256 = 144\text{ lb}^2 \quad (\tau_0 = 12\text{ lb})$$
+     Sustituyendo $(\mu_0 = 164, \tau_0^2 = 144)$ en las expresiones de los multiplicadores se verifica:
+     $$\lambda_2^{+} = \frac{1}{2\tau_0^2} = \frac{1}{288} > 0, \qquad \lambda_1^{+} = \frac{180 - \mu_0}{\tau_0^2} = \frac{16}{144} = \frac{1}{9} > 0$$
+     cumpliéndose la factibilidad, la no negatividad y ambas holguras complementarias igualadas a cero. Por concavidad estricta de $H(f)$, la distribución *a priori* única de máxima entropía es:
+     $$\theta \sim \mathcal{N}(\mu_0 = 164,\; \tau_0^2 = 144), \qquad f(\theta) = \frac{1}{12\sqrt{2\pi}}\exp\left\{-\frac{1}{288}(\theta - 164)^2\right\}$$
 
 ### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
 
-<!-- Gráfico de actualización; estimadores bajo pérdida cuadrática/absoluta/0-1; intervalos al 95%; predicción de \tilde{y}|\underline{y}. -->
+```{r m2-datos-posterior}
+library(ggplot2)
+
+sigma <- 20
+sigma2 <- sigma^2
+theta.true <- 150
+
+RNGkind(sample.kind = "Rejection")
+set.seed(2026)
+y.100 <- rnorm(100, mean = theta.true, sd = sigma)
+y <- y.100[1:10]
+
+n <- length(y)
+y.bar <- mean(y)
+
+mu.0 <- 164
+tau2.0 <- 144
+tau.0 <- sqrt(tau2.0)
+
+tau2.n <- 1 / (1 / tau2.0 + n / sigma2)
+tau.n <- sqrt(tau2.n)
+mu.n <- (mu.0 / tau2.0 + n * y.bar / sigma2) * tau2.n
+w.prior <- (1 / tau2.0) / (1 / tau2.0 + n / sigma2)
+
+nucleo <- function(theta) {
+  exp(-0.5 * ((theta - mu.0)^2 / tau2.0 + n * (theta - y.bar)^2 / sigma2))
+}
+k <- 1 / integrate(nucleo, lower = 50, upper = 250)$value
+posterior <- function(theta) k * nucleo(theta)
+int.check <- integrate(posterior, lower = 50, upper = 250)$value
+
+theta.est.1 <- mu.n
+theta.est.2 <- qnorm(0.5, mean = mu.n, sd = tau.n)
+theta.est.3 <- optimize(posterior, interval = c(mu.n - 20, mu.n + 20),
+                        maximum = TRUE, tol = 1e-10)$maximum
+
+q1 <- qnorm(0.025, mean = mu.n, sd = tau.n)
+q2 <- qnorm(0.975, mean = mu.n, sd = tau.n)
+
+if (requireNamespace("TeachingDemos", quietly = TRUE)) {
+  ic.hpd <- TeachingDemos::hpd(qnorm, mean = mu.n, sd = tau.n, conf = 0.95)
+} else {
+  opt.hpd <- optimize(function(u) qnorm(u + 0.95, mean = mu.n, sd = tau.n) -
+                        qnorm(u, mean = mu.n, sd = tau.n),
+                      interval = c(0, 0.05), tol = 1e-10)
+  ic.hpd <- c(qnorm(opt.hpd$minimum, mean = mu.n, sd = tau.n),
+              qnorm(opt.hpd$minimum + 0.95, mean = mu.n, sd = tau.n))
+}
+```
+
+Para la muestra pequeña de tamaño $n = 10$, los pesos simulados fueron `r paste(round(y, 2), collapse = ", ")` libras, con media muestral $\overline{y} = `r round(y.bar, 4)`\text{ lb}$. Combinando la verosimilitud normal con la *a priori* MEP $\mathcal{N}(164, 144)$, el núcleo posterior resulta (López de Castilla Vásquez, 2026):
+$$f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta) \propto \exp\left\{-\frac{1}{2}\left[\frac{(\theta - \mu_0)^2}{\tau_0^2} + \frac{n(\theta - \overline{y})^2}{\sigma^2}\right]\right\}$$
+donde la integración numérica con `integrate()` confirma la constante normalizadora $k = `r round(k, 4)`$ (verificando $\int f(\theta|\underline{y})\,d\theta = `r round(int.check, 6)`$). Al completar cuadrados se obtiene la distribución posterior cerrada:
+$$\theta|\underline{y} \sim \mathcal{N}\!\left(\mu_n = `r round(mu.n, 4)`,\; \tau_n^2 = `r round(tau2.n, 4)`\right), \qquad \tau_n = `r round(tau.n, 4)`$$
+donde la precisión previa ($1/144 \approx 0.00694$) aporta un peso relativo de $`r round(w.prior * 100, 1)`\%$ frente a $`r round((1 - w.prior) * 100, 1)`\%$ de la evidencia muestral ($10/400 = 0.025$).
+
+```{r m2-fig-actualizacion, fig.cap="Modelo 2 (MEP): actualización bayesiana de la distribución a priori con muestra pequeña (n = 10)."}
+grid.theta <- seq(115, 205, length.out = 600)
+df.act <- data.frame(
+  theta = rep(grid.theta, 3),
+  densidad = c(
+    dnorm(grid.theta, mean = mu.0, sd = tau.0),
+    dnorm(grid.theta, mean = y.bar, sd = sigma / sqrt(n)),
+    dnorm(grid.theta, mean = mu.n, sd = tau.n)
+  ),
+  curva = factor(
+    rep(c("A priori MEP", "Verosimilitud (reescalada)", "Posterior (n = 10)"),
+        each = length(grid.theta)),
+    levels = c("A priori MEP", "Verosimilitud (reescalada)", "Posterior (n = 10)")
+  )
+)
+
+ggplot(df.act, aes(x = theta, y = densidad, color = curva, linetype = curva)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = theta.true, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#E67E22", "#1F4E79")) +
+  labs(x = expression(theta ~ "(peso medio en lb)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Como se aprecia en la figura de actualización, la densidad posterior se ubica entre la *a priori* MEP ($\mu_0 = 164$) y la verosimilitud ($\overline{y} = `r round(y.bar, 2)`$), reduciendo su desviación estándar de $\tau_0 = 12$ a $\tau_{10} = `r round(tau.n, 4)`$ y conteniendo al valor verdadero $\theta_{\text{verdadero}} = 150\text{ lb}$.
+
+A partir de $f(\theta|\underline{y})$ se obtienen los resúmenes inferenciales para $n = 10$:
+
+- **Estimación puntual bajo funciones de pérdida:** por la simetría y unimodalidad de la distribución normal posterior, los tres estimadores óptimos coinciden exactamente en $\mu_{10}$: media posterior bajo pérdida cuadrática $= `r round(theta.est.1, 4)`$, mediana posterior bajo pérdida de valor absoluto $= `r round(theta.est.2, 4)`$ y moda posterior (MAP) bajo pérdida $0\text{--}1$ $= `r round(theta.est.3, 4)`$.
+- **Intervalos de credibilidad al $95\%$:** el intervalo de credibilidad central es $[`r round(q1, 4)`,\; `r round(q2, 4)`]$ y el intervalo HPD calculado mediante `hpd(qnorm, ...)` resulta $[`r round(ic.hpd[1], 4)`,\; `r round(ic.hpd[2], 4)`]$ (amplitud $= `r round(q2 - q1, 4)`\text{ lb}$), coincidiendo ambos por simetría y unimodalidad.
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
+
+```{r m2-montecarlo-sensibilidad}
+m <- 5000
+RNGkind(sample.kind = "Rejection")
+set.seed(500)
+theta.sim <- rnorm(m, mean = mu.n, sd = tau.n)
+
+h.media <- mean(theta.sim)
+ee.media <- sqrt(var(theta.sim) / m)
+h.var <- var(theta.sim)
+ic.mc <- quantile(theta.sim, probs = c(0.025, 0.975))
+prob.theta.160.exact <- pnorm(160, mean = mu.n, sd = tau.n)
+h.prob.160 <- mean(theta.sim < 160)
+ee.prob.160 <- sqrt(var(theta.sim < 160) / m)
+
+tab.mc <- data.frame(
+  Cantidad = c(
+    "$\\mathbb{E}[\\theta|\\underline{y}]$",
+    "$\\text{Var}(\\theta|\\underline{y})$",
+    "$\\Pr(\\theta < 160|\\underline{y})$"
+  ),
+  Exacto = sprintf("%.4f", c(mu.n, tau2.n, prob.theta.160.exact)),
+  MonteCarlo = sprintf("%.4f", c(h.media, h.var, h.prob.160)),
+  EE_MC = c(sprintf("%.4f", ee.media), "--", sprintf("%.4f", ee.prob.160))
+)
+
+knitr::kable(
+  tab.mc,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r"),
+  col.names = c("Cantidad inferencial", "Valor exacto", "Estimación MC ($\\bar{h}$)", "Error estándar ($EE_{\\bar{h}}$)"),
+  caption = "Verificación del método de Monte Carlo (m = 5000) frente a valores analíticos exactos (n = 10)."
+)
+```
+
+Utilizando el método de Monte Carlo (`set.seed(500)`), se simularon $m = 5{,}000$ realizaciones independientes $\theta^{(1)}, \dots, \theta^{(m)}$ desde $\mathcal{N}(`r round(mu.n, 4)`,\; `r round(tau2.n, 4)`)$. Como muestra la tabla anterior, las aproximaciones $\bar{h}$ concuerdan estrechamente con los valores analíticos exactos dentro de su error estándar $EE_{\bar{h}}$, obteniéndose además un intervalo empírico al $95\%$ de $[`r round(ic.mc[1], 4)`,\; `r round(ic.mc[2], 4)`]$ para $\theta|\underline{y}$.
+
+```{r m2-fig-mc, fig.cap="Modelo 2 (MEP): histograma de 5000 simulaciones Monte Carlo frente a la densidad posterior exacta (n = 10)."}
+ggplot(data.frame(theta = theta.sim), aes(x = theta)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 35,
+                 fill = "#59A14F", color = "white", alpha = 0.65) +
+  stat_function(fun = dnorm, args = list(mean = mu.n, sd = tau.n),
+                color = "#1F4E79", linewidth = 1) +
+  labs(x = expression(theta ~ "(peso medio en lb)"), y = "Densidad") +
+  theme_minimal(base_size = 10)
+```
+
+Finalmente, se contrasta la muestra pequeña ($n = 10$) con la muestra grande completa ($n = 100$) generada bajo $\theta_{\text{verdadero}} = 150\text{ lb}$, cuyos resultados numéricos y gráficos se comparan en la tabla y figura siguientes.
+
+```{r m2-tabla-sensibilidad}
+n.g <- length(y.100)
+y.bar.g <- mean(y.100)
+tau2.n.g <- 1 / (1 / tau2.0 + n.g / sigma2)
+tau.n.g <- sqrt(tau2.n.g)
+mu.n.g <- (mu.0 / tau2.0 + n.g * y.bar.g / sigma2) * tau2.n.g
+w.prior.g <- (1 / tau2.0) / (1 / tau2.0 + n.g / sigma2)
+q1.g <- qnorm(0.025, mean = mu.n.g, sd = tau.n.g)
+q2.g <- qnorm(0.975, mean = mu.n.g, sd = tau.n.g)
+
+tab.sens <- data.frame(
+  Escenario = c("A priori MEP", "Posterior ($n = 10$)", "Posterior ($n = 100$)"),
+  Peso_prior = c("100.0\\%", paste0(round(w.prior * 100, 1), "\\%"), paste0(round(w.prior.g * 100, 1), "\\%")),
+  Media = sprintf("%.2f", c(mu.0, mu.n, mu.n.g)),
+  DE = sprintf("%.2f", c(tau.0, tau.n, tau.n.g)),
+  IC_95 = c(
+    paste0("[", sprintf("%.2f", mu.0 - 1.96 * tau.0), ", ", sprintf("%.2f", mu.0 + 1.96 * tau.0), "]"),
+    paste0("[", sprintf("%.2f", q1), ", ", sprintf("%.2f", q2), "]"),
+    paste0("[", sprintf("%.2f", q1.g), ", ", sprintf("%.2f", q2.g), "]")
+  ),
+  Longitud_IC = sprintf("%.2f", c(2 * 1.96 * tau.0, q2 - q1, q2.g - q1.g))
+)
+
+knitr::kable(
+  tab.sens,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r", "c", "r"),
+  col.names = c("Escenario", "Peso previo", "Media", "DE", "IC 95\\% ($\\theta$)", "Amplitud"),
+  caption = "Sensibilidad de la distribución posterior frente al tamaño muestral (n = 10 vs. n = 100)."
+)
+```
+
+```{r m2-fig-sensibilidad, fig.cap="Modelo 2 (MEP): comparación de la a priori MEP y las posteriores para n = 10 y n = 100."}
+df.sens <- data.frame(
+  theta = rep(grid.theta, 3),
+  densidad = c(
+    dnorm(grid.theta, mean = mu.0, sd = tau.0),
+    dnorm(grid.theta, mean = mu.n, sd = tau.n),
+    dnorm(grid.theta, mean = mu.n.g, sd = tau.n.g)
+  ),
+  escenario = factor(
+    rep(c("A priori MEP", "Posterior (n = 10)", "Posterior (n = 100)"),
+        each = length(grid.theta)),
+    levels = c("A priori MEP", "Posterior (n = 10)", "Posterior (n = 100)")
+  )
+)
+
+ggplot(df.sens, aes(x = theta, y = densidad, color = escenario, linetype = escenario)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = theta.true, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#2E86C1", "#1B4F72")) +
+  labs(x = expression(theta ~ "(peso medio en lb)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+El contraste evidencia con nitidez las propiedades del método MEP en la práctica:
+
+- **Dominio progresivo de los datos:** al pasar de $n = 10$ ($\overline{y} = `r round(y.bar, 2)`$) a $n = 100$ ($\overline{y} = `r round(y.bar.g, 2)`$), el peso relativo de la *a priori* MEP cae de $`r round(w.prior * 100, 1)`\%$ a solo $`r round(w.prior.g * 100, 1)`\%$, la media posterior se aproxima al parámetro verdadero $\theta_{\text{verdadero}} = 150\text{ lb}$ ($\mu_{100} = `r round(mu.n.g, 4)`$) y la amplitud del intervalo de credibilidad al $95\%$ se reduce casi a un tercio (de $`r round(q2 - q1, 2)`$ a $`r round(q2.g - q1.g, 2)`\text{ lb}$).
+- **Propiedades verificadas en el ejercicio:** el MEP tradujo únicamente dos cotas en desigualdad en una *a priori* **propia** y **conjugada** ($\mathcal{N}(164, 144)$), evitando postular arbitrariamente una densidad inicial completa y conservando tratabilidad analítica cerrada; a la vez, la muestra pequeña mostró cómo sus colas gaussianas ligeras ejercen un desplazamiento apreciable hacia $\mu_0 = 164$ cuando existe discrepancia inicial con los datos, efecto que desaparece al aumentar $n$.
 
 ## Modelo 3: Modelo Exponencial — \texorpdfstring{$f(y|\theta) = \theta \exp\{-\theta y\}$}{f(y|theta) = theta exp(-theta y)}
 
@@ -438,7 +674,7 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ## Modelo 5: Modelo Gamma multiparamétrico — \texorpdfstring{$y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$}{y|(alpha, beta) ~ G(alpha, beta)}
 
-<!-- Justificación: Modelo multiparamétrico (Unidad 3) con 2 parámetros, ideal para ilustrar la A priori de Potencia (Power Prior) incorporando una muestra histórica \underline{y}_0 mediante f(\alpha, \beta|\underline{y}_0, a_0) \propto [L(\alpha, \beta|\underline{y}_0)]^{a_0} f_0(\alpha, \beta) y evaluando la sensibilidad ante distintos valores del parámetro de descuento a_0 \in [0, 1] (ej. a_0 = 0.2 vs. a_0 = 0.8).
+<!-- Justificación: Modelo multiparamétrico con 2 parámetros, ideal para ilustrar la A priori de Potencia (Power Prior) incorporando una muestra histórica \underline{y}_0 mediante f(\alpha, \beta|\underline{y}_0, a_0) \propto [L(\alpha, \beta|\underline{y}_0)]^{a_0} f_0(\alpha, \beta) y evaluando la sensibilidad ante distintos valores del parámetro de descuento a_0 \in [0, 1] (ej. a_0 = 0.2 vs. a_0 = 0.8).
      Como la posterior conjunta no es conjugada en (\alpha, \beta), se aplica integración numérica / muestreo de rechazo. Estrategia sugerida: si f_0(\alpha, \beta) = f_0(\alpha) f_0(\beta|\alpha) con \beta|\alpha \sim \mathcal{G}(c_0, d_0) (o f_0(\beta) \propto \beta^{-1}), dado \alpha, la condicional de \beta resulta Gamma, de modo que la marginal de \alpha se reduce a una integral unidimensional para integrar con integrate() y simular (\alpha, \beta) por composición. -->
 
 ### Justificación del modelo multiparamétrico y planteamiento con la a priori \texorpdfstring{$f(\alpha, \beta|\protect\underline{y}_0, a_0)$}{f(alpha, beta|y0, a0)}
