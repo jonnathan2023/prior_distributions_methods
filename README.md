@@ -12,7 +12,7 @@ Trabajo de investigación para el curso de **Estadística Bayesiana** (Ciclo 202
 
 El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y la evaluación comparativa de **cinco métodos de construcción de distribuciones *a priori*** distintos de la regla estándar de Jeffreys y de la simple adopción por defecto de familias conjugadas, ilustrando luego el desempeño de cada método mediante un ejercicio independiente en **R**.
 
-> **Alcance metodológico:** La comparación entre los cinco métodos se realiza **exclusivamente en el plano teórico** bajo cinco propiedades rigurosas. En la parte práctica, cada modelo paramétrico ilustra un único método (con datos muestrales, históricos y resúmenes expertos simulados o supuestos) para analizar actualización posterior, funciones de pérdida, intervalos de credibilidad, predicción y sensibilidad.
+> **Alcance metodológico:** La comparación entre los cinco métodos se realiza **exclusivamente en el plano teórico** bajo cinco propiedades rigurosas. En la parte práctica, cada modelo paramétrico ilustra un único método (con datos muestrales, históricos y resúmenes expertos simulados o supuestos) para analizar actualización posterior, funciones de pérdida, intervalos de credibilidad y sensibilidad.
 
 ---
 
@@ -30,11 +30,11 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 - [ ] **Método 5 — Emparejamiento de Momentos (*Moment Matching*)**
 - [ ] **Cuadro comparativo teórico**
 
-### 2. Aplicaciones Prácticas en R (`comandos/mt_aplicaciones.R` e informe)
-Implementación independiente de un método por modelo paramétrico (integración numérica con `integrate()`, Monte Carlo y muestreo de rechazo cuando corresponde):
+### 2. Aplicaciones Prácticas en R (`comandos/` e informe)
+Implementación independiente de un método por modelo paramétrico (integración numérica con `integrate()`, Monte Carlo y muestreo de rechazo con tamaño de muestra fijo cuando corresponde):
 
 - [ ] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Emparejamiento de Momentos*
-- [ ] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Principio de Máxima Entropía (MEP)*
+- [x] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Principio de Máxima Entropía (MEP)*
 - [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Método de Cuantiles*
 - [ ] **Modelo 4 — Gamma uniparamétrico** $y|\theta \sim \mathcal{G}(\theta, \beta_0)$ $\longrightarrow$ *A priori de Referencia (Bernardo)*
 - [ ] **Modelo 5 — Gamma multiparamétrico (2 parámetros)** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Potencia*
@@ -58,8 +58,12 @@ prior_distributions_methods/
 │   ├── preamble.tex                                 # Configuración de formato y estilo LaTeX
 │   └── logo.png                                     # Imagen institucional
 │
-├── comandos/                                        # Scripts computacionales
-│   └── mt_aplicaciones.R                            # Código en R para las aplicaciones prácticas
+├── comandos/                                        # Scripts computacionales (uno por modelo)
+│   ├── modelo_1_bernoulli.R                         # Bernoulli - Emparejamiento de Momentos
+│   ├── modelo_2_normal.R                            # Normal (varianza conocida) - MEP
+│   ├── modelo_3_exponencial.R                       # Exponencial - Método de Cuantiles
+│   ├── modelo_4_gamma_uniparametrico.R              # Gamma uniparamétrico - Referencia
+│   └── modelo_5_gamma_multiparametrico.R            # Gamma multiparamétrico - Power Priors
 │
 ├── presentacion/                                    # Diapositivas de exposición
 │   ├── presentacion_metodos_apriori.html
