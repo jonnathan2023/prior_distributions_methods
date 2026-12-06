@@ -369,15 +369,49 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 #### Fundamento teórico
 
-<!-- Determinación de hiperparámetros igualando los momentos teóricos de la a priori (\mathbb{E}(\theta) y \text{Var}(\theta)) a valores objetivo establecidos previamente. -->
+El **emparejamiento de momentos** (*moment matching*) es una técnica paramétrica de calibración previa que traduce información cuantitativa de expertos o resúmenes empíricos de estudios anteriores en los hiperparámetros de una familia de distribuciones elegida de antemano, habitualmente una familia conjugada por conveniencia analítica (Gelman et al., 2014; Robert, 2007).
+
+Sea $\theta \in \Theta$ el parámetro de interés y $\boldsymbol{\eta} = (\eta_1, \dots, \eta_d)$ el vector de $d$ hiperparámetros que indexan la densidad *a priori* seleccionada $f(\theta|\boldsymbol{\eta})$. El método consiste en igualar los $d$ primeros momentos teóricos de $f(\theta|\boldsymbol{\eta})$ con valores objetivo $(m_1, \dots, m_d)$ fijados previamente:
+$$\mathbb{E}[\theta^r] = \int_{\Theta} \theta^r\,f(\theta|\boldsymbol{\eta})\,d\theta = m_r, \qquad r = 1, \dots, d$$
+En modelos con familias biparamétricas ($d = 2$), resulta más interpretable trabajar con el primer momento (media previa $\mu_0 = \mathbb{E}[\theta]$) y el segundo momento central (varianza previa $\tau_0^2 = \text{Var}(\theta)$), resolviendo el sistema (Gelman et al., 2014; Robert, 2007):
+$$\begin{cases} \mathbb{E}[\theta] = \mu_0 \\[4pt] \text{Var}(\theta) = \tau_0^2 \end{cases}$$
+
+##### Deducción algebraica para familias conjugadas estándar
+
+Cuando el soporte es $\Theta = (0, 1)$ —como en el modelo Bernoulli $\mathcal{B}(\theta)$—, se selecciona la familia conjugada Beta $\theta \sim \mathcal{BE}(\alpha, \beta)$, cuya media y varianza teóricas son $\mathbb{E}[\theta] = \frac{\alpha}{\alpha + \beta}$ y $\text{Var}(\theta) = \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$ (Gelman et al., 2014). Igualando a $\mu_0$ y $\tau_0^2$ se tiene $\alpha = \mu_0(\alpha + \beta)$ y $\beta = (1 - \mu_0)(\alpha + \beta)$, de modo que al sustituir en la varianza resulta:
+$$\frac{\mu_0(1 - \mu_0)}{\alpha + \beta + 1} = \tau_0^2 \implies \alpha + \beta = \frac{\mu_0(1 - \mu_0)}{\tau_0^2} - 1$$
+De ello se obtienen en forma cerrada los hiperparámetros de la distribución Beta (Gelman et al., 2014, ec. A.3, p. 583; Robert, 2007, Ej. 3.2.5):
+$$\alpha = \mu_0\left(\frac{\mu_0(1 - \mu_0)}{\tau_0^2} - 1\right), \qquad \beta = (1 - \mu_0)\left(\frac{\mu_0(1 - \mu_0)}{\tau_0^2} - 1\right)$$
+sujeto a la **condición de factibilidad** $0 < \tau_0^2 < \mu_0(1 - \mu_0)$, indispensable para garantizar $\alpha > 0$ y $\beta > 0$. De manera análoga, sobre $\Theta = (0, \infty)$ para la familia Gamma $\mathcal{G}(\alpha, \beta)$ en parametrización forma–tasa ($\mathbb{E}[\theta] = \alpha/\beta$, $\text{Var}(\theta) = \alpha/\beta^2$), el emparejamiento de momentos produce $\alpha = \mu_0^2/\tau_0^2$ y $\beta = \mu_0/\tau_0^2$; y sobre $\Theta = \mathbb{R}$ en la familia Normal $\mathcal{N}(\mu_0, \tau_0^2)$ coincide directamente con sus dos parámetros naturales.
 
 #### Clasificación del método
 
-<!-- Informativa / subjetiva, basada en elicitación de expertos o resúmenes históricos. Al igual que cuantiles, calibra hiperparámetros de una familia elegida de antemano. -->
+Según los ejes taxonómicos del trabajo, el emparejamiento de momentos es un procedimiento **informativo** (o *débilmente informativo* cuando $\tau_0^2$ se fija suficientemente amplio; Gelman et al., 2014). Atendiendo al origen de la información previa, se sustenta en **elicitación subjetiva de expertos** o en **resúmenes empíricos históricos** (Robert, 2007). Según su naturaleza constructiva, **no construye la forma funcional** de $f(\theta)$ —a diferencia del MEP o las *a priori* de referencia—, sino que **calibra los hiperparámetros** de una familia paramétrica elegida de antemano.
 
 #### Evaluación de propiedades (ventajas y limitaciones)
 
+Al contrastar el método frente a las cinco propiedades teóricas fundamentales se observan las siguientes características:
+
+1. **Requerimiento de información externa:**
+   - *Ventaja:* exige únicamente dos resúmenes intuitivos ($\mu_0$ y $\tau_0^2$), más fáciles de comunicar y elicitar que una densidad completa (Gelman et al., 2014; Robert, 2007).
+   - *Limitación:* cuando $\mu_0$ y $\tau_0^2$ se obtienen de registros históricos, el método ignora la incertidumbre en la estimación de los hiperparámetros y resulta sensible al tamaño y homogeneidad de la muestra histórica (Gelman et al., 2014).
+2. **Propiedad matemática (integrabilidad de $f(\theta)$ y existencia de posterior propia):**
+   - *Ventaja:* siempre que los momentos objetivo satisfagan la condición de factibilidad del soporte (como $0 < \tau_0^2 < \mu_0(1-\mu_0)$ en $\mathcal{BE}(\alpha, \beta)$ o $\tau_0^2 > 0$ en $\mathcal{G}(\alpha, \beta)$), se obtienen hiperparámetros válidos que aseguran una *a priori* **propia** y, en consecuencia, una **posterior propia** $f(\theta|\underline{y})$ (Gelman et al., 2014).
+   - *Limitación:* fuera de esa región factible, igualar momentos puede arrojar valores negativos o inválidos para los hiperparámetros (Robert, 2007).
+3. **Invarianza ante reparametrizaciones:**
+   - *Limitación estructural:* **no es invariante** ante transformaciones no lineales $w = h(\theta)$, pues por la desigualdad de Jensen $\mathbb{E}[h(\theta)] \neq h(\mathbb{E}[\theta])$ en general; emparejar media y varianza sobre $\theta$ produce una distribución distinta a hacerlo sobre $\log(\theta)$ o $\text{logit}(\theta)$ (Gelman et al., 2014; Kass & Wasserman, 1996).
+4. **Robustez ante mala especificación y comportamiento en las colas:**
+   - *Limitación:* al restringirse a los dos primeros momentos, el método es insensible a la asimetría fina, a creencias multimodales o al comportamiento en las colas, pudiendo obligar a descartar información adicional (como cuantiles incompatibles con la familia elegida; Robert, 2007). Además, si $\tau_0^2$ se subestima o se fija con demasiada concentración, una *a priori* conjugada de colas ligeras puede desplazar fuertemente la posterior cuando $n$ es pequeño (Gelman et al., 2014; Robert, 2007).
+5. **Tratabilidad analítica:**
+   - *Ventaja:* al proyectarse sobre familias conjugadas naturales ($\mathcal{BE}(\alpha, \beta)$, $\mathcal{G}(\alpha, \beta)$, $\mathcal{N}(\mu_0, \tau_0^2)$), proporciona soluciones algebraicas cerradas tanto para calibrar los hiperparámetros como para actualizar la distribución posterior $f(\theta|\underline{y})$ (Gelman et al., 2014; Robert, 2007).
+
 #### Escenarios de aplicación idónea
+
+El emparejamiento de momentos resulta especialmente recomendable en tres escenarios:
+
+- **Elicitación con especialistas en términos de tendencia y dispersión (Propiedad 1):** cuando los expertos expresan su conocimiento previo mediante un valor esperado y una desviación estándar aproximada, sin poder precisar cuantiles extremos ni formas funcionales complejas (Robert, 2007).
+- **Resumen preliminar de estudios históricos homogéneos (Propiedades 1 y 2):** cuando se dispone de medias y varianzas empíricas de experimentos previos intercambiables como punto de partida rápido (como ilustra Gelman et al., 2014, Cap. 5.1, antes de pasar a modelos jerárquicos completos).
+- **Modelos conjugados biparamétricos estándar (Propiedades 2 y 5):** en problemas donde la familia conjugada ($\mathcal{BE}$, $\mathcal{G}$ o $\mathcal{N}$) representa adecuadamente el fenómeno y se busca una posterior cerrada y transparente (Gelman et al., 2014; López de Castilla Vásquez, 2026).
 
 ## Cuadro comparativo teórico de los métodos
 
@@ -392,17 +426,223 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ## Modelo 1: Modelo de Bernoulli — \texorpdfstring{$y|\theta \sim \mathcal{B}(\theta)$}{y|theta ~ B(theta)}
 
-<!-- Sugerencia: Aplicar Emparejamiento de Momentos (ajustando los hiperparámetros de una a priori Beta \mathcal{BE}(\alpha, \beta) a partir de la media \mathbb{E}[\theta] y varianza \text{Var}(\theta) objetivo). -->
-
 ### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
+
+Como caso aplicado se retoma el estudio de toxicología clínica presentado en **Gelman et al. (2014, Cap. 5.1, Tabla 5.1, pp. 102--103)** sobre la probabilidad $\theta \in (0, 1)$ de que ratas hembra de laboratorio de la cepa F344 en grupo control desarrollen tumores endometriales. En los $70$ experimentos históricos de control recopilados en dicha tabla, la proporción empírica de tumores presenta una media $\mu_0 = 0.136$ y una desviación estándar $\tau_0 = 0.103$ ($\tau_0^2 = 0.010609$). En el experimento actual de interés se observa una muestra de tamaño $n = 14$ ratas, de las cuales $\sum_{i=1}^{14} y_i = 4$ desarrollaron tumor.
+
+Siguiendo el flujo metodológico del curso (López de Castilla Vásquez, 2026), el modelo se formula en tres pasos:
+
+1. **Distribución fundamental:** para cada rata $i = 1, \dots, n$, $y_i = 1$ indica presencia de tumor y $y_i = 0$ ausencia:
+   $$y_i|\theta \sim \mathcal{B}(\theta), \qquad f(y|\theta) = \theta^y (1 - \theta)^{1 - y}\,I_{\{0, 1\}}(y)$$
+2. **Función de verosimilitud:** dada la muestra aleatoria $\underline{y} = (y_1, \dots, y_n)$ con $n = 14$ y $\sum_{i=1}^{14} y_i = 4$:
+   $$L(\theta|\underline{y}) = \prod_{i=1}^{n} \theta^{y_i}(1 - \theta)^{1 - y_i} = \theta^{\sum_{i=1}^{n} y_i}(1 - \theta)^{n - \sum_{i=1}^{n} y_i} = \theta^{4}(1 - \theta)^{10}$$
+3. **Deducción de la distribución *a priori* $f(\theta)$ mediante Emparejamiento de Momentos:** sobre el soporte $\Theta = (0, 1)$ se elige la familia conjugada Beta $\theta \sim \mathcal{BE}(\alpha, \beta)$. Igualando sus momentos teóricos con $\mu_0 = 0.136$ y $\tau_0^2 = 0.103^2 = 0.010609$ (verificando $\tau_0^2 < \mu_0(1 - \mu_0) = 0.1175$):
+   $$\alpha + \beta = \frac{0.136(1 - 0.136)}{0.103^2} - 1 \approx 10.075$$
+   $$\alpha = 0.136 \times 10.075 \approx 1.37, \qquad \beta = 0.864 \times 10.075 \approx 8.70$$
+   Adoptando la calibración redondeada reportada por Gelman et al. (2014, p. 103), se especifica:
+   $$\theta \sim \mathcal{BE}(\alpha = 1.4,\; \beta = 8.6), \qquad f(\theta) = \frac{\Gamma(10)}{\Gamma(1.4)\,\Gamma(8.6)}\,\theta^{0.4}(1 - \theta)^{7.6}\,I_{(0, 1)}(\theta)$$
 
 ### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
 
-<!-- Gráfico 1 (actualización): f(\theta) vs L(\theta|\underline{y}) vs f(\theta|\underline{y}); estimadores puntuales (media, mediana, moda); intervalos central y HPD al 95%. -->
+```{r m1-datos-posterior}
+library(ggplot2)
+
+mu.0 <- 0.136
+tau.0 <- 0.103
+tau2.0 <- tau.0^2
+
+alpha <- 1.4
+beta <- 8.6
+
+n <- 14
+suma.y <- 4
+y.bar <- suma.y / n
+
+alpha.n <- alpha + suma.y
+beta.n <- beta + n - suma.y
+w.prior <- (alpha + beta) / (alpha + beta + n)
+
+nucleo <- function(theta) {
+  theta^(alpha.n - 1) * (1 - theta)^(beta.n - 1)
+}
+k <- 1 / integrate(nucleo, lower = 0, upper = 1)$value
+posterior <- function(theta) k * nucleo(theta)
+int.check <- integrate(posterior, lower = 0, upper = 1)$value
+
+theta.est.1 <- alpha.n / (alpha.n + beta.n)
+theta.est.2 <- qbeta(0.5, shape1 = alpha.n, shape2 = beta.n)
+theta.est.3 <- (alpha.n - 1) / (alpha.n + beta.n - 2)
+
+q1 <- qbeta(0.025, shape1 = alpha.n, shape2 = beta.n)
+q2 <- qbeta(0.975, shape1 = alpha.n, shape2 = beta.n)
+
+if (requireNamespace("TeachingDemos", quietly = TRUE)) {
+  ic.hpd <- TeachingDemos::hpd(qbeta, shape1 = alpha.n, shape2 = beta.n, conf = 0.95)
+} else {
+  opt.hpd <- optimize(function(u) qbeta(u + 0.95, shape1 = alpha.n, shape2 = beta.n) -
+                        qbeta(u, shape1 = alpha.n, shape2 = beta.n),
+                      interval = c(0, 0.05), tol = 1e-10)
+  ic.hpd <- c(qbeta(opt.hpd$minimum, shape1 = alpha.n, shape2 = beta.n),
+              qbeta(opt.hpd$minimum + 0.95, shape1 = alpha.n, shape2 = beta.n))
+}
+```
+
+Combinando la verosimilitud Bernoulli con la *a priori* $\mathcal{BE}(1.4, 8.6)$ (López de Castilla Vásquez, 2026):
+$$f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta) \propto \theta^{\alpha + \sum_{i=1}^{n} y_i - 1}(1 - \theta)^{\beta + n - \sum_{i=1}^{n} y_i - 1} = \theta^{5.4 - 1}(1 - \theta)^{18.6 - 1}$$
+donde la integración numérica con `integrate()` confirma $k = `r round(k, 2)`$ ($\int_0^1 f(\theta|\underline{y})\,d\theta = `r round(int.check, 6)`$) y se identifica la posterior cerrada:
+$$\theta|\underline{y} \sim \mathcal{BE}(\alpha_n = 5.4,\; \beta_n = 18.6)$$
+con peso relativo previo de $(\alpha + \beta)/(\alpha + \beta + n) = 10/24 = `r round(w.prior * 100, 1)`\%$ frente a $`r round((1 - w.prior) * 100, 1)`\%$ de los datos actuales ($\overline{y} = 4/14 \approx `r round(y.bar, 4)`$).
+
+```{r m1-fig-actualizacion, fig.cap="Modelo 1 (Emparejamiento de Momentos): actualización bayesiana con muestra pequeña (n = 14)."}
+grid.theta <- seq(0.001, 0.70, length.out = 600)
+df.act <- data.frame(
+  theta = rep(grid.theta, 3),
+  densidad = c(
+    dbeta(grid.theta, shape1 = alpha, shape2 = beta),
+    dbeta(grid.theta, shape1 = suma.y + 1, shape2 = n - suma.y + 1),
+    dbeta(grid.theta, shape1 = alpha.n, shape2 = beta.n)
+  ),
+  curva = factor(
+    rep(c("A priori BE(1.4, 8.6)", "Verosimilitud (reescalada)", "Posterior (n = 14)"),
+        each = length(grid.theta)),
+    levels = c("A priori BE(1.4, 8.6)", "Verosimilitud (reescalada)", "Posterior (n = 14)")
+  )
+)
+
+ggplot(df.act, aes(x = theta, y = densidad, color = curva, linetype = curva)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = y.bar, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#E67E22", "#1F4E79")) +
+  labs(x = expression(theta ~ "(probabilidad de tumor)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Como muestra el gráfico de actualización, la *a priori* centrada en $\mu_0 = 0.136$ modera la proporción muestral elevada ($\overline{y} = `r round(y.bar, 4)`$), situando la posterior entre ambas curvas y reduciendo su dispersión.
+
+A partir de $f(\theta|\underline{y})$ se obtienen los resúmenes inferenciales para $n = 14$:
+
+- **Estimación puntual bajo funciones de pérdida:** debido a la asimetría positiva de la distribución $\mathcal{BE}(5.4, 18.6)$, los tres estimadores difieren entre sí: media posterior bajo pérdida cuadrática $= `r round(theta.est.1, 4)`$, mediana posterior bajo pérdida de valor absoluto $= `r round(theta.est.2, 4)`$ y moda posterior (MAP) bajo pérdida $0\text{--}1$ $= `r round(theta.est.3, 4)`$.
+- **Intervalos de credibilidad al $95\%$:** el intervalo de credibilidad central es $[`r round(q1, 4)`,\; `r round(q2, 4)`]$ (amplitud $= `r round(q2 - q1, 4)`$), mientras que el intervalo HPD calculado con `hpd(qbeta, ...)` resulta $[`r round(ic.hpd[1], 4)`,\; `r round(ic.hpd[2], 4)`]$ (amplitud $= `r round(ic.hpd[2] - ic.hpd[1], 4)`$), verificándose menor longitud en el HPD por la asimetría de la posterior.
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
 
-<!-- Simulación de \theta|\underline{y} en tabla frente a valores exactos; Gráfico 2 (sensibilidad): a priori vs posterior (n pequeño) vs posterior (n grande); propiedades del método observadas en el ejercicio. -->
+```{r m1-montecarlo}
+m <- 5000
+RNGkind(sample.kind = "Rejection")
+set.seed(500)
+theta.sim <- rbeta(m, shape1 = alpha.n, shape2 = beta.n)
+
+h.media <- mean(theta.sim)
+ee.media <- sqrt(var(theta.sim) / m)
+var.exact <- (alpha.n * beta.n) / ((alpha.n + beta.n)^2 * (alpha.n + beta.n + 1))
+h.var <- var(theta.sim)
+
+h.log <- mean(log(theta.sim))
+ee.log <- sqrt(var(log(theta.sim)) / m)
+log.exact <- digamma(alpha.n) - digamma(alpha.n + beta.n)
+
+prob.25.exact <- pbeta(0.25, shape1 = alpha.n, shape2 = beta.n)
+h.prob.25 <- mean(theta.sim < 0.25)
+ee.prob.25 <- sqrt(var(theta.sim < 0.25) / m)
+ic.mc <- quantile(theta.sim, probs = c(0.025, 0.975))
+
+tab.mc.m1 <- data.frame(
+  Cantidad = c(
+    "$\\mathbb{E}[\\theta|\\underline{y}]$",
+    "$\\text{Var}(\\theta|\\underline{y})$",
+    "$\\mathbb{E}[\\log(\\theta)|\\underline{y}]$",
+    "$\\Pr(\\theta < 0.25|\\underline{y})$"
+  ),
+  Exacto = sprintf("%.4f", c(theta.est.1, var.exact, log.exact, prob.25.exact)),
+  MonteCarlo = sprintf("%.4f", c(h.media, h.var, h.log, h.prob.25)),
+  EE_MC = c(sprintf("%.4f", ee.media), "--", sprintf("%.4f", ee.log), sprintf("%.4f", ee.prob.25))
+)
+
+knitr::kable(
+  tab.mc.m1,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r"),
+  col.names = c("Cantidad inferencial", "Valor exacto", "Estimación MC ($\\bar{h}$)", "Error estándar ($EE_{\\bar{h}}$)"),
+  caption = "Modelo 1: verificación del método de Monte Carlo (m = 5000) frente a valores analíticos exactos (n = 14)."
+)
+```
+
+Mediante el método de Monte Carlo (`set.seed(500)`) se simularon $m = 5{,}000$ realizaciones $\theta^{(1)}, \dots, \theta^{(m)} \sim \mathcal{BE}(5.4, 18.6)$. Las estimaciones $\bar{h}$ reproducen con precisión los valores analíticos exactos dentro de su error estándar $EE_{\bar{h}}$, con un intervalo empírico al $95\%$ de $[`r round(ic.mc[1], 4)`,\; `r round(ic.mc[2], 4)`]$.
+
+Para evaluar la sensibilidad al tamaño muestral, se contrasta el experimento actual ($n = 14$) con una muestra grande simulada de $n = 200$ ensayos bajo un parámetro verdadero supuesto $\theta_{\text{verdadero}} = 0.28$ (`set.seed(100)`), coherente con la proporción observada en la muestra pequeña, cuyos resultados numéricos y gráficos se resumen a continuación.
+
+```{r m1-tabla-sensibilidad}
+theta.true.m1 <- 0.28
+n.g <- 200
+RNGkind(sample.kind = "Rejection")
+set.seed(100)
+y.200 <- rbinom(n.g, size = 1, prob = theta.true.m1)
+suma.y.g <- sum(y.200)
+y.bar.g <- mean(y.200)
+
+alpha.n.g <- alpha + suma.y.g
+beta.n.g <- beta + n.g - suma.y.g
+w.prior.g <- (alpha + beta) / (alpha + beta + n.g)
+media.g <- alpha.n.g / (alpha.n.g + beta.n.g)
+de.g <- sqrt((alpha.n.g * beta.n.g) / ((alpha.n.g + beta.n.g)^2 * (alpha.n.g + beta.n.g + 1)))
+q1.g <- qbeta(0.025, shape1 = alpha.n.g, shape2 = beta.n.g)
+q2.g <- qbeta(0.975, shape1 = alpha.n.g, shape2 = beta.n.g)
+
+tab.sens.m1 <- data.frame(
+  Escenario = c("A priori $\\mathcal{BE}(1.4, 8.6)$", "Posterior ($n = 14$)", "Posterior ($n = 200$)"),
+  Peso_prior = c("100.0\\%", paste0(round(w.prior * 100, 1), "\\%"), paste0(round(w.prior.g * 100, 1), "\\%")),
+  Media = sprintf("%.4f", c(alpha / (alpha + beta), theta.est.1, media.g)),
+  DE = sprintf("%.4f", c(sqrt((alpha * beta) / ((alpha + beta)^2 * (alpha + beta + 1))), sqrt(var.exact), de.g)),
+  IC_95 = c(
+    paste0("[", sprintf("%.4f", qbeta(0.025, alpha, beta)), ", ", sprintf("%.4f", qbeta(0.975, alpha, beta)), "]"),
+    paste0("[", sprintf("%.4f", q1), ", ", sprintf("%.4f", q2), "]"),
+    paste0("[", sprintf("%.4f", q1.g), ", ", sprintf("%.4f", q2.g), "]")
+  ),
+  Longitud_IC = sprintf("%.4f", c(qbeta(0.975, alpha, beta) - qbeta(0.025, alpha, beta), q2 - q1, q2.g - q1.g))
+)
+
+knitr::kable(
+  tab.sens.m1,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r", "c", "r"),
+  col.names = c("Escenario", "Peso previo", "Media", "DE", "IC central 95\\% ($\\theta$)", "Amplitud"),
+  caption = "Modelo 1: sensibilidad de la distribución posterior frente al tamaño muestral (n = 14 vs. n = 200)."
+)
+```
+
+```{r m1-fig-sensibilidad, fig.cap="Modelo 1 (Emparejamiento de Momentos): comparación de la a priori Beta y las posteriores para n = 14 y n = 200."}
+df.sens.m1 <- data.frame(
+  theta = rep(grid.theta, 3),
+  densidad = c(
+    dbeta(grid.theta, shape1 = alpha, shape2 = beta),
+    dbeta(grid.theta, shape1 = alpha.n, shape2 = beta.n),
+    dbeta(grid.theta, shape1 = alpha.n.g, shape2 = beta.n.g)
+  ),
+  escenario = factor(
+    rep(c("A priori BE(1.4, 8.6)", "Posterior (n = 14)", "Posterior (n = 200)"),
+        each = length(grid.theta)),
+    levels = c("A priori BE(1.4, 8.6)", "Posterior (n = 14)", "Posterior (n = 200)")
+  )
+)
+
+ggplot(df.sens.m1, aes(x = theta, y = densidad, color = escenario, linetype = escenario)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = theta.true.m1, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#2E86C1", "#1B4F72")) +
+  labs(x = expression(theta ~ "(probabilidad de tumor)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Los resultados permiten verificar en la práctica las propiedades del emparejamiento de momentos:
+
+- **Influencia de la *a priori* según $n$:** en la muestra pequeña ($n = 14$), los hiperparámetros equivalentes a $10$ ensayos previos aportan $41.7\%$ del peso total y tiran de la media posterior hacia $0.2250$ frente a la proporción observada $0.2857$; al crecer la muestra a $n = 200$ ($\sum_{i=1}^{200} y_i = `r suma.y.g`$, $\overline{y} = `r round(y.bar.g, 4)`$), el peso previo se reduce a $`r round(w.prior.g * 100, 1)`\%$, la media posterior converge hacia $\theta_{\text{verdadero}} = 0.28$ ($\mathbb{E}[\theta|\underline{y}] = `r round(media.g, 4)`$) y la amplitud del intervalo al $95\%$ cae de $`r round(q2 - q1, 4)`$ a $`r round(q2.g - q1.g, 4)`$.
+- **Propiedades observadas:** el método permitió calibrar en forma cerrada una *a priori* **propia** y **conjugada** ($\mathcal{BE}(1.4, 8.6)$) usando únicamente media y desviación estándar históricas, conservando total tratabilidad analítica en la posterior; no obstante, como advierte Gelman et al. (2014), su calibración puntual omite la incertidumbre de los hiperparámetros y ejerce un encogimiento marcado cuando $n$ es reducido.
 
 ## Modelo 2: Modelo Normal con varianza conocida — \texorpdfstring{$y|\theta \sim \mathcal{N}(\theta, \sigma^2)$}{y|theta ~ N(theta, sigma^2)}
 
