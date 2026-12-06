@@ -115,7 +115,7 @@ Desarrollar el fundamento teórico, clasificar y contrastar bajo propiedades rig
 
 1. Desarrollar el fundamento teórico de cinco métodos de construcción de distribuciones *a priori*: Principio de Máxima Entropía (MEP), A priori de Referencia (Bernardo), A priori de Potencia (*Power Priors*), Método de Cuantiles (*Quantile Matching*) y Emparejamiento de Momentos (*Moment Matching*).
 2. Contrastar teóricamente los cinco métodos bajo propiedades matemáticas y estadísticas rigurosas: requerimiento de información externa, propiedad matemática de $f(\theta)$ y existencia de una posterior propia, invarianza ante reparametrizaciones, robustez ante mala especificación y tratabilidad analítica.
-3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Poisson $\mathcal{P}(\theta)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$, distribución predictiva posterior $f(\tilde{y}|\underline{y})$ y análisis de sensibilidad.
+3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Gamma uniparamétrico $\mathcal{G}(\theta, \beta_0)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$, distribución predictiva posterior $f(\tilde{y}|\underline{y})$ y análisis de sensibilidad.
 4. Analizar las ventajas, limitaciones y escenarios idóneos de cada método como criterio práctico para la especificación de distribuciones *a priori*.
 
 ## Alcance y estructura del documento
@@ -124,7 +124,7 @@ El documento se organiza en tres secciones principales, complementadas por las f
 
 - **Desarrollo Teórico:** presenta la clasificación general de las distribuciones *a priori* y los criterios teóricos e inferenciales para evaluarlas; desarrolla luego los cinco métodos bajo una misma estructura (fundamento, clasificación, evaluación de propiedades y escenarios idóneos) y concluye con un cuadro comparativo teórico.
 
-- **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con cuantiles, Normal con varianza conocida mediante Máxima Entropía, Exponencial con emparejamiento de momentos, Poisson con *a priori* de potencia y Gamma multiparamétrico con *a priori* de referencia.
+- **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con emparejamiento de momentos, Normal con varianza conocida mediante Máxima Entropía, Exponencial con método de cuantiles, Gamma uniparamétrico con *a priori* de referencia y Gamma multiparamétrico con *a priori* de potencia.
 - **Cierre:** sintetiza de forma independiente los hallazgos de cada aplicación, formula conclusiones y recomendaciones basadas en el contraste teórico, y expone las limitaciones del informe.
 
 Yendo con el alcance, la comparación entre los cinco métodos se efectúa **únicamente en el plano teórico**; en la parte práctica, cada aplicación ilustra un solo método para evaluar su comportamiento frente a cambios en el tamaño muestral $n$ (muestra pequeña frente a grande) o en hiperparámetros de control como el factor de descuento $a_0$ que ya se verá luego, sin comparar métodos entre sí a partir de resultados numéricos. Asimismo, todos los conjuntos de datos muestrales $\underline{y}$, los datos históricos $\underline{y}_0$ y la información de expertos (percentiles y momentos objetivo) son **simulados o supuestos**, y se declaran explícitamente como tales en cada aplicación.
@@ -390,7 +390,7 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ## Modelo 1: Modelo de Bernoulli — \texorpdfstring{$y|\theta \sim \mathcal{B}(\theta)$}{y|theta ~ B(theta)}
 
-<!-- Sugerencia: Aplicar Método de Cuantiles (ajustando una a priori Beta a partir de percentiles de un experto). -->
+<!-- Sugerencia: Aplicar Emparejamiento de Momentos (ajustando los hiperparámetros de una a priori Beta \mathcal{BE}(\alpha, \beta) a partir de la media \mathbb{E}[\theta] y varianza \text{Var}(\theta) objetivo). -->
 
 ### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
 
@@ -416,7 +416,7 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ## Modelo 3: Modelo Exponencial — \texorpdfstring{$f(y|\theta) = \theta \exp\{-\theta y\}$}{f(y|theta) = theta exp(-theta y)}
 
-<!-- Sugerencia: Aplicar Emparejamiento de Momentos (ajustando hiperparámetros de una a priori Gamma a partir de un tiempo medio y varianza esperados). -->
+<!-- Sugerencia: Aplicar Método de Cuantiles (ajustando los hiperparámetros de una a priori Gamma \mathcal{G}(\alpha, \beta) a partir de cuantiles/percentiles elicitados de un experto, ej. mediana y percentil 90). -->
 
 ### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
 
@@ -424,28 +424,28 @@ Por el contrario, conviene evitar el MEP (o complementarlo con una medida base i
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
 
-## Modelo 4: Modelo de Poisson — \texorpdfstring{$y|\theta \sim \mathcal{P}(\theta)$}{y|theta ~ P(theta)}
+## Modelo 4: Modelo Gamma uniparamétrico — \texorpdfstring{$y|\theta \sim \mathcal{G}(\theta, \beta_0)$}{y|theta ~ G(theta, beta0)}
 
-<!-- Sugerencia: Aplicar A priori de Potencia incorporando una muestra histórica \underline{y}_0 y evaluando la sensibilidad ante distintos valores de a_0 (ej. a_0 = 0.2 vs. a_0 = 0.8). Con f_0 Gamma la a priori resultante es conjugada: Gamma(\alpha_0 + a_0 \sum y_{0i}, \beta_0 + a_0 n_0). -->
+<!-- Sugerencia: Aplicar A priori de Referencia (Bernardo) con tasa \beta_0 conocida y parámetro de forma desconocido \theta > 0 (en modelos uniparamétricos coincide con la regla de Jeffreys: f(\theta) \propto [J(\theta)]^{1/2} = [\psi_1(\theta)]^{1/2}, donde \psi_1 es la función trigamma; alternativamente, si se fija la forma \alpha_0 y se estima la tasa \theta, resulta f(\theta) \propto \theta^{-1}). Al ser impropia y no conjugada para \theta, verificar que la posterior sea propia y calcular k mediante integrate() junto con muestreo de rechazo. -->
 
-### Justificación del modelo y planteamiento del ejercicio con la a priori \texorpdfstring{$f(\theta|\protect\underline{y}_0, a_0)$}{f(theta|y0, a0)}
+### Planteamiento del ejercicio y deducción de la a priori de referencia \texorpdfstring{$f(\theta)$}{f(theta)}
 
 ### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
 
-### Simulación de valores y análisis de resultados según el parámetro \texorpdfstring{$a_0$}{a0}
+### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
 
-## Modelo 5: Modelo Gamma — \texorpdfstring{$y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$}{y|(alpha, beta) ~ G(alpha, beta)}
+## Modelo 5: Modelo Gamma multiparamétrico — \texorpdfstring{$y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$}{y|(alpha, beta) ~ G(alpha, beta)}
 
-<!-- Justificación: Modelo multiparamétrico (Unidad 3) con parámetros de ruido, ideal para ilustrar la A priori de Referencia (Bernardo) y mencionar su diferencia con Jeffreys multivariada. La a priori de referencia depende del orden de los parámetros (cuál es el de interés), por lo que debe declararse; al ser posiblemente impropia, verificar que la posterior sea propia.
-     Como la posterior no es conjugada, se aplica integración numérica / muestreo de rechazo. Estrategia sugerida: condicionar en \alpha; dado \alpha, la posterior de \beta tiene forma Gamma (confirmar con la a priori obtenida), de modo que la marginal de \alpha se reduce a una integral unidimensional o a muestreo de rechazo en una sola dimensión. -->
+<!-- Justificación: Modelo multiparamétrico (Unidad 3) con 2 parámetros, ideal para ilustrar la A priori de Potencia (Power Prior) incorporando una muestra histórica \underline{y}_0 mediante f(\alpha, \beta|\underline{y}_0, a_0) \propto [L(\alpha, \beta|\underline{y}_0)]^{a_0} f_0(\alpha, \beta) y evaluando la sensibilidad ante distintos valores del parámetro de descuento a_0 \in [0, 1] (ej. a_0 = 0.2 vs. a_0 = 0.8).
+     Como la posterior conjunta no es conjugada en (\alpha, \beta), se aplica integración numérica / muestreo de rechazo. Estrategia sugerida: si f_0(\alpha, \beta) = f_0(\alpha) f_0(\beta|\alpha) con \beta|\alpha \sim \mathcal{G}(c_0, d_0) (o f_0(\beta) \propto \beta^{-1}), dado \alpha, la condicional de \beta resulta Gamma, de modo que la marginal de \alpha se reduce a una integral unidimensional para integrar con integrate() y simular (\alpha, \beta) por composición. -->
 
-### Justificación del modelo multiparamétrico y deducción de la a priori de referencia
+### Justificación del modelo multiparamétrico y planteamiento con la a priori \texorpdfstring{$f(\alpha, \beta|\protect\underline{y}_0, a_0)$}{f(alpha, beta|y0, a0)}
 
 ### Implementación computacional en R e inferencia marginal
 
-### Simulación de valores y análisis de resultados
+### Simulación de valores y análisis de resultados según el parámetro \texorpdfstring{$a_0$}{a0}
 
-<!-- Simulación de (\alpha, \beta)|\underline{y} (primero \alpha de su marginal y luego \beta|\alpha); estimadores e intervalos marginales; propiedades del método observadas en el ejercicio. -->
+<!-- Simulación de (\alpha, \beta)|\underline{y} (primero \alpha de su marginal y luego \beta|\alpha) para distintos valores de a_0; estimadores e intervalos marginales; propiedades del método observadas en el ejercicio. -->
 
 
 # Cierre
