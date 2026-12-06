@@ -28,49 +28,50 @@ knitr::opts_chunk$set(
 <!-- ══════════════════════════════════════════════════════ PORTADA ══════ -->
 
 \begin{titlepage}
+\begin{spacing}{1.05}
 \centering
 
-{\Large\bfseries UNIVERSIDAD NACIONAL AGRARIA LA MOLINA}
+{\Large\bfseries UNIVERSIDAD NACIONAL AGRARIA LA MOLINA}\\[0.22cm]
+{\normalsize\bfseries FACULTAD DE ECONOMÍA Y PLANIFICACIÓN}\\[0.1cm]
+{\normalsize DEPARTAMENTO DE ESTADÍSTICA E INFORMÁTICA}
 
-\vspace{0.15cm}
-{\large\bfseries FACULTAD DE ECONOMÍA Y PLANIFICACIÓN}\\[0.15cm]
-{\large\bfseries DEPARTAMENTO DE ESTADÍSTICA E INFORMÁTICA}
+\vspace{0.55cm}
+\includegraphics[width=4.0cm]{logo.png}
+\vspace{0.55cm}
 
-\vspace{0.8cm}
-\includegraphics[width=5.5cm]{logo.png}
-\vspace{0.8cm}
+\noindent\rule{0.84\textwidth}{0.6pt}\\[0.32cm]
+{\small\bfseries\MakeUppercase{Trabajo de investigación}}\\[0.2cm]
+{\LARGE\bfseries Métodos de construcción de la distribución \textit{a priori}}\\[0.18cm]
+\noindent\rule{0.84\textwidth}{0.6pt}
 
-{\large\bfseries Trabajo de investigación:\\[0.15cm]
- Métodos de construcción de la distribución a priori}
+\vspace{0.65cm}
+{\normalsize\bfseries Grupo 1}
 
-\vspace{1.0cm}
-{\normalsize\bfseries Grupo 1:}
-
-\vspace{0.5cm}
+\vspace{0.25cm}
+{\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{12pt}
 \begin{tabular}{lc}
-\hline
+\toprule
 \textbf{Integrante} & \textbf{Código} \\
-\hline
-Pedraza Laboriano, Jonnathan Jesús  &   20231505  \\
-Fuentes        &  IDcode   \\
-Castillo         &  IDcode   \\
-Ríos         &  IDcode   \\
-\hline
-\end{tabular}
+\midrule
+Pedraza Laboriano, Jonnathan Jesús & 20231505 \\
+Fuentes & IDcode \\
+Castillo & IDcode \\
+Ríos & IDcode \\
+\bottomrule
+\end{tabular}}
 
-\vspace{1.0cm}
+\vspace{0.7cm}
 {\normalsize
-\textbf{Curso:} Estadística Bayesiana
-
-\vspace{0.3cm}
+\textbf{Curso:} Estadística Bayesiana\\[0.18cm]
 \textbf{Docente:} Carlos López de Castilla Vásquez
 }
 
 \vfill
 {\normalsize
-\textbf{La Molina - Lima - Perú}\\[0.15cm]
+\textbf{La Molina -- Lima -- Perú}\\[0.12cm]
 \textbf{2026}
 }
+\end{spacing}
 \end{titlepage}
 \newpage
 
@@ -102,7 +103,7 @@ Ante la dificultad de elicitar creencias subjetivas en todo contexto aplicado, s
 
 La literatura bayesiana dispone de una gran variedad de técnicas para construir distribuciones *a priori* más allá de las conjugadas y de Jeffreys. Además de los métodos que se estudiarán en detalle en este trabajo, existen otras propuestas relevantes documentadas en la literatura, entre ellas el principio de razón insuficiente de Laplace, las distribuciones invariantes basadas en medidas de Haar izquierda y derecha, las verosimilitudes trasladadas por los datos, las *a priori* de emparejamiento de cobertura frecuentista (*coverage matching priors*), las *a priori* de máxima información de datos (*MDIP*) de Zellner y la *a priori* universal de Rissanen basada en teoría de codificación (Kass & Wasserman, 1996). A estas se suman las distribuciones *a priori* débilmente informativas y los modelos jerárquicos (Gelman et al., 2014), así como las mixturas de distribuciones conjugadas empleadas para representar creencias iniciales multimodales y otros patrones (López de Castilla Vásquez, 2026).
 
-Con el propósito de abarcar tanto reglas formales objetivas como mecanismos de elicitación subjetiva e integración de información histórica, este trabajo desarrolla en profundidad **cinco métodos**: la **Máxima Entropía (MaxEnt)**, las ***a priori* de Referencia de Bernardo**, las ***a priori* de Potencia (*Power Priors*)**, el **Método de Cuantiles (*Quantile Matching*)** y el **Emparejamiento de Momentos (*Moment Matching*)**. Su análisis conjunto permite comprender sus fundamentos matemáticos, contrastar sus propiedades teóricas e ilustrar su desempeño práctico en R.
+Con el propósito de abarcar tanto reglas formales objetivas como mecanismos de elicitación subjetiva e integración de información histórica, este trabajo desarrolla en profundidad **cinco métodos**: el **Principio de Máxima Entropía (MEP)**, las ***a priori* de Referencia de Bernardo**, las ***a priori* de Potencia (*Power Priors*)**, el **Método de Cuantiles (*Quantile Matching*)** y el **Emparejamiento de Momentos (*Moment Matching*)**. Su análisis conjunto permite comprender sus fundamentos matemáticos, contrastar sus propiedades teóricas e ilustrar su desempeño práctico en R.
 
 ## Objetivos del trabajo
 
@@ -112,7 +113,7 @@ Desarrollar el fundamento teórico, clasificar y contrastar bajo propiedades rig
 
 **Objetivos específicos**
 
-1. Desarrollar el fundamento teórico de cinco métodos de construcción de distribuciones *a priori*: Máxima Entropía (MaxEnt), A priori de Referencia (Bernardo), A priori de Potencia (*Power Priors*), Método de Cuantiles (*Quantile Matching*) y Emparejamiento de Momentos (*Moment Matching*).
+1. Desarrollar el fundamento teórico de cinco métodos de construcción de distribuciones *a priori*: Principio de Máxima Entropía (MEP), A priori de Referencia (Bernardo), A priori de Potencia (*Power Priors*), Método de Cuantiles (*Quantile Matching*) y Emparejamiento de Momentos (*Moment Matching*).
 2. Contrastar teóricamente los cinco métodos bajo propiedades matemáticas y estadísticas rigurosas: requerimiento de información externa, propiedad matemática de $f(\theta)$ y existencia de una posterior propia, invarianza ante reparametrizaciones, robustez ante mala especificación y tratabilidad analítica.
 3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Poisson $\mathcal{P}(\theta)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$, distribución predictiva posterior $f(\tilde{y}|\underline{y})$ y análisis de sensibilidad.
 4. Analizar las ventajas, limitaciones y escenarios idóneos de cada método como criterio práctico para la especificación de distribuciones *a priori*.
@@ -181,14 +182,14 @@ Una vez construida la distribución *a priori* $f(\theta)$ mediante el método c
 
 2. **Estimación puntual bajo funciones de pérdida:** desde la teoría de la decisión bayesiana, seleccionar un estimador puntual $a$ para $\theta$ equivale a minimizar la pérdida esperada posterior
    $$\rho(a, \underline{y}) = \mathbb{E}[L(\theta, a)|\underline{y}] = \int_{\Theta} L(\theta, a)\,f(\theta|\underline{y})\,d\theta$$
-   asociada a una función de pérdida $L(\theta, a)$ (López de Castilla Vásquez, 2026; Robert, 2007). En cada ejercicio se reportan los tres estimadores puntuales clásicos:
+   asociada a una función de pérdida $L(\theta, a)$ (López de Castilla Vásquez, 2026). En cada ejercicio se reportan los tres estimadores puntuales clásicos:
    - **Media posterior** $\mathbb{E}[\theta|\underline{y}]$: minimiza la pérdida cuadrática $L(\theta, a) = (\theta - a)^2$.
    - **Mediana posterior** (cuantil $0.50$ de $f(\theta|\underline{y})$): minimiza la pérdida de valor absoluto $L(\theta, a) = |\theta - a|$, resultando más robusta frente a asimetrías pronunciadas o colas pesadas.
    - **Moda posterior** (estimador máximo *a posteriori*, MAP): corresponde al valor de máxima densidad de $f(\theta|\underline{y})$ y se asocia con la pérdida $0\text{--}1$.
 
 3. **Cuantificación de incertidumbre mediante intervalos de credibilidad al $95\%$:** a diferencia de los intervalos de confianza frecuentistas, un intervalo de credibilidad $C \subset \Theta$ de nivel $100(1-\alpha)\%$ admite una interpretación probabilística directa, satisfaciendo $\Pr(\theta \in C|\underline{y}) = 1 - \alpha$ (Gelman et al., 2014; Robert, 2007). En cada aplicación se construyen y contrastan dos variantes al $95\%$ ($\alpha = 0.05$):
    - **Intervalo de credibilidad central:** delimitado por los cuantiles posteriores $\alpha/2 = 0.025$ y $1 - \alpha/2 = 0.975$, dejando exactamente $2.5\%$ de probabilidad en cada cola.
-   - **Intervalo de Máxima Densidad Posterior (HPD):** región $C_{\text{HPD}} = \{\theta \in \Theta : f(\theta|\underline{y}) \ge c\}$ tal que $\Pr(\theta \in C_{\text{HPD}}|\underline{y}) = 1 - \alpha$, donde ningún punto exterior supera en densidad a los puntos interiores. En distribuciones unimodales y simétricas ambos intervalos coinciden; en distribuciones asimétricas, el intervalo HPD tiene menor longitud y concentra la región más plausible del parámetro (Gelman et al., 2014; López de Castilla Vásquez, 2026; Robert, 2007).
+   - **Intervalo de Máxima Densidad Posterior (HPD):** región $C_{\text{HPD}} = \{\theta \in \Theta : f(\theta|\underline{y}) \ge c\}$ tal que $\Pr(\theta \in C_{\text{HPD}}|\underline{y}) = 1 - \alpha$, donde ningún punto exterior supera en densidad a los puntos interiores. En distribuciones unimodales y simétricas ambos intervalos coinciden; en distribuciones asimétricas, el intervalo HPD tiene menor longitud y concentra la región más plausible del parámetro (Gelman et al., 2014; López de Castilla Vásquez, 2026).
 
 4. **Análisis de sensibilidad propio de cada método:** evalúa la estabilidad de las conclusiones posteriores frente a cambios en los elementos clave de cada ejercicio, sin efectuar comparaciones numéricas cruzadas entre métodos. En los modelos uniparamétricos y multiparamétricos estándar se contrasta el comportamiento de la posterior ante variaciones del tamaño muestral $n$ (muestra pequeña frente a muestra grande), verificando cómo disminuye la influencia relativa de $f(\theta)$ conforme crece la información muestral; por su parte, en la *a priori* de potencia se analiza adicionalmente el efecto de variar el hiperparámetro de descuento $a_0 \in [0, 1]$ que regula el peso de los datos históricos $\underline{y}_0$. Complementariamente, cuando se emplean simulaciones $\theta^{(1)}, \dots, \theta^{(m)}$ desde $f(\theta|\underline{y})$, se contrastan los resúmenes numéricos simulados con los valores analíticos exactos (cuando existen) y se evalúa la distribución predictiva posterior $f(\tilde{y}|\underline{y})$ para nuevas observaciones $\tilde{y}$ (Gelman et al., 2014; López de Castilla Vásquez, 2026).
 
@@ -196,11 +197,11 @@ Una vez construida la distribución *a priori* $f(\theta)$ mediante el método c
 
 A continuación se desarrollan cinco métodos representativos para construir o calibrar distribuciones *a priori*. Con el propósito de mantener una exposición sistemática y homogénea, cada método se aborda bajo una misma estructura: fundamento teórico, clasificación del método, evaluación de propiedades (ventajas y limitaciones) y escenarios de aplicación idónea. La contrastación directa entre los cinco enfoques se concentra al cierre de esta sección en el cuadro comparativo teórico.
 
-### Maximum Entropy (MaxEnt)
+### Maximum Entropy (MEP)
 
 #### Fundamento teórico
 
-Cuando el analista solo dispone de información parcial sobre el parámetro $\theta$ —por ejemplo, su soporte $\Theta$ y algunos resúmenes como su media, su varianza o cotas en intervalo—, surge el problema de seleccionar una distribución *a priori* $f(\theta)$ que incorpore exactamente esas restricciones sin introducir supuestos arbitrarios adicionales (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017). El **principio de máxima entropía (MaxEnt)** resuelve esta elección buscando, dentro de la clase de todas las densidades admisibles compatibles con la información declarada, aquella que maximiza la incertidumbre medida mediante la **entropía de Shannon**:
+Cuando el analista solo dispone de información parcial sobre el parámetro $\theta$ —por ejemplo, su soporte $\Theta$ y algunos resúmenes como su media, su varianza o cotas en intervalo—, surge el problema de seleccionar una distribución *a priori* $f(\theta)$ que incorpore exactamente esas restricciones sin introducir supuestos arbitrarios adicionales (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017). El **principio de máxima entropía (MEP)** resuelve esta elección buscando, dentro de la clase de todas las densidades admisibles compatibles con la información declarada, aquella que maximiza la incertidumbre medida mediante la **entropía de Shannon**:
 $$H(f) = -\int_{\Theta} f(\theta)\log f(\theta)\,d\theta$$
 para un parámetro continuo $\theta$ (y $H(f) = -\sum_{\theta \in \Theta} f(\theta)\log f(\theta)$ en el caso discreto) (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017).
 
@@ -216,7 +217,7 @@ A diferencia de la optimización clásica en $\mathbb{R}^d$, aquí la incógnita
    $$\frac{\partial F\big(\theta, f(\theta)\big)}{\partial f} = 0$$
    Esta igualdad corresponde a la ecuación de Euler degenerada al caso sin $f'(\theta)$, transformando el problema variacional en una ecuación algebraica puntual para $f(\theta)$.
 
-2. **Multiplicadores de Lagrange en problemas isoperimétricos:** en MaxEnt la función $f(\theta)$ no es libre, sino que debe satisfacer $s + 1$ restricciones integrales de igualdad de la forma
+2. **Multiplicadores de Lagrange en problemas isoperimétricos:** en el enfoque MEP la función $f(\theta)$ no es libre, sino que debe satisfacer $s + 1$ restricciones integrales de igualdad de la forma
    $$\int_{\Theta} G_j\big(\theta, f(\theta)\big)\,d\theta = c_j, \qquad j = 0, 1, \dots, s$$
    (entre ellas, que la densidad integre a $1$ y que reproduzca los momentos conocidos), lo que conforma un **problema isoperimétrico** (Gelfand & Fomin, 1963). El teorema isoperimétrico garantiza la existencia de multiplicadores constantes $\lambda_0, \lambda_1, \dots, \lambda_s$ tales que todo extremo restringido es extremo libre del **funcional lagrangiano aumentado**:
    $$\tilde{\Psi}[f] = \int_{\Theta} F\big(\theta, f(\theta)\big)\,d\theta + \sum_{j=0}^{s} \lambda_j \left[\int_{\Theta} G_j\big(\theta, f(\theta)\big)\,d\theta - c_j\right]$$
@@ -250,7 +251,7 @@ donde $\lambda_0$ fija la constante normalizadora y $\lambda_1, \dots, \lambda_s
 | $(0, \infty)$ | $\mathbb{E}[\theta] = c_1$ y $\mathbb{E}[\log\theta] = c_2$ | Gamma $\mathcal{G}(\alpha, \beta)$ |
 | $[a, b]$ | Media $\mu_0$ (o media y varianza $\tau_0^2$) | Exponencial truncada (o Normal truncada) |
 
-**Ejemplo paso a paso 1 (restricción puntual de igualdad):** supóngase que $\theta > 0$ representa una tasa positiva cuyo único resumen previo conocido es su media $\mathbb{E}[\theta] = \mu_0 = 2$, sin imponer a priori ninguna forma paramétrica.
+**Ejemplo 1 (restricción puntual de igualdad):** supóngase que $\theta > 0$ representa una tasa positiva cuyo único resumen previo conocido es su media $\mathbb{E}[\theta] = \mu_0 = 2$, sin imponer a priori ninguna forma paramétrica.
 
 1. *Planteamiento:* se maximiza $H(f) = -\int_0^\infty f(\theta)\log f(\theta)\,d\theta$ sujeto a $q_0(\theta) = 1$ ($\int_0^\infty f(\theta)\,d\theta = 1$) y $q_1(\theta) = \theta$ ($\int_0^\infty \theta\,f(\theta)\,d\theta = 2$).
 2. *Lagrangiano y condición variacional:* se forma
@@ -276,7 +277,7 @@ De ello emergen dos comportamientos automáticos para cada restricción (Boyd & 
 - **Restricción inactiva:** si la densidad óptima sin imponer esa cota ya satisface $l_j < \mathbb{E}[q_j(\theta)] < u_j$, entonces $\lambda_j^{+} = \lambda_j^{-} = 0$ y la función $q_j(\theta)$ desaparece del exponente (solución dispersa en los multiplicadores).
 - **Restricción activa:** si la solución sin restricción violaría el intervalo, el multiplicador correspondiente se vuelve positivo y fija la esperanza exactamente en el borde violado ($\mathbb{E}[q_j(\theta)] = u_j$ con $\lambda_j^{+} > 0$, o bien $\mathbb{E}[q_j(\theta)] = l_j$ con $\lambda_j^{-} > 0$), operando en la frontera de manera idéntica a una restricción de igualdad.
 
-**Ejemplo paso a paso 2 (restricción mediante inecuación):** considérese un parámetro discreto en $\Theta = \{1, 2, 3\}$ con probabilidades $f(\theta) = \Pr(\theta)$ para $\theta \in \{1, 2, 3\}$ y la información previa expresada como desigualdad superior $\mathbb{E}[\theta] = f(1) + 2f(2) + 3f(3) \le u$.
+**Ejemplo 2 (restricción mediante inecuación):** considérese un parámetro discreto en $\Theta = \{1, 2, 3\}$ con probabilidades $f(\theta) = \Pr(\theta)$ para $\theta \in \{1, 2, 3\}$ y la información previa expresada como desigualdad superior $\mathbb{E}[\theta] = f(1) + 2f(2) + 3f(3) \le u$.
 
 1. *Lagrangiano y condiciones KKT:* se maximiza $H(f) = -\sum_{\theta=1}^{3} f(\theta)\log f(\theta)$ sujeto a $\sum_{\theta=1}^3 f(\theta) = 1$, $f(\theta) \ge 0$ y $\mathbb{E}[\theta] - u \le 0$. Con multiplicadores $\lambda_0 \in \mathbb{R}$ y $\lambda_1^{+} \ge 0$:
    $$\tilde{\Psi}(f) = -\sum_{\theta=1}^{3} f(\theta)\log f(\theta) + \lambda_0\left(\sum_{\theta=1}^{3} f(\theta) - 1\right) - \lambda_1^{+}\left(\sum_{\theta=1}^{3} \theta\,f(\theta) - u\right)$$
@@ -289,36 +290,36 @@ De ello emergen dos comportamientos automáticos para cada restricción (Boyd & 
 
 #### Clasificación del método
 
-De acuerdo con los ejes taxonómicos establecidos previamente, MaxEnt es un **método basado en una regla formal** (maximización de la entropía de Shannon) que **construye directamente la forma funcional** de $f(\theta)$ a partir de restricciones estructurales sin postular una familia paramétrica previa (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017). Según su contenido informativo, opera como *no informativo* cuando solo se especifica un soporte acotado $\Theta = [a, b]$ (generando la uniforme $\mathcal{U}(a, b)$), y como *débilmente informativo* o *informativo* conforme se imponen intervalos de desigualdad o momentos puntuales precisos (como la media o la varianza).
+De acuerdo con los ejes taxonómicos establecidos previamente, el método MEP es un **método basado en una regla formal** (maximización de la entropía de Shannon) que **construye directamente la forma funcional** de $f(\theta)$ a partir de restricciones estructurales sin postular una familia paramétrica previa (Kass & Wasserman, 1996; Muñoz-Cobo et al., 2017). Según su contenido informativo, opera como *no informativo* cuando solo se especifica un soporte acotado $\Theta = [a, b]$ (generando la uniforme $\mathcal{U}(a, b)$), y como *débilmente informativo* o *informativo* conforme se imponen intervalos de desigualdad o momentos puntuales precisos (como la media o la varianza).
 
 #### Evaluación de propiedades (ventajas y limitaciones)
 
-Al contrastar MaxEnt frente a las cinco propiedades teóricas fundamentales se evidencian sus fortalezas constructivas y sus límites formales:
+Al contrastar el MEP frente a las cinco propiedades teóricas fundamentales se evidencian sus fortalezas constructivas y sus límites formales:
 
 1. **Requerimiento de información externa:**
    - *Ventaja:* requiere insumos mínimos y explícitos (soporte $\Theta$ y momentos o cotas de probabilidad), evitando tanto la elicitación completa de una densidad subjetiva como la imposición arbitraria de una familia paramétrica previa (Boyd & Vandenberghe, 2004; Muñoz-Cobo et al., 2017). Además, mediante restricciones de desigualdad evita forzar igualdades exactas cuando los resúmenes disponibles son imprecisos (Dudík et al., 2007; Kazama & Tsujii, 2003).
    - *Limitación:* cuando las restricciones declaradas son demasiado débiles para acotar la integral sobre $\Theta$ —por ejemplo, fijar únicamente la media $\mathbb{E}[\theta] = \mu_0$ sobre todo $\Theta = \mathbb{R}$ sin acotar la varianza—, no existe densidad que maximice la entropía (Robert, 2007).
 2. **Propiedad matemática (integrabilidad de $f(\theta)$ y existencia de posterior propia):**
-   - *Ventaja:* al incorporar la restricción de normalización $q_0(\theta) = 1$, $c_0 = 1$, toda solución factible de MaxEnt es una distribución *a priori* **propia**, lo cual garantiza automáticamente una distribución posterior propia $f(\theta|\underline{y})$ (Gelman et al., 2014; Muñoz-Cobo et al., 2017) y evita las incoherencias, inadmisibilidad y paradojas de marginalización propias de las *a priori* impropias (Kass & Wasserman, 1996).
+   - *Ventaja:* al incorporar la restricción de normalización $q_0(\theta) = 1$, $c_0 = 1$, toda solución factible del MEP es una distribución *a priori* **propia**, lo cual garantiza automáticamente una distribución posterior propia $f(\theta|\underline{y})$ (Gelman et al., 2014; Muñoz-Cobo et al., 2017) y evita las incoherencias, inadmisibilidad y paradojas de marginalización propias de las *a priori* impropias (Kass & Wasserman, 1996).
    - *Limitación:* exige verificar que los multiplicadores $\lambda_j$ caigan en la región donde la integral normalizadora converge (por ejemplo, $\beta > 0$ y $\alpha > 0$ en la familia Gamma; Muñoz-Cobo et al., 2017).
 3. **Invarianza ante reparametrizaciones:**
-   - *Limitación estructural:* MaxEnt **no es invariante ante reparametrizaciones** en espacios continuos, ya que maximizar $H(f)$ asume implícitamente una medida de referencia uniforme (de Lebesgue) sobre $\theta$; al reparametrizar mediante $w = h(\theta)$, aplicar MaxEnt directamente sobre $w$ produce una densidad distinta de la transformada por el Jacobiano (Kass & Wasserman, 1996; Robert, 2007). Extender el principio hacia la *entropía relativa* (divergencia de Kullback-Leibler respecto a una densidad base $f_0(\theta)$ invariante) restablece la invarianza, pero traslada la dificultad a la elección de $f_0(\theta)$ (Kass & Wasserman, 1996; Robert, 2007). En espacios discretos, MaxEnt sufre además la **paradoja de la partición** —refinar o agrupar categorías altera la solución uniforme— y, según la crítica de Seidenfeld expuesta por Kass y Wasserman (1996), actualizar probabilidades agregando restricciones de momento en MaxEnt puede entrar en conflicto con la actualización condicional bayesiana.
+   - *Limitación estructural:* el MEP **no es invariante ante reparametrizaciones** en espacios continuos, ya que maximizar $H(f)$ asume implícitamente una medida de referencia uniforme (de Lebesgue) sobre $\theta$; al reparametrizar mediante $w = h(\theta)$, aplicar el MEP directamente sobre $w$ produce una densidad distinta de la transformada por el Jacobiano (Kass & Wasserman, 1996; Robert, 2007). Extender el principio hacia la *entropía relativa* (divergencia de Kullback-Leibler respecto a una densidad base $f_0(\theta)$ invariante) restablece la invarianza, pero traslada la dificultad a la elección de $f_0(\theta)$ (Kass & Wasserman, 1996; Robert, 2007). En espacios discretos, el MEP sufre además la **paradoja de la partición** —refinar o agrupar categorías altera la solución uniforme— y, según la crítica de Seidenfeld expuesta por Kass y Wasserman (1996), actualizar probabilidades agregando restricciones de momento en el MEP puede entrar en conflicto con la actualización condicional bayesiana.
 4. **Robustez ante mala especificación y comportamiento en las colas:**
    - *Ventaja:* dentro del conjunto factible, maximizar $H(f)$ evita concentrar probabilidad artificialmente más allá de lo exigido por la información conocida; adicionalmente, la formulación convexa con restricciones en intervalo (KKT) tolera incertidumbre en los momentos y genera soluciones dispersas que descartan automáticamente cotas inactivas (Dudík et al., 2007; Kazama & Tsujii, 2003).
-   - *Limitación:* debido a su estructura exponencial $f(\theta) \propto \exp\{\sum_{j=1}^s \lambda_j q_j(\theta)\}$, al fijar únicamente media y varianza sobre $\mathbb{R}$ MaxEnt impone una Normal $\mathcal{N}(\mu_0, \tau_0^2)$ de **colas ligeras**, que resulta menos robusta ante observaciones discrepantes o mala especificación de localización que alternativas de colas pesadas como la distribución $\mathcal{T}$ de Student o Cauchy (Robert, 2007).
+   - *Limitación:* debido a su estructura exponencial $f(\theta) \propto \exp\{\sum_{j=1}^s \lambda_j q_j(\theta)\}$, al fijar únicamente media y varianza sobre $\mathbb{R}$ el MEP impone una Normal $\mathcal{N}(\mu_0, \tau_0^2)$ de **colas ligeras**, que resulta menos robusta ante observaciones discrepantes o mala especificación de localización que alternativas de colas pesadas como la distribución $\mathcal{T}$ de Student o Cauchy (Robert, 2007).
 5. **Tratabilidad analítica:**
-   - *Ventaja:* bajo restricciones lineales en estadísticos suficientes estándar ($\theta$, $\theta^2$, $\log\theta$), MaxEnt genera distribuciones dentro de la **familia exponencial** —como $\mathcal{N}(\mu_0, \tau_0^2)$, $\mathcal{E}(1/\mu_0)$ y $\mathcal{G}(\alpha, \beta)$— que son conjugadas para los modelos básicos del curso y ofrecen posteriores en forma cerrada (Muñoz-Cobo et al., 2017; Robert, 2007).
+   - *Ventaja:* bajo restricciones lineales en estadísticos suficientes estándar ($\theta$, $\theta^2$, $\log\theta$), el MEP genera distribuciones dentro de la **familia exponencial** —como $\mathcal{N}(\mu_0, \tau_0^2)$, $\mathcal{E}(1/\mu_0)$ y $\mathcal{G}(\alpha, \beta)$— que son conjugadas para los modelos básicos del curso y ofrecen posteriores en forma cerrada (Muñoz-Cobo et al., 2017; Robert, 2007).
    - *Limitación:* en soportes acotados $[a, b]$ con momentos fijos (exponencial o normal truncadas), en restricciones con $\mathbb{E}[\log\theta]$ (que involucran la función digamma $\psi$ en el sistema de multiplicadores) o cuando existen desigualdades KKT, los multiplicadores $\lambda_j$ carecen de solución algebraica cerrada y exigen resolver sistemas no lineales u optimización dual numéricamente (Boyd & Vandenberghe, 2004; Kazama & Tsujii, 2003; Muñoz-Cobo et al., 2017).
 
 #### Escenarios de aplicación idónea
 
-A la luz de las cinco propiedades evaluadas, el método de Máxima Entropía resulta especialmente adecuado en los siguientes escenarios:
+A la luz de las cinco propiedades evaluadas, el Principio de Máxima Entropía (MEP) resulta especialmente adecuado en los siguientes escenarios:
 
 - **Información previa parcial sin familia paramétrica postulada (Propiedad 1):** cuando solo se conocen el soporte físico de $\theta$ y uno o pocos momentos o probabilidades esperadas —o bien cotas plausibles $l_j \le \mathbb{E}[q_j(\theta)] \le u_j$—, y se busca la densidad menos restrictiva compatible con esa evidencia sin introducir juicios subjetivos no respaldados (Boyd & Vandenberghe, 2004; Muñoz-Cobo et al., 2017).
 - **Necesidad de *a priori* propias y tratabilidad conjugada bajo restricciones naturales (Propiedades 2 y 5):** cuando se requiere garantizar desde el inicio una distribución propia (evitando los riesgos de *a priori* impropias) y la parametrización natural del problema conduce a familias exponenciales tratables, como $\mathcal{N}(\mu_0, \tau_0^2)$ en $\mathbb{R}$ o $\mathcal{E}(1/\mu_0)$ y $\mathcal{G}(\alpha, \beta)$ en $(0, \infty)$ (Muñoz-Cobo et al., 2017; Robert, 2007).
 - **Restricciones inciertas formuladas como inecuaciones (Propiedades 1 y 4):** cuando fijar un momento puntual resultaría excesivamente rígido por tratarse de estimaciones imprecisas, aprovechando la optimización convexa KKT para activar solo las cotas estrictamente necesarias (Dudík et al., 2007; Kazama & Tsujii, 2003).
 
-Por el contrario, conviene evitar MaxEnt (o complementarlo con una medida base invariante $f_0(\theta)$) cuando la elección de la escala paramétrica sea arbitraria y resulte crítica la **invarianza ante reparametrizaciones** (Propiedad 3; Kass & Wasserman, 1996; Robert, 2007), o cuando exista alto riesgo de conflicto entre la creencia previa y los datos y se prefieran distribuciones de **colas pesadas** (Propiedad 4; Robert, 2007).
+Por el contrario, conviene evitar el MEP (o complementarlo con una medida base invariante $f_0(\theta)$) cuando la elección de la escala paramétrica sea arbitraria y resulte crítica la **invarianza ante reparametrizaciones** (Propiedad 3; Kass & Wasserman, 1996; Robert, 2007), o cuando exista alto riesgo de conflicto entre la creencia previa y los datos y se prefieran distribuciones de **colas pesadas** (Propiedad 4; Robert, 2007).
 
 ### Reference Priors (Bernardo)
 
@@ -459,7 +460,7 @@ Por el contrario, conviene evitar MaxEnt (o complementarlo con una medida base i
 
 ## Limitaciones del estudio
 
-<!-- Datos simulados o supuestos, un solo ejercicio por método, información de expertos e históricos supuesta, y dependencia de la parametrización en algunos métodos (ej. MaxEnt). -->
+<!-- Datos simulados o supuestos, un solo ejercicio por método, información de expertos e históricos supuesta, y dependencia de la parametrización en algunos métodos (ej. MEP). -->
 
 <!-- ═══════════════════════════ REFERENCIAS ═══════════════════════════════ -->
 
