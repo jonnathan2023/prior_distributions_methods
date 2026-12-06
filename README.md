@@ -23,7 +23,7 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 - [x] **Clasificación de distribuciones *a priori*** (contenido informativo, origen de la información y naturaleza constructiva)
 - [x] **Propiedades teóricas fundamentales** (requerimiento de información externa, propiedad matemática/integrabilidad, invarianza ante reparametrizaciones continua y discreta, robustez ante mala especificación/colas y tratabilidad analítica)
 - [x] **Protocolo de herramientas de análisis en R** (actualización gráfica, estimadores bajo pérdidas cuadrática, absoluta y 0–1, intervalos central y HPD al 95%, y análisis de sensibilidad)
-- [x] **Método 1 — Máxima Entropía (MaxEnt):** cálculo variacional, problemas isoperimétricos, concavidad y condiciones KKT, ejemplos paso a paso (igualdad e inecuaciones) y evaluación de propiedades
+- [x] **Método 1 — Principio de Máxima Entropía (MEP):** cálculo variacional, problemas isoperimétricos, concavidad y condiciones KKT, ejemplos paso a paso (igualdad e inecuaciones) y evaluación de propiedades
 - [ ] **Método 2 — *A priori* de Referencia (Bernardo)**
 - [ ] **Método 3 — *A priori* de Potencia (*Power Priors*)**
 - [ ] **Método 4 — Método de Cuantiles (*Quantile Matching*)**
@@ -34,7 +34,7 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 Implementación independiente de un método por modelo paramétrico (integración numérica con `integrate()`, Monte Carlo y muestreo de rechazo cuando corresponde):
 
 - [ ] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Método de Cuantiles*
-- [ ] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Máxima Entropía (MaxEnt)*
+- [ ] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Principio de Máxima Entropía (MEP)*
 - [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Emparejamiento de Momentos*
 - [ ] **Modelo 4 — Poisson** $y|\theta \sim \mathcal{P}(\theta)$ $\longrightarrow$ *A priori de Potencia*
 - [ ] **Modelo 5 — Gamma multiparamétrico** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Referencia (Bernardo)*
@@ -70,7 +70,7 @@ prior_distributions_methods/
     ├── bayesian_data_analysis_gelman.pdf            # Gelman et al. (2014)
     ├── prior_rules_kass&wasserman.pdf               # Kass & Wasserman (1996)
     ├── The Bayesian Choice 2nd ed - C. Robert (2007).pdf  # Robert (2007)
-    └── Maximum entropy/                             # Bibliografía específica de MaxEnt y optimización
+    └── Maximum entropy/                             # Bibliografía específica de MEP y optimización
         ├── entropy-19-00486-with-cover.pdf          # Muñoz-Cobo et al. (2017)
         ├── Gelfand, Fomin - Calculus of Variations.pdf  # Gelfand & Fomin (1963)
         ├── MEP_C_Dudik-etal_2007.pdf                # Dudík et al. (2007)
