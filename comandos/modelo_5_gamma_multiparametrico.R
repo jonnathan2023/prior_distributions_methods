@@ -1,4 +1,4 @@
-# Modelo 5: Gamma multiparamétrico (2 parámetros) - A priori de Potencia (Power Priors) --------
+# Modelo 5: Gamma multiparamétrico (2 parámetros) - A priori de Potencia (Power Priors) ----
 # Nota de implementación no conjugada:
 # - Posterior conjunta f(alpha, beta | y, y0, a0) factorizada como f(alpha | y, y0, a0) * f(beta | alpha, y, y0, a0)
 # - Constante de normalización k de la marginal de alpha mediante integrate()
@@ -9,7 +9,7 @@
 library(ggplot2)
 library(TeachingDemos)
 
-## 1. Datos históricos (y0) y actuales (y) simulados (confiabilidad de válvulas hidráulicas)
+## 1. Datos históricos (y0) y actuales (y) simulados (confiabilidad de válvulas hidráulicas) ----
 # Variable: tiempo hasta falla (en cientos de horas de operación continua), y_i | (alpha, beta) ~ G(alpha, beta)
 # Datos históricos (generación anterior, n0 = 60) y datos actuales (nueva línea, n = 15)
 alpha.hist.true <- 3.0
@@ -38,13 +38,13 @@ cat(sprintf("Históricos (n0 = %d): media = %.4f, DE = %.4f, S0 = %.4f, P0 = %.4
 cat(sprintf("Actuales   (n  = %d): media = %.4f, DE = %.4f, S  = %.4f, P  = %.4f\n",
             n, y.bar, sd(y), S, P))
 
-## 2. A priori inicial f0(alpha, beta) = G(c1, d1) * G(c0, d0) débilmente informativa y propia
+## 2. A priori inicial f0(alpha, beta) = G(c1, d1) * G(c0, d0) débilmente informativa y propia ----
 # Con c1 = 1, d1 = 0.01 y c0 = 1, d0 = 0.01 equivale a exponenciales independientes E(0.01)
 c1 <- 1; d1 <- 0.01
 c0 <- 1; d0 <- 0.01
 
-## 3. Funciones auxiliares para la posterior y la a priori de potencia (integrando beta analíticamente)
-# Log-núcleo marginal de alpha dado (n_eff, S_eff, P_eff)
+## 3. Funciones auxiliares para la posterior y la a priori de potencia (integrando beta analíticamente) ----
+### Log-núcleo marginal de alpha dado (n_eff, S_eff, P_eff) --------------------
 log_nucleo_alpha <- function(alpha, n_eff, S_eff, P_eff) {
   lgamma(n_eff * alpha + c0) -
     n_eff * lgamma(alpha) -
@@ -54,7 +54,7 @@ log_nucleo_alpha <- function(alpha, n_eff, S_eff, P_eff) {
     d1 * alpha
 }
 
-# Constructor de la densidad marginal normalizada de alpha con integrate()
+### Constructor de la densidad marginal normalizada de alpha con integrate() ----
 construir_marginal_alpha <- function(n_eff, S_eff, P_eff, upper_init = 30) {
   opt_mode <- optimize(
     function(a) log_nucleo_alpha(a, n_eff, S_eff, P_eff),
@@ -97,7 +97,7 @@ construir_marginal_alpha <- function(n_eff, S_eff, P_eff, upper_init = 30) {
   )
 }
 
-# Función de muestreo de rechazo (bucle while hasta completar exactamente m = 5000 valores aceptados)
+### Función de muestreo de rechazo (bucle while hasta completar exactamente m = 5000 valores aceptados) ----
 # seguida de muestreo por composición para beta | alpha
 muestrear_posterior <- function(n_eff, S_eff, P_eff, marg, m = 5000, seed = 500) {
   # Envolvente Gamma g(alpha) con colas más pesadas que la marginal objetivo:
@@ -148,7 +148,7 @@ muestrear_posterior <- function(n_eff, S_eff, P_eff, marg, m = 5000, seed = 500)
   )
 }
 
-# Función completa de inferencia marginal exacta (para alpha) y Rao-Blackwellizada (para beta)
+### Función completa de inferencia marginal exacta (para alpha) y Rao-Blackwellizada (para beta) ----
 resumen_escenario <- function(a0, m = 5000, seed = 500) {
   n_eff <- n + a0 * n0
   S_eff <- S + a0 * S0
@@ -233,7 +233,7 @@ resumen_escenario <- function(a0, m = 5000, seed = 500) {
   )
 }
 
-## 4. Evaluación principal en a0 = 0.50 (escenario de referencia intermedio)
+## 4. Evaluación principal en a0 = 0.50 (escenario de referencia intermedio) ----
 res_base <- resumen_escenario(a0 = 0.50, m = 5000, seed = 500)
 int_check <- integrate(res_base$marg$dens, lower = res_base$marg$low, upper = res_base$marg$high)$value
 
@@ -246,7 +246,7 @@ cat("Resumen marginal de alpha:\n"); print(round(res_base$alpha_res, 4))
 cat("Resumen marginal de beta:\n");  print(round(res_base$beta_res, 4))
 cat("Resumen marginal de mu = alpha/beta:\n"); print(round(res_base$mu_res, 4))
 
-## 5. Verificación Monte Carlo (Rechazo, m = 5000) frente a integración numérica exacta para alpha
+## 5. Verificación Monte Carlo (Rechazo, m = 5000) frente a integración numérica exacta para alpha ----
 h_media_a <- mean(res_base$sim$alpha)
 ee_media_a <- sd(res_base$sim$alpha) / sqrt(5000)
 h_var_a <- var(res_base$sim$alpha)
@@ -262,7 +262,7 @@ print(data.frame(
   EE_MC = c(round(ee_media_a, 4), NA, round(ee_prob_gt3, 4))
 ))
 
-## 6. Análisis de sensibilidad según el parámetro de descuento a0 y valores guía (MLC y DIC)
+## 6. Análisis de sensibilidad según el parámetro de descuento a0 y valores guía (MLC y DIC) ----
 a0_grid_sens <- c(0, 0.2, 0.5, 0.8, 1.0)
 lista_sens <- lapply(a0_grid_sens, function(a0) resumen_escenario(a0, m = 5000, seed = 500))
 
@@ -283,7 +283,7 @@ tab_sens <- do.call(rbind, lapply(lista_sens, function(r) {
 cat("\n=== Sensibilidad frente al parámetro de descuento a0 ===\n")
 print(tab_sens, row.names = FALSE)
 
-# Grilla fina para ubicar el valor guía óptimo de a0 según MLC (-2 log m(a0))
+### Grilla fina para ubicar el valor guía óptimo de a0 según MLC (-2 log m(a0)) ----
 a0_fino <- seq(0.05, 1.00, by = 0.05)
 mlc_vals <- sapply(a0_fino, function(a0) {
   mp <- construir_marginal_alpha(n + a0 * n0, S + a0 * S0, P + a0 * P0)
@@ -294,8 +294,8 @@ a0_opt_mlc <- a0_fino[which.min(mlc_vals)]
 cat(sprintf("\nValor guía óptimo MLC: a0_opt_MLC = %.2f (-2 log m = %.3f)\n",
             a0_opt_mlc, min(mlc_vals)))
 
-## 7. Dos únicos gráficos estándar con ggplot2: Actualización y Sensibilidad
-# Gráfico 1: Actualización bayesiana (A priori de potencia a0 = 0.50, Verosimilitud marginal a0 = 0, Posterior a0 = 0.50)
+## 7. Dos únicos gráficos estándar con ggplot2: Actualización y Sensibilidad ----
+### Gráfico 1: Actualización bayesiana (A priori de potencia a0 = 0.50, Verosimilitud marginal a0 = 0, Posterior a0 = 0.50) ----
 marg_prior_05 <- construir_marginal_alpha(0.5 * n0, 0.5 * S0, 0.5 * P0)
 sim_prior_05  <- muestrear_posterior(0.5 * n0, 0.5 * S0, 0.5 * P0, marg_prior_05, m = 5000, seed = 501)
 dens_b_prior  <- function(b) sapply(b, function(bv) mean(dgamma(bv, shape = 0.5 * n0 * sim_prior_05$alpha + c0, rate = 0.5 * S0 + d0)))
@@ -336,7 +336,7 @@ p1 <- ggplot(df_act, aes(x = valor, y = densidad, color = curva, linetype = curv
   theme_minimal(base_size = 11) +
   theme(legend.position = "top")
 
-# Gráfico 2: Sensibilidad de las posteriores marginales de (alpha, beta) frente a a0
+### Gráfico 2: Sensibilidad de las posteriores marginales de (alpha, beta) frente a a0 ----
 df_sens_list <- lapply(lista_sens, function(r) {
   lbl <- paste0("a0 = ", sprintf("%.1f", r$a0))
   rbind(

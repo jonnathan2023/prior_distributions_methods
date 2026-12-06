@@ -7,256 +7,624 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--gold:#d4af37;--gold2:#f3dc8a;--tx:#ece6d6;--mu:#8d8672;--ln:#2a2619;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:300 clamp(14px,1.4vw,17.5px)/1.46 Jost,system-ui,sans-serif}
-.idx{display:flex;flex-direction:column;align-items:center;gap:2.4vh}.row{display:flex;gap:1.4vw;justify-content:center;flex-wrap:wrap;width:100%}.row .card{text-align:center;cursor:pointer}.sm{padding:.8em 1.6em;min-width:150px;color:var(--mu)}.sm b{font-size:1.3em;display:inline;margin-right:.5em}.mt{flex:1 1 150px;max-width:210px;padding:1.8em 1em;border-color:var(--gold);background:linear-gradient(160deg,#2a2009,#141416);font-family:'Cormorant Garamond',serif;font-size:1.2em;color:var(--gold2);box-shadow:0 0 34px rgba(212,175,55,.14)}.mk{display:block;font-size:3em;color:var(--gold);line-height:1}.mt em{display:block;font:300 .55em Jost,sans-serif;letter-spacing:.3em;color:var(--mu);margin-bottom:.8em}.mt:hover{transform:translateY(-8px) scale(1.04)!important;box-shadow:0 0 44px rgba(212,175,55,.3)}.sm:hover{color:var(--gold2)}#tr{position:fixed;inset:0;z-index:40;pointer-events:none;background:linear-gradient(105deg,#0a0a0b 42%,#d4af37 50%,#0a0a0b 58%);transform:translateX(-110%)}#tr.run{animation:wp .95s cubic-bezier(.7,0,.3,1)}@keyframes wp{0%{transform:translateX(-110%)}45%,55%{transform:translateX(0)}100%{transform:translateX(110%)}}.sl.on>*{animation:up .8s both}.sl.on>*:nth-child(2){animation-delay:.1s}.sl.on>*:nth-child(3){animation-delay:.2s}.sl.on>*:nth-child(4){animation-delay:.3s}@keyframes up{from{opacity:0;transform:translateY(22px)}}.cov{display:grid;grid-template-columns:1.55fr 1fr;gap:4vw;align-items:center}.lg{justify-self:center;width:min(28vw,320px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold);cursor:pointer;animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(212,175,55,.2))}.lg img{width:100%;height:100%;object-fit:contain}@keyframes fl{50%{transform:translateY(-12px)}}#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1.2vw;align-items:stretch}.ar{align-self:center;color:var(--gold);font-size:2em;animation:nd 1.6s ease-in-out infinite}@keyframes nd{50%{transform:translateX(6px)}}.flow b{font-size:1.45em;margin:.25em 0}h1{background:linear-gradient(90deg,#b8932b,#f3dc8a,#b8932b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}@keyframes sh{to{background-position:-200% 0}}.card:hover{box-shadow:0 0 28px rgba(212,175,55,.18)}.sl{z-index:1;position:absolute;inset:0;padding:4.8vh 6.5vw 8.5vh;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .6s;overflow-y:auto;background:radial-gradient(ellipse at 80% 0,#1d1708 0,transparent 55%)}
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--gold:#d4af37;--gold2:#f3dc8a;--tx:#ece6d6;--mu:#8d8672;--ln:#2a2619;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:300 clamp(14px,1.3vw,17px)/1.46 Jost,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sl{z-index:1;position:absolute;inset:0;padding:4.5vh 6vw 9vh;display:flex;flex-direction:column;justify-content:safe center;opacity:0;pointer-events:none;transform:translateY(14px);transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .6s;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 80% 0,#1d1708 0,transparent 55%)}
 .sl.on{opacity:1;pointer-events:auto;transform:none}
+.sl.on>*{animation:up .8s both}.sl.on>*:nth-child(2){animation-delay:.1s}.sl.on>*:nth-child(3){animation-delay:.2s}.sl.on>*:nth-child(4){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--gold2)}
-h1{font-size:clamp(34px,5.4vw,78px);line-height:1.04}h2{font-size:clamp(24px,3.2vw,44px);margin-bottom:1.4vh}h3{font-size:1.28em;margin-bottom:.3em}
-.ey{letter-spacing:.26em;text-transform:uppercase;font-size:.66em;color:var(--gold);margin-bottom:.9vh}
+h1{font-size:clamp(34px,5.2vw,76px);line-height:1.04;background:linear-gradient(90deg,#b8932b,#f3dc8a,#b8932b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+h2{font-size:clamp(24px,3vw,42px);margin-bottom:1.2vh;line-height:1.12}h3{font-size:1.22em;margin-bottom:.35em}
+.ey{letter-spacing:.24em;text-transform:uppercase;font-size:.66em;color:var(--gold);margin-bottom:.9vh}
 .rule{width:80px;height:1px;background:var(--gold);margin:2.2vh 0}
 .meta{margin-top:1.3vh;font-size:.84em;color:var(--mu);line-height:1.62}.meta strong{color:var(--tx);font-weight:400}
-.grid{display:grid;gap:1.3vw;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:4px;padding:1.25em;transition:.3s;cursor:default}
-.card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.9em;color:var(--gold);font-weight:400;line-height:1.05}
-.card p,.st li{font-size:.86em;line-height:1.44}
-.idx .card{cursor:pointer}.idx .card:hover{background:#1c180c}
-.f{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(16px,1.9vw,26px);color:var(--gold2);padding:.48em 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin:1vh 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;align-items:center}
-.two.top{align-items:start}
-.chip{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:.2em .85em;border-radius:99px;font-size:.72em;margin-top:.8vh;margin-right:.4em}
-.pc li{list-style:none;padding:.52em 0;border-bottom:1px solid var(--ln);font-size:.88em}
+.cov{display:grid;grid-template-columns:1.55fr 1fr;gap:4vw;align-items:center}
+.lg{justify-self:center;width:min(26vw,300px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold);animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(212,175,55,.2))}.lg img{width:100%;height:100%;object-fit:contain}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.grid{display:grid;gap:1.2vw;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:4px;padding:1.1em 1.2em;transition:border-color .3s,box-shadow .3s;min-width:0}
+.card:hover{border-color:var(--gold);box-shadow:0 0 28px rgba(212,175,55,.14)}
+.card b.n{display:block;font-family:'Cormorant Garamond',serif;font-size:1.8em;color:var(--gold);font-weight:400;line-height:1.05}
+.card p,.st li{font-size:.86em;line-height:1.46}
+.f{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(15px,1.7vw,24px);color:var(--gold2);padding:.4em 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin:.8vh 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2vw;align-items:center}.two.top{align-items:start}
+.w55{grid-template-columns:1.15fr 1fr}
+.chip{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:.2em .85em;border-radius:99px;font-size:.7em;margin:.6vh .4em 0 0}
+.pc{padding:0}.pc li{list-style:none;padding:.48em 0;border-bottom:1px solid var(--ln);font-size:.86em}
 .pro li:before{content:"✦ ";color:var(--gold)}.con li:before{content:"✕ ";color:#a35a4a}
-.st{padding-left:1.1em}.st li{margin:.42em 0;color:var(--tx)}.st strong{color:var(--gold2);font-weight:500}
-.bib{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5vw;max-width:1100px;font-size:.8em}.bib li{padding:.52em 0}
+.st{padding-left:1.15em}.st li{margin:.4em 0;color:var(--tx)}.st strong{color:var(--gold2);font-weight:500}
+ol.st{padding-left:1.4em}ol.st li::marker{color:var(--gold);font-weight:500}
+.enun{font-size:.84em;line-height:1.55;border-left:2px solid var(--gold);padding:.1em 0 .1em .9em;margin:.4em 0}
+.enun p+p{margin-top:.5em}
+.src{font-size:.72em;color:var(--mu);margin-top:.5em}
+.res{border:1px solid var(--gold);border-radius:4px;padding:.35em .6em;margin-top:.6em;text-align:center;color:var(--gold2);background:rgba(212,175,55,.06)}
+.bib{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5vw;font-size:.78em}.bib li{padding:.45em 0}
 svg{width:100%;height:auto;display:block}
-input[type=range]{width:100%;accent-color:var(--gold)}
-.sd{font-size:.77em;color:var(--mu);margin-top:.65vh;line-height:1.42}.sd span{color:var(--gold2)}
+input[type=range]{width:100%;accent-color:var(--gold);touch-action:pan-y;height:28px}
+.sd{font-size:.77em;color:var(--mu);margin-top:.5vh;line-height:1.42}.sd span{color:var(--gold2)}
 .warn{color:#e07a5f;font-size:.78em;margin-top:.4em}
-.leg{display:flex;gap:1em;flex-wrap:wrap;font-size:.72em;color:var(--mu);margin:.25em 0 .4em}
-.leg span{display:inline-flex;align-items:center;gap:.38em}
-.leg i{display:inline-block;width:15px;height:2px}
-table{border-collapse:collapse;width:100%}th,td{padding:.6em;text-align:center;border-bottom:1px solid var(--ln);font-size:.85em}th{color:var(--gold);font-weight:400}td:first-child{text-align:left;font-family:'Cormorant Garamond',serif;font-size:1.3em;color:var(--gold2)}
-.mtbl{margin-top:.45em}.mtbl th,.mtbl td{padding:.34em .42em;font-size:.73em}.mtbl td:first-child{font-family:Jost,sans-serif;font-size:.73em;color:var(--tx)}
-.subh{font-size:.7em;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:.7em 0 .25em}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-top:.55em}
-.kv div{border:1px solid var(--ln);padding:.48em .65em;border-radius:3px;font-size:.78em}
-.kv small{display:block;color:var(--mu);font-size:.85em}.kv strong{color:var(--gold2);font-weight:500}
-.dot{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:rgba(212,175,55,calc(var(--v)*.18));color:#fff;font-size:.85em}
-.katex{font-size:.94em}.f .katex{font-size:.92em;color:var(--gold2)}.katex-display{margin:.18em 0}
-#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:2px;background:var(--gold);transition:.5s;z-index:20}
-#nav{position:fixed;right:5vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;z-index:20;color:var(--mu);font-size:.8em}
-button{background:none;border:1px solid var(--gold);color:var(--gold);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;transition:.3s}button:hover{background:var(--gold);color:#000}
-#ib{position:fixed;left:5vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));z-index:20;transform:scale(0);transition:.5s cubic-bezier(.3,1.6,.5,1);font-size:20px}#ib.on{transform:scale(1)}
+.leg{display:flex;gap:.9em;flex-wrap:wrap;font-size:.72em;color:var(--mu);margin:.25em 0 .4em}
+.leg>span{display:inline-block;white-space:nowrap}.leg i{display:inline-block;width:15px;height:2px;vertical-align:middle;margin-right:.4em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{border-collapse:collapse;width:100%}th,td{padding:.5em;text-align:center;border-bottom:1px solid var(--ln);font-size:.84em}th{color:var(--gold);font-weight:400}
+.mtbl{margin-top:.4em}.mtbl th,.mtbl td{padding:.32em .4em;font-size:.74em;white-space:nowrap}.mtbl td:first-child{text-align:left}
+.cmp th,.cmp td{font-size:.74em;text-align:left;vertical-align:top;padding:.45em .5em;min-width:120px}.cmp td:first-child{color:var(--gold2);font-family:'Cormorant Garamond',serif;font-size:.98em;min-width:110px}
+.subh{font-size:.68em;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:.7em 0 .25em}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-top:.5em}
+.kv div{border:1px solid var(--ln);padding:.45em .6em;border-radius:3px;font-size:.78em}.kv small{display:block;color:var(--mu);font-size:.85em}.kv strong{color:var(--gold2);font-weight:500}
+.tg{display:flex;gap:.4em;margin-bottom:.4em}.tg button{width:auto;height:auto;border-radius:99px;padding:.25em .9em;font-size:.75em}.tg button.on{background:var(--gold);color:#000}
+.katex{font-size:.96em}.f .katex{color:var(--gold2)}.katex-display{margin:.2em 0;overflow-x:auto;overflow-y:hidden;padding:.15em 0}
+.idx{display:flex;flex-direction:column;align-items:center;gap:2.2vh}.row{display:flex;gap:1.3vw;justify-content:center;flex-wrap:wrap;width:100%}
+.row .card{text-align:center;cursor:pointer}.sm{padding:.75em 1.5em;min-width:150px;color:var(--mu)}.sm b{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.3em;margin-right:.5em;font-weight:400}
+.mt{flex:1 1 150px;max-width:210px;padding:1.6em 1em;border-color:var(--gold);background:linear-gradient(160deg,#2a2009,#141416);font-family:'Cormorant Garamond',serif;font-size:1.15em;color:var(--gold2);box-shadow:0 0 34px rgba(212,175,55,.14)}
+.mk{display:block;font-size:2.8em;color:var(--gold);line-height:1}.mt em{display:block;font:300 .55em Jost,sans-serif;letter-spacing:.3em;color:var(--mu);margin-bottom:.8em;font-style:normal}
+.mt:hover{transform:translateY(-6px)}.sm:hover{color:var(--gold2)}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:.5s;z-index:20}
+#nav{position:fixed;right:5vw;bottom:calc(2.2vh + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;z-index:20;color:var(--mu);font-size:.8em}
+button{background:rgba(10,10,11,.7);border:1px solid var(--gold);color:var(--gold);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;transition:.3s;font-family:inherit}button:hover{background:var(--gold);color:#000}
+#ib{position:fixed;left:5vw;bottom:calc(2.2vh + env(safe-area-inset-bottom,0px));z-index:20;transform:scale(0);transition:.5s cubic-bezier(.3,1.6,.5,1);font-size:20px}#ib.on{transform:scale(1)}
 #ov{position:fixed;inset:0;z-index:30;background:rgba(5,5,6,.96);padding:8vh 7vw;opacity:0;pointer-events:none;transition:.4s;overflow:auto}#ov.on{opacity:1;pointer-events:auto}
-@media(max-width:750px){.cov{grid-template-columns:1fr}.lg{width:55vw}.two,.flow,.bib,.kv{grid-template-columns:1fr}.ar{transform:rotate(90deg);text-align:center;animation:none}.sl{padding:5vh 6vw 12vh}}
+code{font-size:.9em;color:var(--gold2)}
+.ey .katex,.subh .katex{text-transform:none;letter-spacing:0}
+@media(max-width:820px){.cov,.two,.w55,.bib,.kv,.g3{grid-template-columns:1fr}.lg{width:50vw}.sl{padding:4vh 5vw 13vh;justify-content:flex-start}.grid{grid-template-columns:1fr}h2{font-size:26px}.mt{max-width:none;flex:1 1 40%;padding:1em .6em}.sm{min-width:40%}}
+@media(prefers-reduced-motion:reduce){.sl,.sl.on>*{animation:none;transition:opacity .3s}}
 </style></head><body>
-<canvas id="bg"></canvas><div id="bar"></div><div id="deck"></div>
-<button id="ib" title="Índice">◈</button>
-<div id="nav"><span id="ct"></span><button id="pv">←</button><button id="nx">→</button></div>
-<div id="ov"><div class="ey" style="text-align:center">Índice</div><div class="idx" id="ovg"></div></div>
+<canvas id="bg"></canvas><div id="bar"></div>
+<div id="deck">
+
+<!-- ═════════════ 1 · PORTADA ═════════════ -->
+<section class="sl" data-t="Portada"><div class="cov"><div>
+<div class="ey">Universidad Nacional Agraria La Molina · FEP · Dpto. de Estadística e Informática</div>
+<h1>Métodos de construcción de<br>la distribución a priori</h1><div class="rule"></div>
+<p style="color:var(--mu)">Máxima Entropía · Referencia · Potencia · Cuantiles · Momentos</p>
+<div class="meta"><strong>Curso:</strong> Estadística Bayesiana (2026-II) · <strong>Docente:</strong> Carlos López de Castilla Vásquez<br>
+<strong>Grupo 1:</strong> Pedraza Laboriano, Jonnathan Jesús (20231505) · Fuentes Bueno, Fiorella (20230395) · Castillo Ruiz, Mauricio Gabriel (20230384) · Ríos Vera, Sebastián (20211828)</div>
+</div><div class="lg"><img src="logo.png" alt="Logo UNALM" onerror="this.replaceWith('UNALM')"></div></div></section>
+
+<!-- ═════════════ 2 · ÍNDICE ═════════════ -->
+<section class="sl" data-t="Índice"><h2 style="text-align:center;margin-bottom:3vh">Índice</h2><div class="idx" id="idxMain"></div></section>
+
+<!-- ═════════════ 3 · INTRODUCCIÓN ═════════════ -->
+<section class="sl" data-t="Introducción" data-idx="Introducción"><div class="ey">Introducción</div><h2>¿Por qué estudiar cómo se construye $f(\theta)$?</h2>
+<div class="f" style="text-align:center">$$f(\theta|\underline{y}) \propto L(\theta|\underline{y})\cdot \color{#d4af37}{f(\theta)}$$</div>
+<div class="grid g3">
+<div class="card"><b class="n">01</b><h3>El paso más crítico</h3><p>$\theta$ es una variable aleatoria y $f(\theta)$ resume la información previa. Rara vez queda determinada de forma única, y una mala elección sesga las inferencias, sobre todo con muestras pequeñas.</p></div>
+<div class="card"><b class="n">02</b><h3>Jeffreys y conjugadas no bastan</h3><p>La regla de Jeffreys $f(\theta)\propto[J(\theta)]^{1/2}$ no distingue parámetros de interés y de ruido; la conjugación es solo conveniencia analítica y no traduce cotas, datos históricos $\underline{y}_0$ ni juicios de expertos.</p></div>
+<div class="card"><b class="n">03</b><h3>Objetivo del trabajo</h3><p>Desarrollar y contrastar <strong style="color:var(--gold2);font-weight:400">cinco métodos</strong> bajo cinco propiedades teóricas, e ilustrar cada uno con un ejercicio en R: actualización, pérdidas, IC/HPD al $95\%$ y sensibilidad.</p></div>
+</div></section>
+
+<!-- ═════════════ 4 · CLASIFICACIÓN ═════════════ -->
+<section class="sl" data-t="Clasificación"><div class="ey">Introducción · Clasificación</div><h2>Clasificación según el contenido informativo</h2>
+<div class="grid g3">
+<div class="card"><b class="n">I</b><h3>No informativas (objetivas)</h3><p>Buscan que la posterior quede dominada por $L(\theta|\underline{y})$: «dejar que los datos hablen». Son estándares de referencia adoptados por convención, no una representación absoluta de ignorancia.</p><p class="src">Ej.: Jeffreys, a priori de referencia.</p></div>
+<div class="card"><b class="n">II</b><h3>Débilmente informativas</h3><p>Distribuciones propias que aportan menos información que la disponible, pero suficiente para regularizar la posterior y restringir $\theta$ a escalas plausibles.</p><p class="src">Ej.: conjugada con $\tau_0^2$ amplia.</p></div>
+<div class="card"><b class="n">III</b><h3>Informativas (subjetivas)</h3><p>Incorporan conocimiento previo explícito: interpretación <em>poblacional</em> (estudios previos, $\underline{y}_0$) o <em>subjetiva</em> (juicio de expertos). Con $n$ pequeño influyen visiblemente.</p><p class="src">Ej.: Power Priors, Cuantiles, Momentos.</p></div>
+</div><p class="sd" style="margin-top:2vh">La conjugación no es un nivel informativo: una misma familia conjugada puede configurarse como informativa, débilmente informativa o, en el límite, no informativa (Gelman et al., 2014; Robert, 2007).</p></section>
+
+<!-- ═════════════ 5 · PROPIEDADES ═════════════ -->
+<section class="sl" data-t="Propiedades" data-idx="Propiedades"><div class="ey">Criterios de evaluación</div><h2>Cinco propiedades teóricas</h2>
+<div class="grid">
+<div class="card"><b class="n">1</b><h3>Información externa</h3><p>Qué insumos exige antes de ver $\underline{y}$: regla formal, cotas parciales, datos $\underline{y}_0$ o expertos.</p></div>
+<div class="card"><b class="n">2</b><h3>Propiedad matemática</h3><p>¿$\int_\Theta f(\theta)\,d\theta<\infty$? Si es impropia, exigir $k=\big[\int_\Theta f(\underline{y}|\theta)f(\theta)\,d\theta\big]^{-1}$ finita.</p></div>
+<div class="card"><b class="n">3</b><h3>Invarianza</h3><p>Bajo $w=h(\theta)$: $f_w(w)=f_\theta(h^{-1}(w))\left|\frac{d\theta}{dw}\right|$; en el caso discreto, paradoja de la partición.</p></div>
+<div class="card"><b class="n">4</b><h3>Robustez y colas</h3><p>Sensibilidad ante conflicto a priori–datos; colas ligeras frente a pesadas; vecindades $\Gamma_{\epsilon,Q}$.</p></div>
+<div class="card"><b class="n">5</b><h3>Tratabilidad</h3><p>Posterior cerrada (conjugación) frente a <code>integrate()</code>, Monte Carlo o muestreo de rechazo.</p></div>
+</div><p class="sd" style="margin-top:2vh">Estas cinco no son las únicas: la literatura discute también admisibilidad, <em>probability matching</em>, coherencia, consistencia ante marginalización y principio de verosimilitud (Kass &amp; Wasserman, 1996; Robert, 2007). Se eligieron por ser las más pertinentes para el curso.</p></section>
+
+<!-- ═════════════ MÉTODO 1 · MEP ═════════════ -->
+<section class="sl" data-t="M1 · Fundamento" data-met="Principio de Máxima Entropía"><div class="two">
+<div><div class="ey">Método 1 · Fundamento</div><h2>Principio de Máxima Entropía (MEP)</h2>
+<p style="font-size:.86em">Entre todas las densidades compatibles con la información parcial (soporte, momentos o cotas), elegir la de máxima entropía de Shannon:</p>
+<div class="f">$$H(f) = -\int_{\Theta} f(\theta)\log f(\theta)\,d\theta$$</div>
+<ul class="st"><li><strong>Igualdades</strong> $\mathbb{E}[q_j(\theta)]=c_j$: con multiplicadores de Lagrange, $\delta\tilde{\Psi}[f]=0 \Rightarrow f(\theta)\propto\exp\{\sum_{j=1}^{s}\lambda_j q_j(\theta)\}I_\Theta(\theta)$.</li>
+<li><strong>Desigualdades (KKT)</strong> $l_j\le\mathbb{E}[q_j(\theta)]\le u_j$: $\lambda_j^{\pm}\ge 0$ y holgura complementaria $\lambda_j^{+}(\mathbb{E}[q_j(\theta)]-u_j)=0$.</li>
+<li><strong>Concavidad estricta</strong> ($\phi''(w)=-1/w<0$): el punto estacionario es el máximo global único.</li></ul>
+<span class="chip">Regla formal</span><span class="chip">Construye la forma funcional</span><span class="chip">No o débilmente informativa</span></div>
+<div class="card"><div class="subh">Ejemplo 2 · $\Theta=\{1,2,3\}$, $\mathbb{E}[\theta]\le u$</div><input type="range" id="rgKKT" min="1.2" max="2.6" step="0.05" value="1.5"><div class="sd">Cota superior $u$ = <span id="vKKT">1.50</span></div><div id="chKKT"></div><div class="sd" id="ntKKT"></div></div>
+</div></section>
+
+<section class="sl" data-t="M1 · Propiedades"><div class="ey">Método 1 · Principio de Máxima Entropía</div><h2>Ventajas, limitaciones y escenarios</h2>
+<div class="two top"><div class="card"><h3>Ventajas</h3><ul class="pc pro">
+<li>Solo exige soporte $\Theta$ y momentos o cotas; no postula familia paramétrica</li>
+<li>La normalización garantiza $f(\theta)$ propia y, por tanto, posterior propia</li>
+<li>Con $\theta,\theta^2,\log\theta$ genera familias exponenciales conjugadas ($\mathcal{N},\mathcal{E},\mathcal{G}$); KKT descarta cotas inactivas</li></ul></div>
+<div class="card"><h3>Limitaciones</h3><ul class="pc con">
+<li>No es invariante a reparametrizaciones; paradoja de la partición en el caso discreto</li>
+<li>Fijar media y varianza en $\mathbb{R}$ impone colas normales ligeras</li>
+<li>Con soportes acotados o cotas KKT los $\lambda_j$ suelen requerir solución numérica</li></ul></div></div>
+<div class="subh" style="margin-top:1.4vh">Escenarios idóneos</div><div class="grid g3">
+<div class="card"><p>Información parcial (soporte, momentos o cotas) sin familia paramétrica postulada.</p></div>
+<div class="card"><p>Se requiere $f(\theta)$ propia garantizada con tratabilidad conjugada natural.</p></div>
+<div class="card"><p>Restricciones inciertas formuladas como inecuaciones $l_j\le\mathbb{E}[q_j(\theta)]\le u_j$.</p></div></div></section>
+
+<section class="sl" data-t="M1 · App 1"><div class="ey">Aplicación · Modelo 2 · Normal con varianza conocida</div><h2>Enunciado del ejercicio · $y|\theta \sim \mathcal{N}(\theta,\sigma^2)$</h2>
+<div class="two top w55"><div class="card"><h3>Enunciado</h3><div class="enun">
+<p>Como punto de partida se adapta el <strong>Ejercicio 8 del Capítulo 2 de Gelman et al. (2014, p. 58)</strong> sobre la estimación del peso medio corporal $\theta$ (en libras) en una población universitaria grande. En la formulación original, la desviación estándar poblacional es conocida ($\sigma = 20\text{ lb}$, es decir, $\sigma^2 = 400$), se toma como referencia nominal el valor $180\text{ lb}$, se postula directamente una <em>a priori</em> $\mathcal{N}(180, 40^2)$ y se evalúa el efecto del tamaño muestral ($n=10$ frente a $n=100$) sobre una media muestral $\overline{y} = 150\text{ lb}$.</p>
+<p>Adaptación MEP: un estudio de bienestar universitario no conoce la forma funcional de $f(\theta)$, pero dispone de dos cotas: <strong>(i)</strong> dispersión respecto al referente nacional, $\mathbb{E}[(\theta-180)^2]\le 400\text{ lb}^2$; <strong>(ii)</strong> el peso medio esperado de estudiantes jóvenes no excede $164\text{ lb}$, $\mathbb{E}[\theta]\le 164$.</p>
+<p>Se simulan $y_i|\theta_{\text{verdadero}}\sim\mathcal{N}(150,20^2)$ (<code>set.seed(2026)</code>): muestra pequeña $n=10$ y muestra grande $n=100$ que extiende la primera.</p></div></div>
+<div class="card"><h3>Pasos 1 y 2</h3><ol class="st">
+<li><strong>Distribución fundamental:</strong> $$y_i|\theta \sim \mathcal{N}(\theta, \sigma^2),\quad f(y|\theta)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\left\{-\frac{1}{2\sigma^2}(y-\theta)^2\right\},\quad \sigma=20$$</li>
+<li><strong>Verosimilitud:</strong> $$L(\theta|\underline{y}) \propto \exp\left\{-\frac{n}{2\sigma^2}\left(\theta^2 - 2\theta\overline{y}\right)\right\}$$</li></ol>
+<div class="kv"><div><small>Muestra pequeña</small><strong>$n=10,\ \overline{y}=138.3943$</strong></div><div><small>Muestra grande</small><strong>$n=100,\ \overline{y}=148.0391$</strong></div></div></div></div></section>
+
+<section class="sl" data-t="M1 · App 2"><div class="ey">Aplicación · Modelo 2 · Paso 3</div><h2>Deducción de $f(\theta)$ por MEP con inecuaciones (KKT)</h2>
+<div class="two top"><div class="card"><ol class="st">
+<li><strong>Planteamiento variacional:</strong> maximizar $H(f)$ en $\Theta=\mathbb{R}$ sujeto a $\int f=1$, $\int(\theta-180)^2 f\,d\theta-400\le0$ y $\int\theta f\,d\theta-164\le0$.</li>
+<li><strong>Lagrangiano</strong> ($\lambda_0\in\mathbb{R}$; $\lambda_1^{+},\lambda_2^{+}\ge0$) y primera variación: $$-\log f(\theta)-1+\lambda_0-\lambda_2^{+}(\theta-180)^2-\lambda_1^{+}\theta=0$$ $$\Rightarrow f(\theta)=e^{-1+\lambda_0}\exp\{-\lambda_2^{+}(\theta-180)^2-\lambda_1^{+}\theta\}$$</li>
+<li><strong>Condiciones KKT:</strong> la integrabilidad exige $\lambda_2^{+}>0$ (cota de dispersión activa). Si $\lambda_1^{+}=0$ resultaría $\mathcal{N}(180,400)$ con $\mathbb{E}[\theta]=180>164$: viola la cota, luego <strong>ambas restricciones se activan</strong>.</li></ol></div>
+<div class="card"><ol class="st" start="4">
+<li><strong>Completar cuadrados:</strong> $$\tau_0^2=\frac{1}{2\lambda_2^{+}},\qquad \mu_0=180-\lambda_1^{+}\tau_0^2$$</li>
+<li><strong>Resolver en el borde:</strong> $\mu_0=164$ y $\text{Var}(\theta)+(\mu_0-180)^2=400$: $$\tau_0^2=400-(164-180)^2=144\ (\tau_0=12)$$ $$\lambda_2^{+}=\tfrac{1}{288}>0,\qquad \lambda_1^{+}=\tfrac{16}{144}=\tfrac{1}{9}>0$$</li></ol>
+<div class="res">$$\theta\sim\mathcal{N}(\mu_0=164,\ \tau_0^2=144)$$ $$f(\theta)=\frac{1}{12\sqrt{2\pi}}\exp\left\{-\frac{1}{288}(\theta-164)^2\right\}$$</div>
+<p class="sd">Por concavidad estricta de $H(f)$, es la única a priori de máxima entropía.</p></div></div></section>
+
+<section class="sl" data-t="M1 · App 3"><div class="ey">Aplicación · Modelo 2 · Muestra pequeña ($n = 10$)</div><h2>Posterior e inferencia en R · Gráfico 1</h2><div class="two">
+<div class="card"><h3>Posterior cerrada</h3><p>$$\theta|\underline{y}\sim\mathcal{N}(\mu_{10}=143.9608,\ \tau_{10}^2=31.3043),\quad \tau_{10}=5.5950$$
+Peso previo $21.7\%$ frente a $78.3\%$ muestral. <code>integrate()</code> da $k=0.4235$ y $\int f(\theta|\underline{y})d\theta=1$.</p>
+<div class="kv"><div><small>Pérdida cuadrática (media)</small><strong>$143.9608$</strong></div><div><small>Pérdida absoluta (mediana)</small><strong>$143.9608$</strong></div><div><small>Pérdida 0–1 (MAP)</small><strong>$143.9608$</strong></div><div><small>IC central = HPD 95%</small><strong>$[132.9947,\ 154.9268]$</strong></div></div>
+<p class="sd">Por simetría y unimodalidad, los tres estimadores y ambos intervalos coinciden (amplitud $21.93$ lb).</p></div>
+<div class="card"><input type="range" id="rgM2" min="0" max="4" step="1" value="0"><div class="sd">Gráfico 1 · Actualización: <span id="vM2">n = 10</span></div><div class="leg" id="lgM2"></div><div id="chM2"></div><div class="sd" id="ntM2"></div></div></div></section>
+
+<section class="sl" data-t="M1 · App 4"><div class="ey">Aplicación · Modelo 2 · Simulación y sensibilidad</div><h2>Monte Carlo ($m=5{,}000$) y contraste de $n$ · Gráfico 2</h2><div class="two">
+<div class="card"><div class="subh">Verificación Monte Carlo ($n=10$, set.seed(500))</div><div class="tw"><table class="mtbl"><tr><th>Cantidad</th><th>Exacto</th><th>MC $\bar{h}$</th><th>$EE_{\bar{h}}$</th></tr>
+<tr><td>$\mathbb{E}[\theta|\underline{y}]$</td><td>143.9608</td><td>143.8790</td><td>0.0783</td></tr><tr><td>$\text{Var}(\theta|\underline{y})$</td><td>31.3043</td><td>30.6205</td><td>–</td></tr><tr><td>$\Pr(\theta<160|\underline{y})$</td><td>0.9979</td><td>0.9986</td><td>0.0005</td></tr></table></div>
+<div class="subh">Sensibilidad ($n=10$ vs. $n=100$)</div><div class="tw"><table class="mtbl"><tr><th>Escenario</th><th>Peso previo</th><th>Media</th><th>DE</th><th>IC 95% (amp.)</th></tr>
+<tr><td>A priori MEP</td><td>100%</td><td>164.00</td><td>12.00</td><td>[140.48, 187.52] (47.04)</td></tr><tr><td>Posterior $n=10$</td><td>21.7%</td><td>143.96</td><td>5.60</td><td>[132.99, 154.93] (21.93)</td></tr><tr><td>Posterior $n=100$</td><td>2.7%</td><td>148.47</td><td>1.97</td><td>[144.60, 152.34] (7.73)</td></tr></table></div></div>
+<div class="card"><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>A priori $\mathcal{N}(164,144)$</span><span><i style="background:#e09f3e"></i>Posterior $n=10$</span><span><i style="background:#f3dc8a"></i>Posterior $n=100$</span></div><div id="snM2"></div>
+<p class="sd">Con $n=100$ el peso previo cae a <span>2.7%</span>, la media se acerca a $\theta_{\text{verdadero}}=150$ y la amplitud baja de $21.93$ a $7.73$ lb.</p></div></div></section>
+
+<!-- ═════════════ MÉTODO 2 · REFERENCIA ═════════════ -->
+<section class="sl" data-t="M2 · Fundamento" data-met="A priori de Referencia"><div class="two">
+<div><div class="ey">Método 2 · Fundamento</div><h2>A priori de Referencia (Bernardo &amp; Berger)</h2>
+<p style="font-size:.86em">Elegir la $f(\theta)$ que maximiza la información esperada que aporta la muestra (divergencia de Kullback–Leibler):</p>
+<div class="f">$$I_n(f)=\mathbb{E}\left[\int_\Theta f(\theta|\underline{y})\log\frac{f(\theta|\underline{y})}{f(\theta)}\,d\theta\right],\qquad f_R(\theta)=\lim_{n\to\infty}f_n^*(\theta)$$</div>
+<ul class="st"><li>$f_n^*=\arg\max I_n(f)$; como $I_n$ diverge, se toma el límite de los maximizadores sobre compactos $\Theta_r\uparrow\Theta$.</li>
+<li><strong>Uniparamétrico:</strong> coincide con Jeffreys, $f(\theta)\propto[J(\theta)]^{1/2}$.</li>
+<li><strong>Interés $\theta_1$ y ruido $\theta_2$:</strong> $f(\theta_2|\theta_1)\propto[J_{22}(\theta_1,\theta_2)]^{1/2}$; se integra $\theta_2$ y se aplica la regla al modelo marginal: $f(\theta_1,\theta_2)=f(\theta_1)f(\theta_2|\theta_1)$.</li></ul>
+<span class="chip">Regla formal</span><span class="chip">Construye la forma funcional</span><span class="chip">No informativa (objetiva)</span></div>
+<div class="card"><div class="subh">Normal $(\mu,\sigma^2)$: marginal de $\mu$ con $\overline{y}=0$, $s=1$</div><input type="range" id="rgRef" min="3" max="30" step="1" value="5"><div class="sd">Tamaño muestral $n$ = <span id="vRef">5</span></div><div class="leg"><span><i style="background:#f3dc8a"></i>Referencia: $t_{n-1}$</span><span><i style="border-top:2px dashed #e09f3e"></i>Jeffreys multivariada: $t_n$</span></div><div id="chRef"></div><div class="sd" id="ntRef"></div></div>
+</div></section>
+
+<section class="sl" data-t="M2 · Propiedades"><div class="ey">Método 2 · A priori de Referencia</div><h2>Ventajas, limitaciones y escenarios</h2>
+<div class="two top"><div class="card"><h3>Ventajas</h3><ul class="pc pro">
+<li>No exige elicitación ni datos históricos: solo $f(\underline{y}|\boldsymbol{\theta})$ y el orden de los parámetros</li>
+<li>Corrige paradojas de marginalización de Jeffreys multivariada con parámetros de ruido</li>
+<li>Invariante en el caso uniparamétrico y dentro de cada bloque; buena cobertura frecuentista</li></ul></div>
+<div class="card"><h3>Limitaciones</h3><ul class="pc con">
+<li>El resultado depende del ordenamiento interés–ruido elegido</li>
+<li>Suele ser impropia: hay que verificar que la posterior sea propia</li>
+<li>Con Fisher no diagonal y muchos bloques, sin forma cerrada</li></ul></div></div>
+<div class="subh" style="margin-top:1.4vh">Escenarios idóneos</div><div class="grid g3">
+<div class="card"><p>Sin información previa confiable o con exigencia de objetividad (estudios regulatorios).</p></div>
+<div class="card"><p>Modelos multiparamétricos con parámetros de ruido.</p></div>
+<div class="card"><p>Línea base para el análisis de sensibilidad frente a a prioris informativas.</p></div></div></section>
+
+<section class="sl" data-t="M2 · App 1"><div class="ey">Aplicación · Modelo 4 · Normal biparamétrico</div><h2>Enunciado del ejercicio · $y|(\mu,\sigma^2)\sim\mathcal{N}(\mu,\sigma^2)$</h2>
+<div class="two top w55"><div class="card"><h3>Enunciado</h3><div class="enun">
+<p>Se adapta el planteamiento clásico del modelo Normal biparamétrico de <strong>Gelman et al. (2014, Cap. 3, Sec. 3.2)</strong> y la derivación de referencia de <strong>Robert (2007, Sec. 3.5.4, Ej. 3.5.6)</strong>. Considérese la calibración de un sensor óptico de laboratorio cuyas lecturas de desviación $y_i$ (en nanosegundos respecto a un patrón nominal) siguen una distribución normal con media desconocida $\mu\in\mathbb{R}$ —<strong>parámetro de interés</strong>— y varianza desconocida $\sigma^2>0$ —<strong>parámetro de ruido</strong>—, sin disponer de información previa sustantiva confiable antes del experimento.</p>
+<p>Se simulan en R observaciones independientes $y_i|(\mu_{\text{verdadero}},\sigma^2_{\text{verdadero}})\sim\mathcal{N}(25,\ 10^2)$ (<code>set.seed(2026)</code>), evaluando una muestra piloto ($n=10$) y luego una muestra ampliada ($n=100$) que extiende la primera.</p></div></div>
+<div class="card"><h3>Pasos 1 y 2</h3><ol class="st">
+<li><strong>Distribución fundamental:</strong> $$f(y|\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{1}{2\sigma^2}(y-\mu)^2\right\}$$</li>
+<li><strong>Verosimilitud</strong> (con $s^2=\frac{1}{n-1}\sum(y_i-\overline{y})^2$): $$L(\mu,\sigma^2|\underline{y})\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1)s^2+n(\mu-\overline{y})^2}{2\sigma^2}\right\}$$</li></ol>
+<div class="kv"><div><small>Muestra pequeña</small><strong>$n=10$: $\overline{y}=19.1972$, $s^2=74.3287$</strong></div><div><small>Muestra grande</small><strong>$n=100$: $\overline{y}=24.0195$, $s^2=100.6068$</strong></div></div></div></div></section>
+
+<section class="sl" data-t="M2 · App 2"><div class="ey">Aplicación · Modelo 4 · Paso 3</div><h2>Deducción de la a priori de referencia $f(\mu,\sigma^2)$</h2>
+<div class="two top"><div class="card"><ol class="st">
+<li><strong>Información de Fisher</strong> en $\boldsymbol{\theta}=(\mu,\sigma)$: $$J(\mu,\sigma)=\begin{pmatrix}1/\sigma^2&0\\0&2/\sigma^2\end{pmatrix}$$</li>
+<li><strong>Contraste con Jeffreys multivariada:</strong> $f_J(\mu,\sigma)\propto|\det J|^{1/2}\propto\sigma^{-2}$, es decir $f_J(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}$: la marginal de $\mu$ tendría $n$ grados de libertad en lugar de $n-1$.</li>
+<li><strong>Ruido dado el interés</strong> (orden $\theta_1=\mu$, $\theta_2=\sigma$): $$f(\sigma|\mu)\propto[J_{22}(\mu,\sigma)]^{1/2}\propto\sigma^{-1}$$ sobre compactos $[-M_k,M_k]\times[c_k^{-1},c_k]$.</li></ol></div>
+<div class="card"><ol class="st" start="4">
+<li><strong>Integrar el ruido</strong> y aplicar la regla al modelo marginal de localización: $f_R(\mu,\sigma)\propto\sigma^{-1}$.</li>
+<li><strong>Jacobiano</strong> a la parametrización del curso, $|d\sigma/d\sigma^2|=\frac{1}{2\sigma}$: $$f(\mu,\sigma^2)=f_R(\mu,\sqrt{\sigma^2})\left|\frac{d\sigma}{d\sigma^2}\right|\propto\frac{1}{\sigma}\cdot\frac{1}{2\sigma}\propto(\sigma^2)^{-1}$$</li>
+<li><strong>Propiedad:</strong> es impropia, pero la posterior es propia si $n\ge2$ y $s^2>0$.</li></ol>
+<div class="res">$$f(\mu,\sigma^2)\propto(\sigma^2)^{-1},\qquad \mu\in\mathbb{R},\ \sigma^2>0$$</div></div></div></section>
+
+<section class="sl" data-t="M2 · App 3"><div class="ey">Aplicación · Modelo 4 · Muestra pequeña ($n = 10$)</div><h2>Posterior marginal de $\mu$ e inferencia · Gráfico 1</h2><div class="two">
+<div class="card"><h3>Factorización exacta</h3><p>$$\sigma^2|\underline{y}\sim\text{Inv-}\chi^2(9,\ 74.3287),\qquad \mu|\sigma^2,\underline{y}\sim\mathcal{N}\!\left(19.1972,\ \tfrac{\sigma^2}{10}\right)$$
+$$\mu|\underline{y}\sim t_{n-1}\!\left(\overline{y}=19.1972,\ \tfrac{s^2}{n}=7.4329\right)$$
+<code>integrate()</code> sobre $\mathbb{R}$: $k=0.1423$.</p>
+<div class="kv"><div><small>Pérdida cuadrática (media)</small><strong>$19.1972$</strong></div><div><small>Pérdida absoluta (mediana)</small><strong>$19.1972$</strong></div><div><small>Pérdida 0–1 (MAP)</small><strong>$19.1972$</strong></div><div><small>IC central = HPD 95%</small><strong>$[13.0298,\ 25.3645]$</strong></div></div>
+<p class="sd">Por simetría de la $t_9$ coinciden los estimadores; el intervalo ($\overline{y}\pm t_{9,0.975}s/\sqrt{n}$, amplitud $12.3348$) contiene $\mu_{\text{verdadero}}=25$.</p></div>
+<div class="card"><input type="range" id="rgM4" min="0" max="1" step="1" value="0"><div class="sd">Gráfico 1 · Actualización: <span id="vM4">n = 10</span></div><div class="leg" id="lgM4"></div><div id="chM4"></div><div class="sd" id="ntM4"></div></div></div></section>
+
+<section class="sl" data-t="M2 · App 4"><div class="ey">Aplicación · Modelo 4 · Simulación y sensibilidad</div><h2>Monte Carlo por composición y contraste de $n$ · Gráfico 2</h2><div class="two">
+<div class="card"><div class="subh">Composición ($m=5{,}000$, set.seed(500)): $(\sigma^2)^{(j)}\sim\text{Inv-}\chi^2(9,s^2)$, $\mu^{(j)}|\sigma^{2(j)}\sim\mathcal{N}(\overline{y},\sigma^{2(j)}/10)$</div><div class="tw"><table class="mtbl"><tr><th>Cantidad</th><th>Exacto</th><th>MC $\bar{h}$</th><th>$EE_{\bar{h}}$</th></tr>
+<tr><td>$\mathbb{E}[\mu|\underline{y}]$</td><td>19.1972</td><td>19.1717</td><td>0.0438</td></tr><tr><td>$\text{Var}(\mu|\underline{y})$</td><td>9.5566</td><td>9.5900</td><td>–</td></tr><tr><td>$\mathbb{E}[\sigma^2|\underline{y}]$</td><td>95.5655</td><td>94.6067</td><td>0.7936</td></tr><tr><td>$\Pr(\mu>25|\underline{y})$</td><td>0.0311</td><td>0.0310</td><td>0.0025</td></tr></table></div>
+<div class="subh">Sensibilidad ($n=10$ vs. $n=100$)</div><div class="tw"><table class="mtbl"><tr><th>Escenario</th><th>$\mathbb{E}[\mu|\underline{y}]$</th><th>DE</th><th>$s^2$</th><th>IC/HPD 95% (amp.)</th></tr>
+<tr><td>A priori de referencia</td><td>–</td><td>$\infty$</td><td>–</td><td>$(-\infty,+\infty)$</td></tr><tr><td>Posterior $n=10$ ($t_9$)</td><td>19.1972</td><td>3.0914</td><td>74.3287</td><td>[13.03, 25.36] (12.33)</td></tr><tr><td>Posterior $n=100$ ($t_{99}$)</td><td>24.0195</td><td>1.0133</td><td>100.6068</td><td>[22.03, 26.01] (3.98)</td></tr></table></div></div>
+<div class="card"><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>Referencia plana en $\mu$</span><span><i style="background:#e09f3e"></i>Posterior $n=10$</span><span><i style="background:#f3dc8a"></i>Posterior $n=100$</span></div><div id="snM4"></div>
+<p class="sd">Con $n=100$ la media se acerca a $\mu_{\text{verdadero}}=25$, $s^2$ a $\sigma^2_{\text{verdadero}}=100$ y la amplitud baja de $12.33$ a $3.98$.</p></div></div></section>
+
+<!-- ═════════════ MÉTODO 3 · POTENCIA ═════════════ -->
+<section class="sl" data-t="M3 · Fundamento" data-met="A priori de Potencia"><div class="two">
+<div><div class="ey">Método 3 · Fundamento</div><h2>A priori de Potencia (<em>Power Priors</em>)</h2>
+<p style="font-size:.86em">Convierte datos históricos $\underline{y}_0$ en una a priori, descontando su peso con $a_0\in[0,1]$:</p>
+<div class="f">$$f(\boldsymbol{\theta}|\underline{y}_0,a_0)\propto\big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0}f_0(\boldsymbol{\theta})$$</div>
+<ul class="st"><li><strong>Posterior:</strong> $f(\boldsymbol{\theta}|\underline{y},\underline{y}_0,a_0)\propto L(\boldsymbol{\theta}|\underline{y})\big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0}f_0(\boldsymbol{\theta})$.</li>
+<li>$a_0=0$: no usa $\underline{y}_0$; $a_0=1$: préstamo completo. $a_0n_0$ es el tamaño histórico efectivo.</li>
+<li><strong>Bernoulli</strong> con $f_0=\mathcal{BE}(1,1)$: $\theta|\underline{y}_0,a_0\sim\mathcal{BE}(a_0s_0+1,\ a_0(n_0-s_0)+1)$.</li>
+<li><strong>Elegir $a_0$:</strong> $\text{DIC}(a_0)$ y $\text{MLC}(a_0)=-2\log m(a_0)$ como valores guía, con sensibilidad.</li></ul>
+<span class="chip">Datos históricos</span><span class="chip">Construye la forma vía $L^{a_0}$</span><span class="chip">Informativa modulable</span></div>
+<div class="card"><div class="subh">Ensayo de espondilitis (Ibrahim et al., 2015)</div><input type="range" id="rgPP" min="0" max="1" step="0.01" value="0.1"><div class="sd">Descuento $a_0$ = <span id="vPP">0.10</span></div><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>A priori de potencia</span><span><i style="background:#e09f3e"></i>Verosimilitud actual ($1/6$)</span><span><i style="background:#f3dc8a"></i>Posterior</span></div><div id="chPP"></div><div class="sd" id="ntPP"></div></div>
+</div></section>
+
+<section class="sl" data-t="M3 · Propiedades"><div class="ey">Método 3 · A priori de Potencia</div><h2>Ventajas, limitaciones y escenarios</h2>
+<div class="two top"><div class="card"><h3>Ventajas</h3><ul class="pc pro">
+<li>Elicitación objetiva desde $\underline{y}_0$, reducida a un único escalar $a_0$</li>
+<li>Si $f_0$ es propia, la a priori y la posterior son propias</li>
+<li>Con $a_0$ fijo conserva formas cerradas en familias conjugadas; $a_0$ regula colas y préstamo</li></ul></div>
+<div class="card"><h3>Limitaciones</h3><ul class="pc con">
+<li>Exige históricos comparables y un $\boldsymbol{\theta}$ compartido entre estudios</li>
+<li>Conflicto histórico–actual con $a_0$ alto: sesgo y peor cobertura</li>
+<li>Si $n\ll n_0$, DIC y MLC pueden empujar $a_0\to1$ (sobre-préstamo); invarianza heredada de $f_0$</li></ul></div></div>
+<div class="subh" style="margin-top:1.4vh">Escenarios idóneos</div><div class="grid g3">
+<div class="card"><p>Brazo control reducido: $n=6$ actuales frente a $n_0=533$ históricos.</p></div>
+<div class="card"><p>Diseño de no inferioridad: tamaño muestral de $1{,}480$ a $1{,}080$ pacientes.</p></div>
+<div class="card"><p>Estudios replicados: confiabilidad industrial, epidemiología, estudios ambientales.</p></div></div></section>
+
+<section class="sl" data-t="M3 · App 1"><div class="ey">Aplicación · Modelo 5 · Gamma multiparamétrico</div><h2>Enunciado del ejercicio · $y|(\alpha,\beta)\sim\mathcal{G}(\alpha,\beta)$</h2>
+<div class="two top w55"><div class="card"><h3>Enunciado</h3><div class="enun">
+<p>En ingeniería de confiabilidad, los tiempos hasta la falla $y_i>0$ de componentes mecánicos o hidráulicos suelen presentar asimetría positiva y tasas de fallo no constantes, por lo que se requiere un <strong>modelo Gamma biparamétrico</strong> con forma $\alpha>0$ y tasa $\beta>0$ desconocidos simultáneamente.</p>
+<p>Como ejercicio aplicado —declarando que ambos conjuntos son <strong>datos sintéticos simulados</strong> en R—, se analiza el tiempo de operación hasta la falla (en cientos de horas) de válvulas hidráulicas de precisión:</p>
+<p>• <strong>Históricos $\underline{y}_0$ ($n_0=60$):</strong> generación previa, <code>set.seed(2026)</code> desde $\mathcal{G}(3.0,\ 0.60)$ ($\mu_{\text{hist}}=5.00$).<br>
+• <strong>Actuales $\underline{y}$ ($n=15$):</strong> ensayo acelerado de la nueva línea, <code>set.seed(2027)</code> desde $\mathcal{G}(\alpha_{\text{verdadero}}=3.5,\ \beta_{\text{verdadero}}=0.65)$ ($\mu_{\text{verdadero}}\approx5.38$): alta compatibilidad con ligera mejora.</p></div></div>
+<div class="card"><h3>Pasos 1 y 2</h3><ol class="st">
+<li><strong>Distribución fundamental:</strong> $$f(y|\alpha,\beta)=\frac{\beta^{\alpha}}{\Gamma(\alpha)}y^{\alpha-1}\exp\{-\beta y\}I_{(0,\infty)}(y)$$</li>
+<li><strong>Verosimilitudes</strong> ($S=\sum y_i$, $P=\sum\log y_i$): $$L(\alpha,\beta|\underline{y})=\frac{\beta^{n\alpha}}{[\Gamma(\alpha)]^{n}}\exp\{(\alpha-1)P-\beta S\}$$ $$\big[L(\alpha,\beta|\underline{y}_0)\big]^{a_0}=\frac{\beta^{a_0n_0\alpha}}{[\Gamma(\alpha)]^{a_0n_0}}\exp\{a_0(\alpha-1)P_0-a_0\beta S_0\}$$</li></ol>
+<div class="kv"><div><small>Históricos</small><strong>$\overline{y}_0=5.0828$, $S_0=304.97$, $P_0=86.48$</strong></div><div><small>Actuales</small><strong>$\overline{y}=5.8946$, $S=88.42$, $P=24.53$</strong></div></div></div></div></section>
+
+<section class="sl" data-t="M3 · App 2"><div class="ey">Aplicación · Modelo 5 · Paso 3</div><h2>Construcción de $f(\alpha,\beta|\underline{y}_0,a_0)$ y factorización</h2>
+<div class="two top"><div class="card"><ol class="st">
+<li><strong>A priori inicial propia</strong> e independiente: $f_0(\alpha,\beta)=f_0(\alpha)f_0(\beta)$ con $\alpha\sim\mathcal{G}(c_1=1,d_1=0.01)$ y $\beta\sim\mathcal{G}(c_0=1,d_0=0.01)$ (exponenciales de media $100$).</li>
+<li><strong>A priori de potencia:</strong> $f(\alpha,\beta|\underline{y}_0,a_0)\propto[L(\alpha,\beta|\underline{y}_0)]^{a_0}f_0(\alpha,\beta)$, propia para todo $a_0\in[0,1]$.</li>
+<li><strong>Estadísticos combinados:</strong> $n^*=n+a_0n_0$, $S^*=S+a_0S_0$, $P^*=P+a_0P_0$: $$f(\alpha,\beta|\cdot)\propto\frac{\beta^{n^*\alpha+c_0-1}}{[\Gamma(\alpha)]^{n^*}}e^{(\alpha-1)P^*-(S^*+d_0)\beta}\,\alpha^{c_1-1}e^{-d_1\alpha}$$</li></ol></div>
+<div class="card"><ol class="st" start="4">
+<li><strong>Condicional de $\beta$:</strong> $$\beta|\alpha,\underline{y},\underline{y}_0,a_0\sim\mathcal{G}(n^*\alpha+c_0,\ S^*+d_0)$$</li>
+<li><strong>Integrando $\beta$</strong> se obtiene la marginal de $\alpha$ (1 dimensión): $$f(\alpha|\cdot)\propto\frac{\Gamma(n^*\alpha+c_0)\,\alpha^{c_1-1}e^{(\alpha-1)P^*-d_1\alpha}}{[\Gamma(\alpha)]^{n^*}(S^*+d_0)^{n^*\alpha+c_0}}$$</li>
+<li><strong>Cómputo:</strong> $k$ con <code>integrate()</code>, rechazo para $\alpha$ y composición para $\beta|\alpha$.</li></ol>
+<div class="res">Base $a_0=0.50$: $a_0n_0=30$ históricos efectivos, $n^*=45$, $k=0.6406$</div></div></div></section>
+
+<section class="sl" data-t="M3 · App 3"><div class="ey">Aplicación · Modelo 5 · Escenario base $a_0 = 0.50$</div><h2>Posteriores marginales e inferencia · Gráfico 1</h2><div class="two">
+<div class="card"><div class="tw"><table class="mtbl"><tr><th></th><th>Media (cuadrática)</th><th>Mediana (absoluta)</th><th>MAP (0–1)</th></tr>
+<tr><td>$\alpha$</td><td>3.2528</td><td>3.2100</td><td>3.1241</td></tr><tr><td>$\beta$</td><td>0.6109</td><td>0.6027</td><td>0.5856</td></tr></table></div>
+<div class="kv"><div><small>$\alpha$: IC central vs. HPD 95%</small><strong>$[2.1366,4.6121]$ vs. $[2.0635,4.5162]$</strong></div><div><small>$\beta$: IC central vs. HPD 95%</small><strong>$[0.3843,0.8954]$ vs. $[0.3688,0.8749]$</strong></div><div><small>Vida media $\mu=\alpha/\beta$</small><strong>$5.3661$, IC $[4.5428,6.3394]$</strong></div><div><small>Valores verdaderos</small><strong>$\alpha=3.5$, $\beta=0.65$, $\mu=5.3846$</strong></div></div>
+<p class="sd">Ligera asimetría positiva: MAP &lt; mediana &lt; media y el HPD es más estrecho que el intervalo central.</p></div>
+<div class="card"><div class="tg"><button class="on" id="tgA">$\alpha$ (forma)</button><button id="tgB">$\beta$ (tasa)</button></div><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>A priori de potencia ($a_0=0.5$)</span><span><i style="background:#e09f3e"></i>Evidencia actual ($a_0=0$)</span><span><i style="background:#f3dc8a"></i>Posterior ($a_0=0.5$)</span></div><div id="chM5"></div><div class="sd" id="ntM5"></div></div></div></section>
+
+<section class="sl" data-t="M3 · App 4"><div class="ey">Aplicación · Modelo 5 · Simulación y sensibilidad a $a_0$</div><h2>Muestreo de rechazo y sensibilidad · Gráfico 2</h2><div class="two">
+<div class="card"><div class="subh">Rechazo con bucle while ($m=5{,}000$; aceptación $58.22\%$ en $8{,}588$ propuestas)</div><div class="tw"><table class="mtbl"><tr><th>Cantidad</th><th>Exacta</th><th>Rechazo $\bar{h}$</th><th>$EE_{\bar{h}}$</th></tr>
+<tr><td>$\mathbb{E}[\alpha|\cdot]$</td><td>3.2528</td><td>3.2563</td><td>0.0091</td></tr><tr><td>$\text{Var}(\alpha|\cdot)$</td><td>0.4017</td><td>0.4138</td><td>–</td></tr><tr><td>$\Pr(\alpha>3|\cdot)$</td><td>0.6338</td><td>0.6340</td><td>0.0068</td></tr></table></div>
+<div class="subh">Sensibilidad frente a $a_0$</div><div class="tw"><table class="mtbl"><tr><th>$a_0$</th><th>$n^*$</th><th>$\mathbb{E}[\alpha]$</th><th>DE($\alpha$)</th><th>$\mathbb{E}[\beta]$</th><th>DE($\beta$)</th><th>DIC</th><th>MLC</th></tr>
+<tr><td>0.0</td><td>15</td><td>4.442</td><td>1.433</td><td>0.767</td><td>0.263</td><td>77.16</td><td>–</td></tr><tr><td>0.2</td><td>27</td><td>3.574</td><td>0.885</td><td>0.650</td><td>0.176</td><td>75.53</td><td>75.32</td></tr><tr><td>0.5</td><td>45</td><td>3.253</td><td>0.634</td><td>0.611</td><td>0.130</td><td>75.06</td><td>74.90</td></tr><tr><td>0.8</td><td>63</td><td>3.132</td><td>0.519</td><td>0.595</td><td>0.108</td><td>74.93</td><td>74.79</td></tr><tr><td>1.0</td><td>75</td><td>3.086</td><td>0.470</td><td>0.589</td><td>0.098</td><td>74.87</td><td>74.76</td></tr></table></div>
+<p class="sd">DIC y MLC favorecen $a_0=1$, pero con $n=15\ll n_0=60$ lo histórico sería el $80\%$; conviene $a_0\in[0.2,0.5]$.</p></div>
+<div class="card"><input type="range" id="rgM5" min="0" max="1" step="0.05" value="0.5"><div class="sd">Descuento $a_0$ = <span id="vM5">0.50</span> · posterior marginal de $\alpha$</div><div class="leg" id="lgM5s"></div><div id="snM5"></div><div class="sd" id="ntM5s"></div></div></div></section>
+
+<!-- ═════════════ MÉTODO 4 · CUANTILES ═════════════ -->
+<section class="sl" data-t="M4 · Fundamento" data-met="Método de Cuantiles"><div class="two">
+<div><div class="ey">Método 4 · Fundamento</div><h2>Método de Cuantiles (<em>Quantile Matching</em>)</h2>
+<p style="font-size:.86em">Calibra los hiperparámetros $\boldsymbol{\eta}$ de una familia elegida para que sus cuantiles coincidan con percentiles elicitados a expertos:</p>
+<div class="f">$$F(q_j|\boldsymbol{\eta})=p_j\iff Q(p_j|\boldsymbol{\eta})=q_j,\qquad j=1,\dots,k$$</div>
+<ul class="st"><li><strong>Bisección:</strong> primero la mediana $q_{0.50}$; luego $q_{0.25}$ y $q_{0.75}$ dentro de cada mitad.</li>
+<li><strong>$k=d$ (exacto):</strong> en $\mathcal{N}(\mu_0,\tau_0^2)$, $\tau_0=\frac{q_2-q_1}{z_{p_2}-z_{p_1}}$, $\mu_0=q_1-\tau_0z_{p_1}$.</li>
+<li><strong>$k&gt;d$ (mínimos cuadrados):</strong> $\hat{\boldsymbol{\eta}}=\arg\min_{\boldsymbol{\eta}}\sum_{j=1}^{k}[Q(p_j|\boldsymbol{\eta})-q_j]^2$.</li></ul>
+<span class="chip">Elicitación de expertos</span><span class="chip">Calibra hiperparámetros</span><span class="chip">Informativa / subjetiva</span></div>
+<div class="card"><div class="subh">Caso $k=d=2$: Normal desde $q_{0.25}$ y $q_{0.75}$</div><input type="range" id="rgQ1" min="-2" max="1.9" step="0.1" value="-0.5"><div class="sd">$q_{0.25}$ = <span id="vQ1">-0.5</span></div><input type="range" id="rgQ2" min="-1.9" max="3" step="0.1" value="1.0"><div class="sd">$q_{0.75}$ = <span id="vQ2">1.0</span></div><div id="chQM"></div><div class="sd" id="ntQM"></div></div>
+</div></section>
+
+<section class="sl" data-t="M4 · Propiedades"><div class="ey">Método 4 · Método de Cuantiles</div><h2>Ventajas, limitaciones y escenarios</h2>
+<div class="two top"><div class="card"><h3>Ventajas</h3><ul class="pc pro">
+<li>Medianas y cuartiles son más intuitivos para expertos que la varianza</li>
+<li>Siempre propia con una familia integrable y $\boldsymbol{\eta}$ válido</li>
+<li>Invariante ante transformaciones monótonas; hereda la conjugación de la familia</li></ul></div>
+<div class="card"><h3>Limitaciones</h3><ul class="pc con">
+<li>Exceso de confianza del experto: intervalos y colas demasiado estrechos</li>
+<li>Depende de la familia paramétrica elegida de antemano</li>
+<li>Con $k&gt;d$ el ajuste depende de la métrica (escala cuantil o de probabilidad)</li></ul></div></div>
+<div class="subh" style="margin-top:1.4vh">Escenarios idóneos</div><div class="grid g3">
+<div class="card"><p>Ensayos clínicos sin series históricas homogéneas.</p></div>
+<div class="card"><p>Parámetros positivos y asimétricos: tasas de falla, supervivencia.</p></div>
+<div class="card"><p>Validación visual inmediata con el experto antes de recoger datos.</p></div></div></section>
+
+<section class="sl" data-t="M4 · App 1"><div class="ey">Aplicación · Modelo 3 · Exponencial</div><h2>Enunciado del ejercicio · $f(y|\theta)=\theta\exp\{-\theta y\}$</h2>
+<div class="two top w55"><div class="card"><h3>Enunciado</h3><div class="enun">
+<p>Se plantea un problema de ingeniería de confiabilidad en centros de cómputo inspirado en la elicitación por bisección de <strong>Garthwaite et al. (2005)</strong> y en el ajuste por mínimos cuadrados cuantílicos de <strong>Azzolina et al. (2021)</strong>. El equipo de infraestructura desea modelar el tiempo aleatorio entre fallas críticas consecutivas de un conjunto de servidores, $Y_i$ (en bloques de $100$ horas de operación continua), bajo un modelo Exponencial $\mathcal{E}(\theta)$, donde $\theta>0$ es la <strong>tasa de fallas</strong> por cada $100$ horas.</p>
+<p>Antes de recolectar los registros, un ingeniero especialista expresa su incertidumbre sobre $\theta$ mediante tres cuartiles elicitados por bisección: $$Q_1=Q(0.25)=0.50,\quad Q_2=Q(0.50)=1.00,\quad Q_3=Q(0.75)=1.80$$ Se adopta la familia conjugada $\theta\sim\mathcal{G}(\alpha_0,\beta_0)$ ($d=2$).</p>
+<p>Se simulan datos $y_i|\theta_{\text{verdadero}}\sim\mathcal{E}(2.0)$ (<code>set.seed(2026)</code>): muestra piloto $n=10$ frente a muestra extendida $n=100$.</p></div></div>
+<div class="card"><h3>Pasos 1 y 2</h3><ol class="st">
+<li><strong>Distribución fundamental:</strong> $$Y_i|\theta\sim\mathcal{E}(\theta),\quad f(y|\theta)=\theta\exp\{-\theta y\}I_{(0,\infty)}(y)$$</li>
+<li><strong>Verosimilitud</strong> ($S=\sum y_i$): $$L(\theta|\underline{y})=\prod_{i=1}^{n}\theta\exp\{-\theta y_i\}=\theta^n\exp\left\{-\theta\sum_{i=1}^{n}y_i\right\}$$</li></ol>
+<div class="kv"><div><small>Muestra pequeña</small><strong>$n=10$: $S=6.9116$, $\hat{\theta}_{\text{EMV}}=1.4468$</strong></div><div><small>Muestra grande</small><strong>$n=100$: $S=56.4923$, $\hat{\theta}_{\text{EMV}}=1.7702$</strong></div></div></div></div></section>
+
+<section class="sl" data-t="M4 · App 2"><div class="ey">Aplicación · Modelo 3 · Paso 3</div><h2>Deducción numérica de $f(\theta)$ por cuantiles</h2>
+<div class="two top"><div class="card"><ol class="st">
+<li><strong>Sistema sobredeterminado:</strong> $k=3$ cuartiles frente a $d=2$ hiperparámetros $(\alpha_0,\beta_0)$.</li>
+<li><strong>Mínimos cuadrados sobre los cuantiles:</strong> $$(\hat{\alpha}_0,\hat{\beta}_0)=\arg\min_{\alpha_0>0,\,\beta_0>0}\sum_{j=1}^{3}\left[F_{\mathcal{G}}^{-1}(p_j|\alpha_0,\beta_0)-Q_j\right]^2$$ con $p=(0.25,\ 0.50,\ 0.75)$.</li>
+<li><strong>En R:</strong> <code>optim()</code> (BFGS) sobre $(\log\alpha_0,\log\beta_0)$ para garantizar positividad, evaluando <code>qgamma()</code>.</li></ol></div>
+<div class="card"><ol class="st" start="4">
+<li><strong>Solución:</strong> $\alpha_0=1.3685$, $\beta_0=1.0468$, $\text{SSE}=7.064\times10^{-5}$.</li>
+<li><strong>Diagnóstico:</strong> cuartiles ajustados $(0.4948,\ 1.0063,\ 1.7979)$ frente a los elicitados $(0.50,\ 1.00,\ 1.80)$.</li></ol>
+<div class="res">$$\theta\sim\mathcal{G}(\alpha_0=1.3685,\ \beta_0=1.0468)$$ $$f(\theta)=\frac{1.0468^{1.3685}}{\Gamma(1.3685)}\theta^{1.3685-1}\exp\{-1.0468\,\theta\}I_{(0,\infty)}(\theta)$$</div>
+<p class="sd">$\mathbb{E}[\theta]=1.3073$, $\text{DE}(\theta)=1.1175$, intervalo previo al $95\%$: $[0.077,\ 4.2279]$.</p></div></div></section>
+
+<section class="sl" data-t="M4 · App 3"><div class="ey">Aplicación · Modelo 3 · Muestra pequeña ($n = 10$)</div><h2>Posterior e inferencia en R · Gráfico 1</h2><div class="two">
+<div class="card"><h3>Posterior conjugada Gamma–Exponencial</h3><p>$$f(\theta|\underline{y})\propto\theta^{\alpha_0+n-1}\exp\left\{-\left(\beta_0+\sum y_i\right)\theta\right\}$$ $$\theta|\underline{y}\sim\mathcal{G}(\alpha_n=11.3685,\ \beta_n=7.9584)$$
+<code>integrate()</code>: $k=2.0051\times10^{3}$. Peso previo $\beta_0/\beta_n=13.2\%$.</p>
+<div class="kv"><div><small>Pérdida cuadrática (media)</small><strong>$1.4285$</strong></div><div><small>Pérdida absoluta (mediana)</small><strong>$1.3868$</strong></div><div><small>Pérdida 0–1 (MAP)</small><strong>$1.3028$</strong></div><div><small>IC central vs. HPD 95%</small><strong>$[0.7226,2.3708]$ vs. $[0.6579,2.2734]$</strong></div></div>
+<p class="sd">Asimetría positiva: MAP &lt; mediana &lt; media; el HPD es más estrecho ($1.6154$ vs. $1.6482$).</p></div>
+<div class="card"><input type="range" id="rgM3" min="0" max="1" step="1" value="0"><div class="sd">Gráfico 1 · Actualización: <span id="vM3">n = 10</span></div><div class="leg" id="lgM3"></div><div id="chM3"></div><div class="sd" id="ntM3"></div></div></div></section>
+
+<section class="sl" data-t="M4 · App 4"><div class="ey">Aplicación · Modelo 3 · Simulación y sensibilidad</div><h2>Monte Carlo ($m=5{,}000$) y contraste de $n$ · Gráfico 2</h2><div class="two">
+<div class="card"><div class="subh">Verificación Monte Carlo ($n=10$, set.seed(500))</div><div class="tw"><table class="mtbl"><tr><th>Cantidad</th><th>Exacto</th><th>MC $\bar{h}$</th><th>$EE_{\bar{h}}$</th></tr>
+<tr><td>$\mathbb{E}[\theta|\underline{y}]$</td><td>1.4285</td><td>1.4282</td><td>0.0060</td></tr><tr><td>$\text{Var}(\theta|\underline{y})$</td><td>0.1795</td><td>0.1778</td><td>–</td></tr><tr><td>$\mathbb{E}[\log\theta|\underline{y}]$</td><td>0.3120</td><td>0.3121</td><td>0.0043</td></tr><tr><td>$\Pr(\theta>2|\underline{y})$</td><td>0.0971</td><td>0.0990</td><td>0.0042</td></tr></table></div>
+<div class="subh">Sensibilidad ($n=10$ vs. $n=100$)</div><div class="tw"><table class="mtbl"><tr><th>Escenario</th><th>Peso previo</th><th>Media</th><th>DE</th><th>IC 95% (amp.)</th></tr>
+<tr><td>A priori $\mathcal{G}(1.37,1.05)$</td><td>100%</td><td>1.3073</td><td>1.1175</td><td>[0.077, 4.228] (4.151)</td></tr><tr><td>Posterior $n=10$</td><td>13.2%</td><td>1.4285</td><td>0.4237</td><td>[0.723, 2.371] (1.648)</td></tr><tr><td>Posterior $n=100$</td><td>1.8%</td><td>1.7617</td><td>0.1750</td><td>[1.436, 2.121] (0.685)</td></tr></table></div></div>
+<div class="card"><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>A priori $\mathcal{G}(1.37,1.05)$</span><span><i style="background:#e09f3e"></i>Posterior $n=10$</span><span><i style="background:#f3dc8a"></i>Posterior $n=100$</span></div><div id="snM3"></div>
+<p class="sd">La mediana elicitada ($1.00$) subestima la tasa real ($2.00$): con $n=10$ la posterior retiene ese desplazamiento; con $n=100$ el peso previo cae a <span>1.8%</span> y la media sube a $1.7617$.</p></div></div></section>
+
+<!-- ═════════════ MÉTODO 5 · MOMENTOS ═════════════ -->
+<section class="sl" data-t="M5 · Fundamento" data-met="Emparejamiento de Momentos"><div class="two">
+<div><div class="ey">Método 5 · Fundamento</div><h2>Emparejamiento de Momentos (<em>Moment Matching</em>)</h2>
+<p style="font-size:.86em">Iguala los momentos de una familia elegida (habitualmente conjugada) con valores objetivo de expertos o de estudios previos:</p>
+<div class="f">$$\mathbb{E}[\theta]=\mu_0,\qquad \text{Var}(\theta)=\tau_0^2$$</div>
+<ul class="st"><li><strong>Beta</strong> $\mathcal{BE}(\alpha,\beta)$: $\alpha+\beta=\frac{\mu_0(1-\mu_0)}{\tau_0^2}-1$, $\alpha=\mu_0(\alpha+\beta)$, $\beta=(1-\mu_0)(\alpha+\beta)$.</li>
+<li><strong>Factibilidad:</strong> $0<\tau_0^2<\mu_0(1-\mu_0)$ para que $\alpha,\beta>0$.</li>
+<li><strong>Gamma</strong> $\mathcal{G}(\alpha,\beta)$: $\alpha=\mu_0^2/\tau_0^2$, $\beta=\mu_0/\tau_0^2$; <strong>Normal</strong>: $\mathcal{N}(\mu_0,\tau_0^2)$ directa.</li></ul>
+<span class="chip">Expertos / resúmenes históricos</span><span class="chip">Calibra hiperparámetros</span><span class="chip">Informativa</span></div>
+<div class="card"><input type="range" id="rgMM1" min="0.1" max="0.9" step="0.01" value="0.14"><div class="sd">Media previa $\mu_0$ = <span id="vMM1">0.14</span></div><input type="range" id="rgMM2" min="0.04" max="0.32" step="0.01" value="0.10"><div class="sd">Desviación previa $\tau_0$ = <span id="vMM2">0.10</span></div><div id="chMM"></div><div class="sd" id="ntMM"></div></div>
+</div></section>
+
+<section class="sl" data-t="M5 · Propiedades"><div class="ey">Método 5 · Emparejamiento de Momentos</div><h2>Ventajas, limitaciones y escenarios</h2>
+<div class="two top"><div class="card"><h3>Ventajas</h3><ul class="pc pro">
+<li>Solo exige dos resúmenes intuitivos, $\mu_0$ y $\tau_0^2$</li>
+<li>Propia (y posterior propia) si los momentos cumplen la factibilidad</li>
+<li>Máxima tratabilidad: fórmulas cerradas en $\mathcal{BE}$, $\mathcal{G}$, $\mathcal{N}$</li></ul></div>
+<div class="card"><h3>Limitaciones</h3><ul class="pc con">
+<li>No invariante bajo $w=h(\theta)$ no lineal (desigualdad de Jensen)</li>
+<li>Insensible a asimetría fina, multimodalidad y colas; $\tau_0^2$ pequeño domina con $n$ chico</li>
+<li>Ignora la incertidumbre de $\mu_0$ y $\tau_0^2$; fuera de factibilidad da parámetros inválidos</li></ul></div></div>
+<div class="subh" style="margin-top:1.4vh">Escenarios idóneos</div><div class="grid g3">
+<div class="card"><p>Expertos que expresan tendencia ($\mu_0$) y dispersión ($\tau_0$) aproximadas.</p></div>
+<div class="card"><p>Resumen rápido de estudios históricos homogéneos.</p></div>
+<div class="card"><p>Modelos conjugados estándar con posterior cerrada y transparente.</p></div></div></section>
+
+<section class="sl" data-t="M5 · App 1"><div class="ey">Aplicación · Modelo 1 · Bernoulli</div><h2>Enunciado del ejercicio · $y|\theta\sim\mathcal{B}(\theta)$</h2>
+<div class="two top w55"><div class="card"><h3>Enunciado</h3><div class="enun">
+<p>Como caso aplicado se retoma el estudio de toxicología clínica presentado en <strong>Gelman et al. (2014, Cap. 5.1, Tabla 5.1, pp. 102–103)</strong> sobre la probabilidad $\theta\in(0,1)$ de que ratas hembra de laboratorio de la cepa F344 en grupo control desarrollen tumores endometriales.</p>
+<p>En los $70$ experimentos históricos de control recopilados en dicha tabla, la proporción empírica de tumores presenta una media $\mu_0=0.136$ y una desviación estándar $\tau_0=0.103$ ($\tau_0^2=0.010609$).</p>
+<p>En el experimento actual de interés se observa una muestra de tamaño $n=14$ ratas, de las cuales $\sum_{i=1}^{14}y_i=4$ desarrollaron tumor.</p>
+<p>Sensibilidad: muestra simulada de $n=200$ bajo $\theta_{\text{verdadero}}=0.28$.</p></div></div>
+<div class="card"><h3>Pasos 1 y 2</h3><ol class="st">
+<li><strong>Distribución fundamental</strong> ($y_i=1$: tumor): $$y_i|\theta\sim\mathcal{B}(\theta),\quad f(y|\theta)=\theta^y(1-\theta)^{1-y}I_{\{0,1\}}(y)$$</li>
+<li><strong>Verosimilitud</strong> ($n=14$, $\sum y_i=4$): $$L(\theta|\underline{y})=\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}=\theta^{4}(1-\theta)^{10}$$</li></ol>
+<div class="kv"><div><small>Experimento actual</small><strong>$\overline{y}=0.2857$</strong></div><div><small>Muestra simulada</small><strong>$n=200$: $\sum y_i=56$</strong></div></div></div></div></section>
+
+<section class="sl" data-t="M5 · App 2"><div class="ey">Aplicación · Modelo 1 · Paso 3</div><h2>Deducción de $f(\theta)$ por emparejamiento de momentos</h2>
+<div class="two top"><div class="card"><ol class="st">
+<li><strong>Familia conjugada</strong> en $\Theta=(0,1)$: $\theta\sim\mathcal{BE}(\alpha,\beta)$ con $\mathbb{E}[\theta]=\frac{\alpha}{\alpha+\beta}$ y $\text{Var}(\theta)=\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$.</li>
+<li><strong>Factibilidad:</strong> $\tau_0^2=0.010609<\mu_0(1-\mu_0)=0.1175$ ✓</li>
+<li><strong>Igualar momentos:</strong> $$\alpha+\beta=\frac{0.136(1-0.136)}{0.103^2}-1\approx10.075$$ $$\alpha=0.136\times10.075\approx1.37,\qquad \beta=0.864\times10.075\approx8.70$$</li></ol></div>
+<div class="card"><ol class="st" start="4">
+<li><strong>Calibración adoptada:</strong> Gelman et al. (2014, p. 103) redondea a $\alpha+\beta=10$ ensayos previos; la diferencia es despreciable (media $0.140$ vs. $0.136$, DE $0.105$ vs. $0.103$) y conserva la comparabilidad con la fuente.</li></ol>
+<div class="res">$$\theta\sim\mathcal{BE}(\alpha=1.4,\ \beta=8.6)$$ $$f(\theta)=\frac{\Gamma(10)}{\Gamma(1.4)\,\Gamma(8.6)}\theta^{0.4}(1-\theta)^{7.6}I_{(0,1)}(\theta)$$</div>
+<p class="sd">Equivale a $10$ observaciones previas: con $n=14$ el peso previo es $10/24=41.7\%$.</p></div></div></section>
+
+<section class="sl" data-t="M5 · App 3"><div class="ey">Aplicación · Modelo 1 · Muestra pequeña ($n = 14$)</div><h2>Posterior e inferencia en R · Gráfico 1</h2><div class="two">
+<div class="card"><h3>Posterior conjugada Beta–Bernoulli</h3><p>$$\theta|\underline{y}\sim\mathcal{BE}(\alpha_n=5.4,\ \beta_n=18.6)$$ Peso previo $(\alpha+\beta)/(\alpha+\beta+n)=41.7\%$. <code>integrate()</code>: $k=289{,}619.9$.</p>
+<div class="kv"><div><small>Pérdida cuadrática (media)</small><strong>$0.2250$</strong></div><div><small>Pérdida absoluta (mediana)</small><strong>$0.2173$</strong></div><div><small>Pérdida 0–1 (MAP)</small><strong>$0.2000$</strong></div><div><small>IC central vs. HPD 95%</small><strong>$[0.0854,0.4078]$ vs. $[0.0733,0.3898]$</strong></div></div>
+<p class="sd">Asimetría positiva: los estimadores difieren y el HPD es más estrecho ($0.3165$ vs. $0.3224$).</p></div>
+<div class="card"><input type="range" id="rgM1" min="0" max="4" step="1" value="0"><div class="sd">Gráfico 1 · Actualización: <span id="vM1">n = 14</span></div><div class="leg" id="lgM1"></div><div id="chM1"></div><div class="sd" id="ntM1"></div></div></div></section>
+
+<section class="sl" data-t="M5 · App 4"><div class="ey">Aplicación · Modelo 1 · Simulación y sensibilidad</div><h2>Monte Carlo ($m=5{,}000$) y contraste de $n$ · Gráfico 2</h2><div class="two">
+<div class="card"><div class="subh">Verificación Monte Carlo ($n=14$, set.seed(500))</div><div class="tw"><table class="mtbl"><tr><th>Cantidad</th><th>Exacto</th><th>MC $\bar{h}$</th><th>$EE_{\bar{h}}$</th></tr>
+<tr><td>$\mathbb{E}[\theta|\underline{y}]$</td><td>0.2250</td><td>0.2248</td><td>0.0012</td></tr><tr><td>$\text{Var}(\theta|\underline{y})$</td><td>0.0070</td><td>0.0071</td><td>–</td></tr><tr><td>$\mathbb{E}[\log\theta|\underline{y}]$</td><td>-1.5661</td><td>-1.5689</td><td>0.0057</td></tr><tr><td>$\Pr(\theta<0.25|\underline{y})$</td><td>0.6454</td><td>0.6500</td><td>0.0067</td></tr></table></div>
+<div class="subh">Sensibilidad ($n=14$ vs. $n=200$)</div><div class="tw"><table class="mtbl"><tr><th>Escenario</th><th>Peso previo</th><th>Media</th><th>DE</th><th>IC 95% (amp.)</th></tr>
+<tr><td>A priori $\mathcal{BE}(1.4,8.6)$</td><td>100%</td><td>0.1400</td><td>0.1046</td><td>[0.010, 0.400] (0.390)</td></tr><tr><td>Posterior $n=14$</td><td>41.7%</td><td>0.2250</td><td>0.0835</td><td>[0.085, 0.408] (0.322)</td></tr><tr><td>Posterior $n=200$</td><td>4.8%</td><td>0.2733</td><td>0.0307</td><td>[0.215, 0.335] (0.120)</td></tr></table></div></div>
+<div class="card"><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>A priori $\mathcal{BE}(1.4,8.6)$</span><span><i style="background:#e09f3e"></i>Posterior $n=14$</span><span><i style="background:#f3dc8a"></i>Posterior $n=200$</span></div><div id="snM1"></div>
+<p class="sd">Con $n=200$ ($\sum y_i=56$) el peso previo cae de <span>41.7%</span> a <span>4.8%</span> y la media converge a $\theta_{\text{verdadero}}=0.28$.</p></div></div></section>
+
+<!-- ═════════════ CIERRE ═════════════ -->
+<section class="sl" data-t="Comparación" data-idx="Comparación"><div class="ey">Contraste teórico</div><h2>Los cinco métodos frente a frente</h2>
+<div class="tw"><table class="cmp"><tr><th></th><th>MEP</th><th>Referencia</th><th>Potencia</th><th>Cuantiles</th><th>Momentos</th></tr>
+<tr><td>Naturaleza</td><td><strong>Deduce</strong> la forma exponencial (variacional)</td><td><strong>Deduce</strong> $f_R$ vía información KL</td><td><strong>Construye</strong> vía $f_0L(\theta|\underline{y}_0)^{a_0}$</td><td><strong>Calibra</strong> una familia elegida</td><td><strong>Calibra</strong> una familia elegida</td></tr>
+<tr><td>Info. externa</td><td>Soporte y cotas o momentos</td><td>Mínima: modelo y orden</td><td>Alta: $\underline{y}_0$ compatible y $a_0$</td><td>Alta: expertos, $k\ge d$</td><td>Moderada: $\mu_0$ y $\tau_0^2$</td></tr>
+<tr><td>Propiedad</td><td>Propia si la normalización es finita</td><td>Generalmente impropia</td><td>Propia si $f_0$ y el núcleo integran</td><td>Siempre propia</td><td>Propia si hay factibilidad</td></tr>
+<tr><td>Invarianza</td><td>No invariante</td><td>Sí, por bloques</td><td>Heredada de $f_0$</td><td>Sí, monótonas</td><td>No (no lineales)</td></tr>
+<tr><td>Robustez / colas</td><td>Colas exponenciales ligeras</td><td>Evita paradojas marginales</td><td>Sensible al conflicto; $a_0&lt;1$ modera</td><td>Exceso de confianza del experto</td><td>Colas fijas de la familia</td></tr>
+<tr><td>Tratabilidad</td><td>Cerrada en familia exponencial</td><td>Cerrada en casos simples</td><td>Cerrada si conjugada y $a_0$ fijo</td><td>Conjugación heredada</td><td>Máxima simplicidad</td></tr></table></div>
+<p class="sd" style="margin-top:1.4vh">Ningún método domina en todas las propiedades: los que deducen la forma ganan rigor u objetividad; los que calibran ganan conjugación e implementación inmediata.</p></section>
+
+<section class="sl" data-t="Conclusión" data-idx="Conclusión"><div class="ey">Conclusiones</div><h2>¿Qué método elegir?</h2>
+<div class="grid">
+<div class="card"><b class="n">I</b><h3>Sin información confiable</h3><p><strong style="color:var(--gold2);font-weight:400">Referencia</strong>, sobre todo con parámetros de ruido.</p></div>
+<div class="card"><b class="n">II</b><h3>Solo cotas o momentos</h3><p><strong style="color:var(--gold2);font-weight:400">MEP</strong>, sin postular una familia paramétrica.</p></div>
+<div class="card"><b class="n">III</b><h3>Datos históricos</h3><p><strong style="color:var(--gold2);font-weight:400">Potencia</strong>, regulando $a_0$ con DIC/MLC y sensibilidad.</p></div>
+<div class="card"><b class="n">IV</b><h3>Expertos</h3><p><strong style="color:var(--gold2);font-weight:400">Cuantiles</strong> antes que Momentos; Momentos para conjugadas rápidas con $\mu_0,\tau_0$ fiables.</p></div>
+</div>
+<div class="two top" style="margin-top:1.6vh"><div class="card"><p><strong style="color:var(--gold2);font-weight:400">No existe un método universalmente óptimo:</strong> la elección depende del tipo de información previa, de los parámetros de ruido y de las propiedades exigidas.</p></div>
+<div class="card"><p><strong style="color:var(--gold2);font-weight:400">El análisis de sensibilidad es imprescindible:</strong> con $n\approx10$–$15$ la a priori pesó entre $13\%$ y $42\%$ (hasta $80\%$ en Potencia sin descuento).</p></div></div></section>
+
+<section class="sl" data-t="Bibliografía" data-idx="Bibliografía"><div class="ey">Fuentes y referencias</div><h2>Bibliografía</h2><ul class="pc bib">
+<li>Azzolina, D., Berchialla, P., Gregori, D., &amp; Baldi, I. (2021). Prior elicitation for use in clinical trial design and analysis: A literature review. <i>International Journal of Environmental Research and Public Health</i>, 18(4), 1833.</li>
+<li>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization</i>. Cambridge University Press.</li>
+<li>Dudík, M., Phillips, S. J., &amp; Schapire, R. E. (2007). Maximum entropy density estimation with generalized regularization and an application to species distribution modeling. <i>Journal of Machine Learning Research</i>, 8, 1217–1260.</li>
+<li>Garthwaite, P. H., Kadane, J. B., &amp; O'Hagan, A. (2005). Statistical methods for eliciting probability distributions. <i>Journal of the American Statistical Association</i>, 100(470), 680–701.</li>
+<li>Gelfand, I. M., &amp; Fomin, S. V. (1963). <i>Calculus of variations</i> (R. A. Silverman, Trad.). Prentice-Hall.</li>
+<li>Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., &amp; Rubin, D. B. (2014). <i>Bayesian data analysis</i> (3rd ed.). Chapman &amp; Hall/CRC.</li>
+<li>Ibrahim, J. G., Chen, M.-H., Gwon, Y., &amp; Chen, F. (2015). The power prior: Theory and applications. <i>Statistics in Medicine</i>, 34(28), 3724–3749.</li>
+<li>Kass, R. E., &amp; Wasserman, L. (1996). The selection of prior distributions by formal rules. <i>Journal of the American Statistical Association</i>, 91(435), 1343–1370.</li>
+<li>Kazama, J., &amp; Tsujii, J. (2003). Evaluation and extension of maximum entropy models with inequality constraints. En <i>Proceedings of EMNLP 2003</i>.</li>
+<li>López de Castilla Vásquez, C. (2026). <i>Apuntes de clase de Estadística Bayesiana</i> [Material de curso]. UNALM.</li>
+<li>Muñoz-Cobo, J. L., Mendizábal, R., Miquel, A., Berna, C., &amp; Escrivá, A. (2017). Use of the principles of maximum entropy and maximum relative entropy for the determination of uncertain parameter distributions in engineering applications. <i>Entropy</i>, 19(9), 486.</li>
+<li>Robert, C. P. (2007). <i>The Bayesian choice: From decision-theoretic foundations to computational implementation</i> (2nd ed.). Springer.</li>
+</ul></section>
+
+</div>
+<button id="ib" title="Índice" aria-label="Índice">◈</button>
+<div id="nav"><span id="ct"></span><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Siguiente">→</button></div>
+<div id="ov"><div class="ey" style="text-align:center;margin-bottom:2vh">Índice</div><div class="idx" id="idxOv"></div></div>
 <script>
+/* ── Densidades ─────────────────────────────────────────────── */
 const lg=x=>{let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of [76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5])s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)};
 const gam=(k,r)=>x=>x<=0?0:Math.exp(k*Math.log(r)+(k-1)*Math.log(x)-r*x-lg(k));
 const bet=(a,b)=>x=>x<=0||x>=1?0:Math.exp(lg(a+b)-lg(a)-lg(b)+(a-1)*Math.log(x)+(b-1)*Math.log(1-x));
-const normpdf=(m,s)=>x=>Math.exp(-Math.pow((x-m)/s,2)/2)/(s*2.50662827);
-const lgn=(m,s)=>x=>x<=0?0:Math.exp(-Math.pow(Math.log(x/m),2)/(2*s*s))/(x*s*2.5066);
-function plot(fn,x0,x1,cap){let p=[],mx=0;for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200,y=fn(x);p.push([x,y]);mx=Math.max(mx,y)}mx=Math.min(mx,cap||99)*1.1;
-const d=p.map(([x,y],i)=>`${i?'L':'M'}${(40+(x-x0)/(x1-x0)*540).toFixed(1)},${(250-Math.min(y,mx)/mx*220).toFixed(1)}`).join('');
-return `<svg viewBox="0 0 600 280"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".45"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><path d="${d}L580,250L40,250Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#f3dc8a" stroke-width="2.5"/><path d="M40,250H580" stroke="#8d8672"/><text x="40" y="272" fill="#8d8672" font-size="13">${x0}</text><text x="580" y="272" fill="#8d8672" font-size="13" text-anchor="end">${x1}</text><text x="310" y="272" fill="#8d8672" font-size="13" text-anchor="middle">θ</text></svg>`}
-function plotMulti(curves,x0,x1,refX,refLbl,idG){
-  const N=220,vals=curves.map(c=>{const arr=[];for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;arr.push([x,c.fn(x)])}return arr});
-  const mx=Math.max(...vals.flatMap(a=>a.map(p=>p[1])),1e-9)*1.12;
-  const px=x=>40+(x-x0)/(x1-x0)*540,py=y=>250-Math.min(y,mx)/mx*220;
-  const paths=vals.map((a,idx)=>{
-    const c=curves[idx],d=a.map(([x,y],i)=>`${i?'L':'M'}${px(x).toFixed(1)},${py(y).toFixed(1)}`).join('');
-    return (c.fill?`<path d="${d}L580,250L40,250Z" fill="url(#${idG})"/>`:'')+
-      `<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.2}"${c.dash?` stroke-dasharray="${c.dash}"`:''}/>`;
-  }).join('');
-  const rx=px(refX).toFixed(1);
-  return `<svg viewBox="0 0 600 280"><defs><linearGradient id="${idG}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".40"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs>${paths}<line x1="${rx}" y1="22" x2="${rx}" y2="250" stroke="#8d8672" stroke-width="1.2" stroke-dasharray="4 4"/><text x="${rx}" y="16" fill="#ece6d6" font-size="11" text-anchor="middle">${refLbl}</text><path d="M40,250H580" stroke="#8d8672"/><text x="40" y="272" fill="#8d8672" font-size="13">${x0}</text><text x="580" y="272" fill="#8d8672" font-size="13" text-anchor="end">${x1}</text><text x="310" y="272" fill="#8d8672" font-size="13" text-anchor="middle">θ</text></svg>`;
+const normpdf=(m,s)=>x=>Math.exp(-Math.pow((x-m)/s,2)/2)/(s*2.5066282746);
+const tpdf=(nu,m,s)=>x=>Math.exp(lg((nu+1)/2)-lg(nu/2)-.5*Math.log(nu*Math.PI)-Math.log(s)-(nu+1)/2*Math.log(1+Math.pow((x-m)/s,2)/nu));
+const $=id=>document.getElementById(id);
+const C={pr:'#8d8672',lk:'#e09f3e',po:'#f3dc8a'};
+let gid=0;
+function plotMulti(curves,x0,x1,refX,refLbl,xl){
+  const id='g'+(gid++),N=240,vals=curves.map(c=>{const a=[];for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;let y=c.fn(x);if(!isFinite(y))y=0;a.push([x,y])}return a});
+  const mx=Math.max(...vals.flatMap(a=>a.map(p=>p[1])),1e-9)*1.12,px=x=>40+(x-x0)/(x1-x0)*540,py=y=>250-Math.min(y,mx)/mx*220;
+  const paths=vals.map((a,k)=>{const c=curves[k],d=a.map(([x,y],i)=>`${i?'L':'M'}${px(x).toFixed(1)},${py(y).toFixed(1)}`).join('');return (c.fill?`<path d="${d}L580,250L40,250Z" fill="url(#${id})"/>`:'')+`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.2}"${c.dash?` stroke-dasharray="${c.dash}"`:''}${c.op?` stroke-opacity="${c.op}"`:''}/>`}).join('');
+  const ref=refX==null?'':`<line x1="${px(refX).toFixed(1)}" y1="22" x2="${px(refX).toFixed(1)}" y2="250" stroke="#8d8672" stroke-width="1.2" stroke-dasharray="4 4"/><text x="${px(refX).toFixed(1)}" y="16" fill="#ece6d6" font-size="12" text-anchor="middle">${refLbl}</text>`;
+  const fmt=v=>+v.toFixed(3);
+  return `<svg viewBox="0 0 600 282" role="img"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".4"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs>${paths}${ref}<path d="M40,250H580" stroke="#8d8672"/><text x="40" y="270" fill="#8d8672" font-size="13">${fmt(x0)}</text><text x="580" y="270" fill="#8d8672" font-size="13" text-anchor="end">${fmt(x1)}</text><text x="310" y="270" fill="#8d8672" font-size="13" text-anchor="middle">${xl||'θ'}</text></svg>`;
 }
-function plotKKT(u){
+const legend=(id,items)=>{$(id).innerHTML=items.map(l=>`<span><i style="${l[2]?'border-top:2px dashed '+l[0]:'background:'+l[0]}"></i>${l[1]}</span>`).join('')};
+
+/* ── MEP · Ejemplo KKT discreto ─────────────────────────────── */
+function drawKKT(){const u=+$('rgKKT').value;$('vKKT').textContent=u.toFixed(2);
   let p=[1/3,1/3,1/3],lam=0,act=false;
-  if(u<2){
-    act=true;
-    const A=3-u,B=2-u,C=1-u,z=(-B+Math.sqrt(B*B-4*A*C))/(2*A),den=1+z+z*z;
-    p=[1/den,z/den,z*z/den];lam=-Math.log(z);
-  }
+  if(u<2){act=true;const A=3-u,B=2-u,Cc=1-u,z=(-B+Math.sqrt(B*B-4*A*Cc))/(2*A),den=1+z+z*z;p=[1/den,z/den,z*z/den];lam=-Math.log(z)}
   const ex=p[0]+2*p[1]+3*p[2],xs=[115,270,425];
   const bars=p.map((v,k)=>{const h=v*210,y=245-h;return `<rect x="${xs[k]}" y="${y.toFixed(1)}" width="60" height="${h.toFixed(1)}" fill="${act?'#d4af37':'#8d8672'}" fill-opacity=".65" stroke="#f3dc8a" stroke-width="1.4"/><text x="${xs[k]+30}" y="${(y-7).toFixed(1)}" fill="#f3dc8a" font-size="13" text-anchor="middle">${v.toFixed(3)}</text><text x="${xs[k]+30}" y="268" fill="#8d8672" font-size="13" text-anchor="middle">θ = ${k+1}</text>`}).join('');
-  const svg=`<svg viewBox="0 0 600 280"><path d="M60,245H540" stroke="#8d8672"/><text x="300" y="22" fill="${act?'#f3dc8a':'#8d8672'}" font-size="13" text-anchor="middle">${act?'RESTRICCIÓN ACTIVA (en el borde)':'RESTRICCIÓN INACTIVA (Uniforme)'}</text>${bars}</svg>`;
-  const note=act?`En el borde: 𝔼[θ] = <span>${ex.toFixed(2)}</span> = u · λ₁⁺ = <span>${lam.toFixed(4)}</span> &gt; 0`:`Cota holgada: 𝔼[θ] = <span>2.00</span> &lt; ${u.toFixed(2)} · λ₁⁺ = <span>0</span> → Uniforme f(θ) = 1/3`;
-  return [svg,note];
-}
+  $('chKKT').innerHTML=`<svg viewBox="0 0 600 280"><path d="M60,245H540" stroke="#8d8672"/><text x="300" y="22" fill="${act?'#f3dc8a':'#8d8672'}" font-size="13" text-anchor="middle">${act?'RESTRICCIÓN ACTIVA (en el borde)':'RESTRICCIÓN INACTIVA (uniforme)'}</text>${bars}</svg>`;
+  $('ntKKT').innerHTML=act?`En el borde: E[θ] = <span>${ex.toFixed(2)}</span> = u · λ₁⁺ = <span>${lam.toFixed(4)}</span> &gt; 0`:`Cota holgada: E[θ] = <span>2.00</span> &lt; ${u.toFixed(2)} · λ₁⁺ = <span>0</span> → uniforme f(θ) = 1/3`;}
+
+/* ── Referencia · t_{n-1} vs t_n ────────────────────────────── */
+function drawRef(){const n=+$('rgRef').value;$('vRef').textContent=n;
+  const sR=1/Math.sqrt(n),sJ=Math.sqrt((n-1)/n)/Math.sqrt(n),qt={2:4.303,3:3.182,4:2.776,5:2.571,6:2.447,7:2.365,8:2.306,9:2.262,10:2.228};
+  $('chRef').innerHTML=plotMulti([{fn:tpdf(n,0,sJ),col:C.lk,dash:'6 4',w:2.2},{fn:tpdf(n-1,0,sR),col:C.po,w:2.6,fill:1}],-2.2,2.2,null,'','μ − ȳ');
+  $('ntRef').innerHTML=`Escala referencia s/√n = <span>${sR.toFixed(3)}</span> · Jeffreys s√((n−1)/n)/√n = <span>${sJ.toFixed(3)}</span>`+(n>3?` · razón de varianzas ref./Jeffreys = <span>${((n-2)/(n-3)).toFixed(2)}</span>`:'')+`<br>Jeffreys multivariada subestima la incertidumbre de μ; la diferencia se desvanece al crecer n.`;}
+
+/* ── Potencia · Bernoulli (espondilitis) ────────────────────── */
+function drawPP(){const a0=+$('rgPP').value;$('vPP').textContent=a0.toFixed(2);
+  const n=6,s=1,n0=533,s0=127,A0=a0*s0+1,B0=a0*(n0-s0)+1,An=s+A0,Bn=n-s+B0;
+  $('chPP').innerHTML=plotMulti([{fn:bet(A0,B0),col:C.pr,dash:'6 4',w:2},{fn:bet(s+1,n-s+1),col:C.lk,w:2},{fn:bet(An,Bn),col:C.po,w:2.6,fill:1}],0,0.7,null,'','θ');
+  $('ntPP').innerHTML=`Préstamo efectivo a₀n₀ = <span>${(a0*n0).toFixed(1)}</span> pacientes · posterior BE(<span>${An.toFixed(2)}</span>, <span>${Bn.toFixed(2)}</span>) · media = <span>${(An/(An+Bn)).toFixed(4)}</span><br>Actual: n = 6, s = 1 (16.7%) · Históricos: n₀ = 533, s₀ = 127 (23.8%)`;}
+
+/* ── Cuantiles · Normal desde dos cuartiles ─────────────────── */
+function drawQM(){let q1=+$('rgQ1').value,q2=+$('rgQ2').value;$('vQ1').textContent=q1.toFixed(1);$('vQ2').textContent=q2.toFixed(1);
+  if(q2<=q1){$('chQM').innerHTML='<div class="warn" style="padding:3em 1em;text-align:center;border:1px dashed #a35a4a">Se requiere q₀.₂₅ &lt; q₀.₇₅</div>';$('ntQM').textContent='';return}
+  const z=0.67449,t0=(q2-q1)/(2*z),m0=q1+t0*z;
+  const svg=plotMulti([{fn:normpdf(m0,t0),col:C.po,w:2.6,fill:1}],-4,5,null,'','θ');
+  const px=x=>(40+(x+4)/9*540).toFixed(1);
+  $('chQM').innerHTML=svg.replace('</svg>',`<line x1="${px(q1)}" y1="30" x2="${px(q1)}" y2="250" stroke="#e09f3e" stroke-dasharray="4 4"/><line x1="${px(q2)}" y1="30" x2="${px(q2)}" y2="250" stroke="#e09f3e" stroke-dasharray="4 4"/><line x1="${px(m0)}" y1="30" x2="${px(m0)}" y2="250" stroke="#8d8672" stroke-dasharray="2 4"/></svg>`);
+  $('ntQM').innerHTML=`τ₀ = (q₂ − q₁)/(z₀.₇₅ − z₀.₂₅) = <span>${t0.toFixed(3)}</span> · μ₀ = q₁ − τ₀z₀.₂₅ = <span>${m0.toFixed(3)}</span> → N(<span>${m0.toFixed(2)}</span>, <span>${(t0*t0).toFixed(3)}</span>)`;}
+
+/* ── Momentos · Beta ────────────────────────────────────────── */
+function drawMM(){const m=+$('rgMM1').value,s=+$('rgMM2').value;$('vMM1').textContent=m.toFixed(2);$('vMM2').textContent=s.toFixed(2);
+  const lim=Math.sqrt(m*(1-m));
+  if(s*s>=m*(1-m)){$('chMM').innerHTML='<div class="warn" style="padding:3em 1em;text-align:center;border:1px dashed #a35a4a">✕ Fuera de la región de factibilidad:<br>τ₀² = '+(s*s).toFixed(4)+' ≥ μ₀(1−μ₀) = '+(m*(1-m)).toFixed(4)+'</div>';$('ntMM').innerHTML='Se requiere τ₀ &lt; <span>'+lim.toFixed(3)+'</span>';return}
+  const k=m*(1-m)/(s*s)-1,a=m*k,b=(1-m)*k;
+  $('chMM').innerHTML=plotMulti([{fn:bet(a,b),col:C.po,w:2.6,fill:1}],0,1,null,'','θ');
+  $('ntMM').innerHTML=`BE(<span>${a.toFixed(2)}</span>, <span>${b.toFixed(2)}</span>) · ensayos equivalentes α + β = <span>${k.toFixed(1)}</span>`;}
+
+/* ── Modelo 2 (MEP) ─────────────────────────────────────────── */
 const M2_PTS=[{n:10,yb:138.3943},{n:25,yb:143.4072},{n:50,yb:149.6746},{n:75,yb:147.5694},{n:100,yb:148.0391}];
+function drawM2(){const pt=M2_PTS[+$('rgM2').value],mu0=164,t20=144,s2=400,t2n=1/(1/t20+pt.n/s2),sd=Math.sqrt(t2n),mun=(mu0/t20+pt.n*pt.yb/s2)*t2n,wp=(1/t20)/(1/t20+pt.n/s2);
+  $('vM2').textContent=`n = ${pt.n}`;legend('lgM2',[[C.pr,'A priori MEP N(164, 144)',1],[C.lk,`Verosimilitud (ȳ = ${pt.yb.toFixed(2)})`],[C.po,`Posterior n = ${pt.n}`]]);
+  $('chM2').innerHTML=plotMulti([{fn:normpdf(mu0,12),col:C.pr,dash:'6 4',w:2},{fn:normpdf(pt.yb,Math.sqrt(s2/pt.n)),col:C.lk,w:2},{fn:normpdf(mun,sd),col:C.po,w:2.6,fill:1}],115,205,150,'θ verd. = 150','θ (lb)');
+  $('ntM2').innerHTML=`posterior N(<span>${mun.toFixed(2)}</span>, <span>${(sd*sd).toFixed(2)}</span>) · peso previo = <span>${(wp*100).toFixed(1)}%</span>`;}
+
+/* ── Modelo 4 (Referencia) ──────────────────────────────────── */
+const M4_PTS=[{n:10,yb:19.1972,s2:74.3287},{n:100,yb:24.0195,s2:100.6068}];
+function drawM4(){const pt=M4_PTS[+$('rgM4').value],se=Math.sqrt(pt.s2/pt.n);
+  $('vM4').textContent=`n = ${pt.n}`;legend('lgM4',[[C.pr,'Referencia plana en μ',1],[C.lk,'Verosimilitud condicional (s² fijo)'],[C.po,`Posterior marginal t${pt.n-1}`]]);
+  $('chM4').innerHTML=plotMulti([{fn:x=>0.02,col:C.pr,dash:'6 4',w:2},{fn:normpdf(pt.yb,se),col:C.lk,w:2},{fn:tpdf(pt.n-1,pt.yb,se),col:C.po,w:2.6,fill:1}],8,36,25,'μ verd. = 25','μ');
+  $('ntM4').innerHTML=`μ|y ~ t<sub>${pt.n-1}</sub>(<span>${pt.yb.toFixed(4)}</span>, s²/n = <span>${(pt.s2/pt.n).toFixed(4)}</span>)`;}
+
+/* ── Modelo 3 (Cuantiles) ───────────────────────────────────── */
+const M3_PTS=[{n:10,S:6.9116},{n:100,S:56.4923}],a0q=1.3685,b0q=1.0468;
+function drawM3(){const pt=M3_PTS[+$('rgM3').value],an=a0q+pt.n,bn=b0q+pt.S;
+  $('vM3').textContent=`n = ${pt.n}`;legend('lgM3',[[C.pr,'A priori G(1.3685, 1.0468)',1],[C.lk,'Verosimilitud (reescalada)'],[C.po,`Posterior G(${an.toFixed(4)}, ${bn.toFixed(4)})`]]);
+  $('chM3').innerHTML=plotMulti([{fn:gam(a0q,b0q),col:C.pr,dash:'6 4',w:2},{fn:gam(pt.n+1,pt.S),col:C.lk,w:2},{fn:gam(an,bn),col:C.po,w:2.6,fill:1}],0,3.5,2,'θ verd. = 2','θ (fallas / 100 h)');
+  $('ntM3').innerHTML=`media posterior = <span>${(an/bn).toFixed(4)}</span> · peso previo β₀/βₙ = <span>${(b0q/bn*100).toFixed(1)}%</span>`;}
+
+/* ── Modelo 1 (Momentos) ────────────────────────────────────── */
 const M1_PTS=[{n:14,s:4,yb:0.2857},{n:50,s:15,yb:0.3000},{n:100,s:27,yb:0.2700},{n:150,s:41,yb:0.2733},{n:200,s:56,yb:0.2800}];
-const M=[
-{n:'Principio de Máxima Entropía',r:'Regla formal · Construye f(θ) · Modelo 2: Normal',
- f:['$$H(f) = -\\int_{\\Theta} f(\\theta)\\log f(\\theta)\\,d\\theta$$',
-    '<div style="font-size:.8em"><b>Igualdades</b> $\\mathbb{E}[q_j(\\theta)]=c_j$: $f(\\theta)\\propto\\exp\\{\\sum_{j=1}^s\\lambda_j q_j(\\theta)\\}I_\\Theta(\\theta)$<br><b>Desigualdades KKT</b> $l_j\\le\\mathbb{E}[q_j(\\theta)]\\le u_j$: $\\lambda_j^+,\\lambda_j^-\\ge 0$, $\\lambda_j^+(\\mathbb{E}[q_j]-u_j)=0$<br><span style="color:var(--mu);font-size:.86em">Concavidad estricta ($\\phi\'\'(w)=-1/w<0$) $\\Rightarrow$ máximo global único</span></div>'],
- c:[['Ejemplo KKT discreto ($\\Theta=\\{1,2,3\\},\\;\\mathbb{E}[\\theta]\\le u$) — Cota $u$',1.2,2.6,.05,1.5]],
- ch:v=>plotKKT(v[0]),
- pro:['Solo exige soporte $\\Theta$ y momentos o cotas (evita postular familia o igualdades rígidas)',
-      'Garantiza $f(\\theta)$ y posterior propias mediante la restricción de normalización $\\lambda_0$',
-      'Con estadísticos lineales produce familias conjugadas ($\\mathcal{N},\\mathcal{E},\\mathcal{G}$); KKT descarta cotas inactivas'],
- con:['No es invariante a reparametrizaciones (depende de la medida base) y sufre paradoja de la partición',
-      'Fijar media y varianza en $\\mathbb{R}$ impone colas gaussianas ligeras frente a datos discrepantes',
-      'Sin solución cerrada en soportes acotados o cotas KKT; no existe solución si no acota la integral'],
- es:['Información previa parcial (soporte $\\Theta$ y momentos o cotas) sin familia paramétrica postulada',
-     'Necesidad de $f(\\theta)$ propia garantizada y tratabilidad conjugada natural',
-     'Restricciones inciertas formuladas como inecuaciones KKT: $l_j \\le \\mathbb{E}[q_j(\\theta)] \\le u_j$']},
-{n:'A priori de Referencia (Bernardo)',r:'Modelo Gamma uniparamétrico',f:['π(θ) ∝ exp{ E[ ln p(θ | yⁿ) ] },  n → ∞','Jeffreys: π(θ) ∝ √I(θ)'],
- c:[],ch:()=>[plot(bet(.5,.5),0,1,4),'Ejemplo Bernoulli: Beta(½, ½), la referencia de Jeffreys'],
- pro:['Mínima influencia subjetiva','Invariante ante reparametrización','Buenas propiedades frecuentistas'],con:['Cálculo difícil con varios parámetros','Suele ser impropia','Depende del orden de los parámetros'],
- es:['Sin información previa fiable','Análisis objetivo o regulatorio','Línea base para el análisis de sensibilidad']},
-{n:'A priori de Potencia',r:'Modelo Gamma de dos parámetros',f:['π(θ | D₀, a₀) ∝ L(θ | D₀)^a₀ · π₀(θ)','0 ≤ a₀ ≤ 1'],
- c:[['a₀',0,1,.05,.5]],ch:v=>[plot(gam(1+v[0]*10,v[0]*8+.5),0,4),'Datos históricos (n=10): a₀ regula su peso en la a priori'],
- pro:['Incorpora datos históricos','a₀ controla cuánto pesan','Suele conservar conjugación'],con:['Elegir a₀ es delicado','Exige datos previos comparables','Riesgo de conflicto a priori–datos'],
- es:['Ensayos clínicos con control histórico','Estudios que se repiten en el tiempo','Existen datos previos disponibles']},
-{n:'Método de Cuantiles',r:'Modelo Exponencial',f:['F(qᵢ ; φ) = pᵢ ,   i = 1…k','LogN: σ = ln(q₉₅ / q₅₀) / 1,645'],
- c:[['q₉₅ / q₅₀',1.5,8,.1,3]],ch:v=>[plot(lgn(1,Math.log(v[0])/1.645),0,8),'Mediana = 1; el cuantil 95 fija la dispersión'],
- pro:['Intuitivo para expertos','Los cuantiles son fáciles de elicitar','Sirve para cualquier familia'],con:['La solución no siempre es única','Controla poco las colas','Sensible al sesgo del experto'],
- es:['Elicitación con expertos','Parámetros positivos o de escala','Se cuenta con pocas cifras de opinión']},
-{n:'Emparejamiento de Momentos',r:'Expertos / históricos · Calibra hiperparámetros · Modelo 1: Bernoulli',
- f:['$$\\mathbb{E}[\\theta] = \\mu_0 , \\qquad \\text{Var}(\\theta) = \\tau_0^2$$',
-    '<div style="font-size:.8em"><b>Beta</b> $\\mathcal{BE}(\\alpha,\\beta)$: $\\alpha=\\mu_0\\!\\left(\\frac{\\mu_0(1-\\mu_0)}{\\tau_0^2}-1\\right)$, $\\beta=(1-\\mu_0)\\!\\left(\\frac{\\mu_0(1-\\mu_0)}{\\tau_0^2}-1\\right)$<br><span style="color:var(--mu);font-size:.86em">Factibilidad Beta: $0<\\tau_0^2<\\mu_0(1-\\mu_0)$ · Gamma $\\mathcal{G}(\\alpha,\\beta)$: $\\alpha=\\mu_0^2/\\tau_0^2,\\;\\beta=\\mu_0/\\tau_0^2$ · Normal: $\\mathcal{N}(\\mu_0,\\tau_0^2)$</span></div>'],
- c:[['Media previa $\\mu_0$',.1,.9,.01,.14],['Desviación previa $\\tau_0$',.04,.32,.01,.10]],
- ch:v=>{
-   const m=v[0],s=v[1],lim=Math.sqrt(m*(1-m));
-   if(s*s>=m*(1-m))return ['<div class="warn" style="padding:3em 1em;text-align:center;border:1px dashed #a35a4a">✕ Fuera de la región de factibilidad:<br>τ₀² = '+(s*s).toFixed(4)+' ≥ μ₀(1−μ₀) = '+(m*(1-m)).toFixed(4)+'<br>Se requiere τ₀ < '+lim.toFixed(3)+' para que α, β > 0.</div>','Ajusta τ₀ por debajo de '+lim.toFixed(3)];
-   const k=m*(1-m)/(s*s)-1,a=m*k,b=(1-m)*k;
-   return [plot(bet(a,b),0,1,8),`BE(${a.toFixed(2)}; ${b.toFixed(2)}) · ensayos equivalentes α+β = ${k.toFixed(1)}`];
- },
- pro:['Solo exige dos resúmenes intuitivos ($\\mu_0$ y $\\tau_0^2$), fáciles de elicitar o extraer de históricos',
-      'Garantiza $f(\\theta)$ y posterior propias si los momentos cumplen la condición de factibilidad',
-      'Máxima tratabilidad analítica: fórmulas cerradas al proyectar sobre familias conjugadas ($\\mathcal{BE},\\mathcal{G},\\mathcal{N}$)'],
- con:['No es invariante ante transformaciones no lineales $w = h(\\theta)$ (desigualdad de Jensen)',
-      'Insensible a asimetría fina, multimodalidad o colas; si $\\tau_0^2$ es pequeño sesga cuando $n$ es chico',
-      'Omite la incertidumbre en $\\mu_0$ y $\\tau_0^2$ históricos; fuera de factibilidad da parámetros inválidos'],
- es:['Elicitación con especialistas que comunican tendencia ($\\mu_0$) y dispersión ($\\tau_0$) aproximadas',
-     'Resumen rápido de estudios históricos homogéneos (punto de partida previo a modelos jerárquicos)',
-     'Modelos conjugados biparamétricos estándar ($\\mathcal{BE},\\mathcal{G},\\mathcal{N}$) con posterior cerrada']}];
-const EX={
- 1:{t:'Gamma con forma θ desconocida',d:'yᵢ | θ ~ G(θ, β₀) con β₀ conocido y sin información previa',m:'Referencia: π(θ) ∝ √ψ′(θ), con ψ′ la función trigamma',big:'integrate()',r:'Constante normalizante y posterior calculadas numéricamente en R'},
- 2:{t:'Gamma de dos parámetros',d:'Estudio histórico con n₀ = 20 y estudio actual con n = 10',m:'Potencia con a₀ = 0,5: L(θ | D₀)^0,5 · π₀(θ)',big:'n efectivo = 20',r:'Los datos históricos aportan 10 observaciones equivalentes'},
- 3:{t:'Exponencial f(y | θ) = θe^(−θy)',d:'Un experto da mediana 0,5 y cuantil 95 % de 1,5 para θ',m:'Cuantiles: resolver F(q; a, b) = p numéricamente',big:'≈ Gamma(2; 3,4)',r:'Hiperparámetros hallados con uniroot u optim en R'}
-};
-const val=M.map(m=>m.c.map(c=>c[4]));
-const P=[
- ['Info externa','Qué insumos exige antes de ver $\\underline{y}$: regla formal, cotas parciales, datos $\\underline{y}_0$ o expertos'],
- ['Propiedad matemática','¿Es propia $\\int_\\Theta f(\\theta)\\,d\\theta<\\infty$? Exige posterior propia $k=[\\int_\\Theta f(\\underline{y}|\\theta)f(\\theta)\\,d\\theta]^{-1}<\\infty$'],
- ['Invarianza','Consistencia bajo $w=h(\\theta)$: $f_w(w)=f_\\theta(h^{-1}(w))|d\\theta/dw|$ (continua) y paradoja de la partición (discreta)'],
- ['Robustez y colas','Resistencia al conflicto prior–datos (colas pesadas vs. ligeras) y vecindades $\\Gamma_{\\epsilon,Q}$'],
- ['Tratabilidad','Posterior cerrada en familias conjugadas frente a `integrate()`, Monte Carlo o muestreo de rechazo']];
-const P_CMP=[['Info externa','Cuánta información ajena a los datos exige'],['Integrabilidad','¿Es propia? ∫π(θ)dθ < ∞'],['Invarianza','Misma a priori bajo θ → g(θ)'],['Robustez','Resiste mala especificación y colas pesadas'],['Tratabilidad','Posterior analítica o simulable']];
-const sc=[[3,4,2,3,3],[5,3,5,4,2],[2,5,3,3,3],[2,5,2,3,4],[2,5,2,2,5]];
-const S=[];
-S.push({t:'Portada',h:`<div class="cov"><div><div class="ey">Universidad Nacional Agraria La Molina · FEP · Dept. Estadística e Informática</div><h1>Métodos de construcción de<br>la distribución a priori</h1><div class="rule"></div><p style="color:var(--mu)">Máxima Entropía · Referencia · Potencia · Cuantiles · Momentos</p><div class="meta"><strong>Curso:</strong> Estadística Bayesiana (2026-II) · <strong>Docente:</strong> Carlos López de Castilla Vásquez<br><strong>Grupo 1:</strong> Pedraza Laboriano, Jonnathan J. (20231505) · Fuentes · Castillo · Ríos</div></div><label class="lg" id="lgo"><input type="file" accept="image/*" hidden id="lf"><img src="logo.png" alt="Logo UNALM" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none">Logo UNALM<br><small style="color:var(--mu)">clic para cargar</small></span></label></div>`});
-S.push({t:'Índice',h:'__IDX__'});
-S.push({t:'Introducción',h:`<div class="ey">Introducción</div><h2>El punto crítico de la inferencia bayesiana</h2><div class="f" style="text-align:center">$$f(\\theta\\mid\\underline{y}) \\propto L(\\theta\\mid\\underline{y})\\cdot \\color{#d4af37}{f(\\theta)}$$</div><div class="grid"><div class="card"><b>01</b><h3>El punto flaco</h3><p>Elegir $f(\\theta)$ condiciona estimadores e intervalos —sobre todo con $n$ pequeño—, pero la información previa rara vez define una densidad única.</p></div><div class="card"><b>02</b><h3>Límites del estándar</h3><p>Las conjugadas por defecto no traducen restricciones ni $\\underline{y}_0$; Jeffreys $[J(\\theta)]^{1/2}$ falla con parámetros de ruido e incumple la verosimilitud.</p></div><div class="card"><b>03</b><h3>Necesidad de métodos</h3><p>Se requieren reglas sistemáticas desde teoría de información, datos $\\underline{y}_0$ o expertos: cinco métodos comparados en teoría con un caso en R cada uno.</p></div></div>`});
-S.push({t:'Propiedades',h:`<div class="ey">Propiedades</div><h2>Cinco criterios para evaluar una a priori</h2><div class="grid">${P.map((p,i)=>`<div class="card"><b>${i+1}</b><h3>${p[0]}</h3><p style="color:var(--mu);font-size:.82em;margin-top:.3em">${p[1].replace('`integrate()`','<code>integrate()</code>')}</p></div>`).join('')}</div>`});
+function drawM1(){const pt=M1_PTS[+$('rgM1').value],a=1.4,b=8.6,an=a+pt.s,bn=b+pt.n-pt.s,wp=(a+b)/(a+b+pt.n);
+  $('vM1').textContent=`n = ${pt.n}`;legend('lgM1',[[C.pr,'A priori BE(1.4, 8.6)',1],[C.lk,`Verosimilitud (${pt.s}/${pt.n})`],[C.po,`Posterior BE(${an.toFixed(1)}, ${bn.toFixed(1)})`]]);
+  $('chM1').innerHTML=plotMulti([{fn:bet(a,b),col:C.pr,dash:'6 4',w:2},{fn:bet(pt.s+1,pt.n-pt.s+1),col:C.lk,w:2},{fn:bet(an,bn),col:C.po,w:2.6,fill:1}],0,0.65,pt.n===14?pt.yb:0.28,pt.n===14?'ȳ = 0.2857':'θ verd. = 0.28','θ');
+  $('ntM1').innerHTML=`media posterior = <span>${(an/(an+bn)).toFixed(4)}</span> · peso previo = <span>${(wp*100).toFixed(1)}%</span>`;}
 
-function pushTheory(m,i){
-  const k=i+1;
-  S.push({t:`M${k} · Fundamento`,m:i,h:`<div class="two"><div><div class="ey">Método ${k} · Fundamento y clasificación</div><h2>${m.n}</h2><div class="f">${m.f[0]}</div><div class="f" style="font-size:clamp(14px,1.6vw,22px);margin-top:0;border-top:0">${m.f[1]}</div><span class="chip">${m.r}</span></div><div class="card">${m.c.map((c,j)=>`<input type="range" data-m="${i}" data-k="${j}" min="${c[1]}" max="${c[2]}" step="${c[3]}" value="${c[4]}"><div class="sd">${c[0]} = <span id="v${i}${j}">${c[4]}</span></div>`).join('')}<div id="ch${i}"></div><div class="sd" id="nt${i}"></div></div></div>`});
-  S.push({t:`M${k} · Ventajas`,h:`<div class="ey">Método ${k} · ${m.n}</div><h2>Ventajas y desventajas</h2><div class="two top"><div class="card"><h3>Ventajas</h3><ul class="pc pro">${m.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card"><h3>Desventajas</h3><ul class="pc con">${m.con.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`});
-  S.push({t:`M${k} · Escenarios`,h:`<div class="ey">Método ${k} · ${m.n}</div><h2>Escenarios idóneos</h2><div class="grid">${m.es.map((x,j)=>`<div class="card"><b>${j+1}</b><p style="margin-top:.8em">${x}</p></div>`).join('')}</div>`});
-}
+/* ── Modelo 5 (Potencia) · marginales por integración numérica ─ */
+const D5={n:15,S:88.41873,P:24.52634,n0:60,S0:304.9672,P0:86.48184,c1:1,d1:.01,c0:1,d0:.01};
+function marg5(ne,Se,Pe){const{c0,d0,c1,d1}=D5,N=900,A=[],lo=.02,hi=14,h=(hi-lo)/N;let mx=-Infinity;
+  for(let i=0;i<=N;i++){const a=lo+i*h,l=lg(ne*a+c0)-ne*lg(a)-(ne*a+c0)*Math.log(Se+d0)+(c1-1)*Math.log(a)+(a-1)*Pe-d1*a;A.push([a,l]);if(l>mx)mx=l}
+  let Z=0;A.forEach(p=>{p[1]=Math.exp(p[1]-mx);Z+=p[1]*h});A.forEach(p=>p[1]/=Z);
+  let m=0,v=0;A.forEach(([a,f])=>m+=a*f*h);A.forEach(([a,f])=>v+=(a-m)*(a-m)*f*h);
+  const fa=x=>{if(x<=lo||x>=hi)return 0;const i=Math.floor((x-lo)/h),t=(x-lo)/h-i;return A[i][1]*(1-t)+A[Math.min(i+1,N)][1]*t};
+  const fb=b=>{if(b<=0)return 0;let s=0;for(let i=0;i<=N;i+=3){const[a,f]=A[i];if(f<1e-9)continue;s+=f*gam(ne*a+D5.c0,Se+D5.d0)(b)*3*h}return s};
+  let mb=0;A.forEach(([a,f])=>mb+=f*h*(ne*a+D5.c0)/(Se+D5.d0));
+  return{fa,fb,m,sd:Math.sqrt(v),mb}}
+const eff=a0=>[D5.n+a0*D5.n0,D5.S+a0*D5.S0,D5.P+a0*D5.P0];
+const effPrior=a0=>[a0*D5.n0,a0*D5.S0,a0*D5.P0];
+let M5c=null,par5='a';
+function drawM5(){if(!M5c)M5c={pr:marg5(...effPrior(.5)),ev:marg5(...eff(0)),po:marg5(...eff(.5))};
+  const isA=par5==='a',k=isA?'fa':'fb',x0=isA?.5:.1,x1=isA?9:1.6;
+  $('chM5').innerHTML=plotMulti([{fn:M5c.pr[k],col:C.pr,dash:'6 4',w:2},{fn:M5c.ev[k],col:C.lk,w:2},{fn:M5c.po[k],col:C.po,w:2.6,fill:1}],x0,x1,isA?3.5:.65,isA?'α verd. = 3.5':'β verd. = 0.65',isA?'α (forma)':'β (tasa)');
+  $('ntM5').innerHTML=isA?`E[α] · a priori = <span>${M5c.pr.m.toFixed(3)}</span> · evidencia (a₀ = 0) = <span>${M5c.ev.m.toFixed(3)}</span> · posterior = <span>${M5c.po.m.toFixed(4)}</span>`:`Marginal de β obtenida al integrar β|α ~ G(n*α + c₀, S* + d₀) sobre f(α|·)`;
+  $('tgA').classList.toggle('on',isA);$('tgB').classList.toggle('on',!isA);}
+const GRID5=[0,.2,.5,.8,1],COL5=['#5d574a','#8d8672','#e09f3e','#d4af37','#f3dc8a'];let M5g=null;
+function drawM5s(){const a0=+$('rgM5').value;$('vM5').textContent=a0.toFixed(2);
+  if(!M5g)M5g=GRID5.map(g=>marg5(...eff(g)));
+  const cur=marg5(...eff(a0));
+  legend('lgM5s',GRID5.map((g,i)=>[COL5[i],'a₀ = '+g.toFixed(1)]).concat([['#fff',`a₀ = ${a0.toFixed(2)} (actual)`]]));
+  $('snM5').innerHTML=plotMulti(GRID5.map((g,i)=>({fn:M5g[i].fa,col:COL5[i],w:1.4,op:.7})).concat([{fn:cur.fa,col:'#fff',w:2.6,fill:1}]),.5,9,3.5,'α verd. = 3.5','α (forma)');
+  $('ntM5s').innerHTML=`n* = <span>${(15+60*a0).toFixed(0)}</span> · E[α|·] = <span>${cur.m.toFixed(3)}</span> · DE(α|·) = <span>${cur.sd.toFixed(3)}</span> · peso histórico = <span>${(60*a0/(15+60*a0)*100).toFixed(0)}%</span>`;}
 
-// M1 · Teoría
-pushTheory(M[0],0);
-// M1 · Aplicación completa (Modelo 2: Normal con varianza conocida)
-S.push({t:'M1 · App 1',h:`<div class="ey">Aplicación Modelo 2 · MEP — Normal $y|\\theta \\sim \\mathcal{N}(\\theta,\\sigma^2)$</div><h2>Planteamiento y deducción KKT de $f(\\theta)$</h2><div class="two top"><div class="card"><h3>Caso: Gelman et al. (2014, Cap. 2, Ej. 8 adaptado)</h3><ul class="st"><li><strong>Contexto:</strong> peso medio corporal $\\theta$ (lb) en población universitaria con $\\sigma = 20\\text{ lb}$ conocida ($\\sigma^2 = 400$).</li><li><strong>Paso 1 — Fundamental:</strong> $y_i|\\theta \\sim \\mathcal{N}(\\theta, 400)$.</li><li><strong>Paso 2 — Verosimilitud:</strong> $L(\\theta|\\underline{y}) \\propto \\exp\\big\\{-\\frac{n}{2\\sigma^2}(\\theta^2 - 2\\theta\\overline{y})\\big\\}$.</li><li><strong>Cotas MEP supuestas:</strong> $\\mathbb{E}[(\\theta-180)^2] \\le 400$ y $\\mathbb{E}[\\theta] \\le 164$.</li><li><strong>Datos simulados en R:</strong> $\\theta_{\\text{verd.}} = 150\\text{ lb}$ (<code>set.seed(2026)</code>), evaluado en $n=10$ ($\\overline{y}=138.39$) y $n=100$ ($\\overline{y}=148.04$).</li></ul></div><div class="card"><h3>Paso 3 — Deducción KKT paso a paso</h3><ul class="st"><li><strong>Lagrangiano ($\\lambda_1^+,\\lambda_2^+ \\ge 0$):</strong> $\\delta\\tilde{\\Psi}=0 \\Rightarrow f(\\theta) \\propto \\exp\\{-\\lambda_2^+(\\theta-180)^2 - \\lambda_1^+\\theta\\}$.</li><li><strong>Holgura complementaria:</strong> $\\lambda_2^+ > 0$ por convergencia; si $\\lambda_1^+ = 0$, $\\mathbb{E}[\\theta]=180 > 164$ viola la cota $\\Rightarrow$ <strong>ambas se activan</strong> ($\\mathbb{E}[\\theta]=164$ y $\\mathbb{E}[(\\theta-180)^2]=400$).</li><li><strong>Completación de cuadrados:</strong> $\\tau_0^2 = 400 - (164-180)^2 = 144\\text{ lb}^2$ ($\\tau_0 = 12$).</li><li><strong>Multiplicadores KKT:</strong> $\\lambda_2^+ = \\frac{1}{288} > 0,\\; \\lambda_1^+ = \\frac{1}{9} > 0$.</li></ul><div class="f" style="text-align:center;margin-bottom:0">$$\\theta \\sim \\mathcal{N}(\\mu_0 = 164,\\; \\tau_0^2 = 144)$$</div></div></div>`});
-S.push({t:'M1 · App 2',h:`<div class="ey">Aplicación Modelo 2 · Muestra pequeña ($n = 10$)</div><h2>Posterior e inferencia en R · Gráfico 1</h2><div class="two"><div class="card"><h3>Distribución posterior cerrada</h3><p style="margin-top:.3em">$\\theta|\\underline{y} \\sim \\mathcal{N}(\\mu_{10} = 143.9608,\\; \\tau_{10}^2 = 31.3043)$, con $\\tau_{10} = 5.5950\\text{ lb}$.<br>Peso relativo previo: <strong>$21.7\\%$</strong> frente a $78.3\\%$ muestral ($\\overline{y}=138.3943$).<br><code>integrate()</code> verifica $k = 0.4235$ ($\\int f(\\theta|\\underline{y})d\\theta = 1.000000$).</p><div class="kv"><div><small>Pérdida cuadrática (Media)</small><strong>$143.9608\\text{ lb}$</strong></div><div><small>Pérdida absoluta (Mediana)</small><strong>$143.9608\\text{ lb}$</strong></div><div><small>Pérdida 0–1 (Moda / MAP)</small><strong>$143.9608\\text{ lb}$</strong></div><div><small>IC Central y HPD 95%</small><strong>$[132.99,\\; 154.93]$ (amp $21.93$)</strong></div></div><p class="sd">Por simetría y unimodalidad normal, los tres estimadores y ambos intervalos al $95\\%$ coinciden exactamente.</p></div><div class="card"><input type="range" id="rgM2" min="0" max="4" step="1" value="0"><div class="sd">Gráfico 1 · Actualización: <span id="vM2">n = 10</span></div><div class="leg" id="lgM2"></div><div id="chM2"></div><div class="sd" id="ntM2"></div></div></div>`});
-S.push({t:'M1 · App 3',h:`<div class="ey">Aplicación Modelo 2 · Simulación y análisis de sensibilidad</div><h2>Monte Carlo ($m=5{,}000$) y contraste $n$ · Gráfico 2</h2><div class="two"><div class="card"><div class="subh">Verificación Monte Carlo (m = 5,000, n = 10, set.seed(500))</div><table class="mtbl"><tr><th>Cantidad</th><th>Exacto</th><th>MC ($\\bar{h}$)</th><th>$EE_{\\bar{h}}$</th></tr><tr><td>$\\mathbb{E}[\\theta|\\underline{y}]$</td><td>143.9608</td><td>143.8790</td><td>0.0783</td></tr><tr><td>$\\text{Var}(\\theta|\\underline{y})$</td><td>31.3043</td><td>30.6205</td><td>--</td></tr><tr><td>$\\Pr(\\theta < 160|\\underline{y})$</td><td>0.9979</td><td>0.9986</td><td>0.0005</td></tr></table><div class="subh">Sensibilidad frente al tamaño muestral (n = 10 vs. n = 100)</div><table class="mtbl"><tr><th>Escenario</th><th>Peso previo</th><th>Media</th><th>DE</th><th>IC 95% (Amp.)</th></tr><tr><td>A priori MEP</td><td>100.0%</td><td>164.00</td><td>12.00</td><td>[140.48, 187.52] (47.04)</td></tr><tr><td>Posterior ($n=10$)</td><td>21.7%</td><td>143.96</td><td>5.60</td><td>[132.99, 154.93] (21.93)</td></tr><tr><td>Posterior ($n=100$)</td><td>2.7%</td><td>148.47</td><td>1.97</td><td>[144.60, 152.34] (7.73)</td></tr></table></div><div class="card"><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>A priori MEP N(164, 144)</span><span><i style="background:#e09f3e"></i>Posterior n=10</span><span><i style="background:#f3dc8a"></i>Posterior n=100</span></div><div id="snM2"></div><p class="sd">Al pasar a $n=100$ ($\\overline{y}=148.04$), el peso previo cae a <span>2.7%</span>, la media converge a $\\theta_{\\text{verd.}}=150$ y la amplitud se reduce casi a un tercio.</p></div></div>`});
+/* ── Gráficos 2 estáticos ───────────────────────────────────── */
+function drawStatic(){
+  $('snM2').innerHTML=plotMulti([{fn:normpdf(164,12),col:C.pr,dash:'6 4',w:2},{fn:normpdf(143.9608,5.5950),col:C.lk,w:2.2},{fn:normpdf(148.4705,1.9728),col:C.po,w:2.6,fill:1}],115,205,150,'θ verd. = 150','θ (lb)');
+  $('snM4').innerHTML=plotMulti([{fn:x=>0.02,col:C.pr,dash:'6 4',w:2},{fn:tpdf(9,19.1972,Math.sqrt(7.43287)),col:C.lk,w:2.2},{fn:tpdf(99,24.0195,Math.sqrt(1.006068)),col:C.po,w:2.6,fill:1}],8,36,25,'μ verd. = 25','μ');
+  $('snM3').innerHTML=plotMulti([{fn:gam(1.3685,1.0468),col:C.pr,dash:'6 4',w:2},{fn:gam(11.3685,7.9584),col:C.lk,w:2.2},{fn:gam(101.3685,57.5391),col:C.po,w:2.6,fill:1}],0,3.5,2,'θ verd. = 2','θ (fallas / 100 h)');
+  $('snM1').innerHTML=plotMulti([{fn:bet(1.4,8.6),col:C.pr,dash:'6 4',w:2},{fn:bet(5.4,18.6),col:C.lk,w:2.2},{fn:bet(57.4,152.6),col:C.po,w:2.6,fill:1}],0,0.65,0.28,'θ verd. = 0.28','θ');}
 
-// M2, M3, M4 · Preliminares intactos (pendientes de desarrollo)
-[1,2,3].forEach(i=>{
-  pushTheory(M[i],i);
-  const e=EX[i];
-  S.push({t:`M${i+1} · Ejemplo`,h:`<div class="ey">Método ${i+1} · Ejemplo de aplicación</div><h2>${e.t}</h2><div class="flow"><div class="card"><div class="ey">Datos</div>${e.d}</div><span class="ar">→</span><div class="card"><div class="ey">Método</div>${e.m}</div><span class="ar">→</span><div class="card"><div class="ey">Resultado</div><b>${e.big}</b>${e.r}</div></div>`});
-});
-
-// M5 · Teoría
-pushTheory(M[4],4);
-// M5 · Aplicación completa (Modelo 1: Bernoulli)
-S.push({t:'M5 · App 1',h:`<div class="ey">Aplicación Modelo 1 · Emparejamiento de Momentos — Bernoulli $y|\\theta \\sim \\mathcal{B}(\\theta)$</div><h2>Planteamiento y deducción de $f(\\theta)$</h2><div class="two top"><div class="card"><h3>Caso: Gelman et al. (2014, Cap. 5.1, Tabla 5.1)</h3><ul class="st"><li><strong>Contexto:</strong> probabilidad $\\theta \\in (0, 1)$ de tumor endometrial en ratas hembra F344 de grupo control.</li><li><strong>Registros previos ($70$ experimentos):</strong> media $\\mu_0 = 0.136$ y desviación estándar $\\tau_0 = 0.103$ ($\\tau_0^2 = 0.010609$).</li><li><strong>Experimento actual:</strong> $n = 14$ ratas, con $\\sum_{i=1}^{14} y_i = 4$ tumores ($\\overline{y} = 0.2857$).</li><li><strong>Sensibilidad simulada:</strong> $n = 200$ ensayos bajo $\\theta_{\\text{verd.}} = 0.28$ (<code>set.seed(100)</code>).</li></ul></div><div class="card"><h3>Tres pasos del curso y calibración Beta</h3><ul class="st"><li><strong>Paso 1 — Fundamental:</strong> $y_i|\\theta \\sim \\mathcal{B}(\\theta),\\; f(y|\\theta) = \\theta^y(1-\\theta)^{1-y}I_{\\{0,1\\}}(y)$.</li><li><strong>Paso 2 — Verosimilitud:</strong> $L(\\theta|\\underline{y}) = \\theta^4(1-\\theta)^{10}$.</li><li><strong>Paso 3 — Factibilidad:</strong> $\\tau_0^2 = 0.010609 < \\mu_0(1-\\mu_0) = 0.1175$.</li><li><strong>Solución:</strong> $\\alpha+\\beta = \\frac{0.136(0.864)}{0.103^2}-1 \\approx 10.075 \\Rightarrow \\alpha\\approx 1.37,\\;\\beta\\approx 8.70$.</li></ul><div class="f" style="text-align:center;margin-bottom:0">$$\\theta \\sim \\mathcal{BE}(\\alpha = 1.4,\\; \\beta = 8.6)$$</div></div></div>`});
-S.push({t:'M5 · App 2',h:`<div class="ey">Aplicación Modelo 1 · Muestra pequeña ($n = 14$)</div><h2>Posterior e inferencia en R · Gráfico 1</h2><div class="two"><div class="card"><h3>Distribución posterior cerrada</h3><p style="margin-top:.3em">$\\theta|\\underline{y} \\sim \\mathcal{BE}(\\alpha_n = 5.4,\\; \\beta_n = 18.6)$.<br>Peso previo: $(\\alpha+\\beta)/(\\alpha+\\beta+n) = 10/24 =$ <strong>$41.7\\%$</strong> frente a $58.3\\%$ de los datos.<br><code>integrate()</code> verifica $k = 289{,}619.9$ ($\\int_0^1 f(\\theta|\\underline{y})d\\theta = 1.000000$).</p><div class="kv"><div><small>Cuadrática (Media)</small><strong>$0.2250$</strong></div><div><small>Valor absoluto (Mediana)</small><strong>$0.2173$</strong></div><div><small>Pérdida 0–1 (Moda / MAP)</small><strong>$0.2000$</strong></div><div><small>IC Central vs. HPD 95%</small><strong>$[0.0854,0.4078]$ vs. $[0.0733,0.3898]$</strong></div></div><p class="sd">Por asimetría positiva difieren los tres estimadores y el HPD tiene menor amplitud ($0.3165$ vs. $0.3224$).</p></div><div class="card"><input type="range" id="rgM1" min="0" max="4" step="1" value="0"><div class="sd">Gráfico 1 · Actualización: <span id="vM1">n = 14</span></div><div class="leg" id="lgM1"></div><div id="chM1"></div><div class="sd" id="ntM1"></div></div></div>`});
-S.push({t:'M5 · App 3',h:`<div class="ey">Aplicación Modelo 1 · Simulación y análisis de sensibilidad</div><h2>Monte Carlo ($m=5{,}000$) y contraste $n$ · Gráfico 2</h2><div class="two"><div class="card"><div class="subh">Verificación Monte Carlo (m = 5,000, n = 14, set.seed(500))</div><table class="mtbl"><tr><th>Cantidad</th><th>Exacto</th><th>MC ($\\bar{h}$)</th><th>$EE_{\\bar{h}}$</th></tr><tr><td>$\\mathbb{E}[\\theta|\\underline{y}]$</td><td>0.2250</td><td>0.2248</td><td>0.0012</td></tr><tr><td>$\\text{Var}(\\theta|\\underline{y})$</td><td>0.0070</td><td>0.0071</td><td>--</td></tr><tr><td>$\\mathbb{E}[\\log(\\theta)|\\underline{y}]$</td><td>-1.5661</td><td>-1.5689</td><td>0.0057</td></tr><tr><td>$\\Pr(\\theta < 0.25|\\underline{y})$</td><td>0.6454</td><td>0.6500</td><td>0.0067</td></tr></table><div class="subh">Sensibilidad frente al tamaño muestral (n = 14 vs. n = 200)</div><table class="mtbl"><tr><th>Escenario</th><th>Peso previo</th><th>Media</th><th>DE</th><th>IC central 95% (Amp.)</th></tr><tr><td>A priori $\\mathcal{BE}(1.4,8.6)$</td><td>100.0%</td><td>0.1400</td><td>0.1046</td><td>[0.0098, 0.3998] (0.3900)</td></tr><tr><td>Posterior ($n=14$)</td><td>41.7%</td><td>0.2250</td><td>0.0835</td><td>[0.0854, 0.4078] (0.3224)</td></tr><tr><td>Posterior ($n=200$)</td><td>4.8%</td><td>0.2733</td><td>0.0307</td><td>[0.2153, 0.3354] (0.1201)</td></tr></table></div><div class="card"><div class="leg"><span><i style="border-top:2px dashed #8d8672"></i>A priori BE(1.4, 8.6)</span><span><i style="background:#e09f3e"></i>Posterior n=14</span><span><i style="background:#f3dc8a"></i>Posterior n=200</span></div><div id="snM1"></div><p class="sd">Con $n=200$ ($\\sum y_i=56$, $\\overline{y}=0.28$), el peso previo cae de <span>41.7%</span> a <span>4.8%</span> y la media converge a $\\theta_{\\text{verd.}}=0.28$.</p></div></div>`});
-
-// Cierre preliminar + Bibliografía EXACTA del informe
-S.push({t:'Comparación',h:`<div class="ey">Contraste</div><h2>Los métodos frente a frente</h2><div style="overflow-x:auto"><table><tr><th></th>${P_CMP.map(p=>`<th>${p[0]}</th>`).join('')}</tr>${M.map((m,i)=>`<tr><td>${m.n.replace('A priori de ','').replace('Principio de ','')}</td>${sc[i].map(v=>`<td><span class="dot" style="--v:${v}">${v}</span></td>`).join('')}</tr>`).join('')}</table></div><p class="sd">Valoración cualitativa 1–5 (mayor = mejor cumplimiento); ajústala con tu criterio.</p>`});
-S.push({t:'Conclusión',h:`<div class="ey">Conclusión</div><h2>¿Qué método elegir?</h2><div class="grid"><div class="card"><b>I</b>Sin información: <i>Referencia</i></div><div class="card"><b>II</b>Con datos históricos: <i>Potencia</i></div><div class="card"><b>III</b>Con expertos: <i>Cuantiles o Momentos</i></div><div class="card"><b>IV</b>Con restricciones claras: <i>Máxima Entropía</i></div></div><p class="sd" style="margin-top:3vh">Siempre conviene un análisis de sensibilidad entre varias a prioris.</p>`});
-S.push({t:'Bibliografía',h:`<div class="ey">Fuentes y Referencias Bibliográficas</div><h2>Bibliografía del informe</h2><ul class="pc bib">${[
-  'Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization</i>. Cambridge University Press.',
-  'Dudík, M., Phillips, S. J., &amp; Schapire, R. E. (2007). Maximum entropy density estimation with generalized regularization and an application to species distribution modeling. <i>Journal of Machine Learning Research</i>, 8, 1217–1260.',
-  'Gelfand, I. M., &amp; Fomin, S. V. (1963). <i>Calculus of variations</i> (R. A. Silverman, Trad.). Prentice-Hall.',
-  'Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., &amp; Rubin, D. B. (2014). <i>Bayesian data analysis</i> (3rd ed.). Chapman &amp; Hall/CRC.',
-  'Kass, R. E., &amp; Wasserman, L. (1996). The selection of prior distributions by formal rules. <i>Journal of the American Statistical Association</i>, 91(435), 1343–1370.',
-  'Kazama, J., &amp; Tsujii, J. (2003). Evaluation and extension of maximum entropy models with inequality constraints. En <i>Proceedings of EMNLP 2003</i>.',
-  'López de Castilla Vásquez, C. (2026). <i>Apuntes de clase de Estadística Bayesiana</i> [Material de curso]. UNALM.',
-  'Muñoz-Cobo, J. L., Mendizábal, R., Miquel, A., Berna, C., &amp; Escrivá, A. (2017). Use of the principles of maximum entropy and maximum relative entropy for the determination of uncertain parameter distributions in engineering applications. <i>Entropy</i>, 19(9), 486.',
-  'Robert, C. P. (2007). <i>The Bayesian choice: From decision-theoretic foundations to computational implementation</i> (2nd ed.). Springer.'
-].map(x=>`<li>${x}</li>`).join('')}</ul>`});
-
-const findS=t=>S.findIndex(s=>s.t===t);
-const idx=[['Introducción',findS('Introducción')],['Propiedades',findS('Propiedades')],...M.map((m,i)=>['M'+(i+1)+' · '+m.n,findS(`M${i+1} · Fundamento`)]),['Comparación',findS('Comparación')],['Conclusión',findS('Conclusión')],['Bibliografía',findS('Bibliografía')]];
-const cd=(x,i)=>`<div class="card ${i>1&&i<7?'mt':'sm'}" onclick="jump(${x[1]})">${i>1&&i<7?`<span class="mk">${i-1}</span><em>MÉTODO</em>${M[i-2].n}`:`<b>${String(i+1).padStart(2,'0')}</b>${x[0]}`}</div>`;
-const rw=(a,b)=>`<div class="row">${idx.slice(a,b).map((x,j)=>cd(x,a+j)).join('')}</div>`;
-const ig=rw(0,2)+rw(2,7)+rw(7,10);
-S[1].h=`<div class="ey" style="text-align:center">Índice interactivo</div><h2 style="text-align:center">Elige a dónde ir</h2><div class="idx">${ig}</div>`;
-document.getElementById('ovg').innerHTML=ig;
-document.getElementById('deck').innerHTML=S.map(s=>`<section class="sl">${s.h}</section>`).join('');
+/* ── Navegación e índice ────────────────────────────────────── */
 const sl=[...document.querySelectorAll('.sl')];let cur=0;
-function draw(i){const m=M[i],[h,n]=m.ch(val[i]);document.getElementById('ch'+i).innerHTML=h;document.getElementById('nt'+i).innerHTML=n}
-M.forEach((_,i)=>draw(i));
-
-function drawM2App(idxPt){
-  const mu0=164,t20=144,t0=12,s2=400,pt=M2_PTS[idxPt],t2n=1/(1/t20+pt.n/s2),sd=Math.sqrt(t2n),mun=(mu0/t20+pt.n*pt.yb/s2)*t2n,wp=(1/t20)/(1/t20+pt.n/s2);
-  document.getElementById('vM2').textContent=`n = ${pt.n}`;
-  document.getElementById('lgM2').innerHTML=[['#8d8672','A priori MEP N(164, 144)',1],['#e09f3e',`Verosimilitud (ȳ=${pt.yb.toFixed(2)})`],['#f3dc8a',`Posterior n=${pt.n}`]].map(l=>`<span><i style="${l[2]?'border-top:2px dashed '+l[0]:'background:'+l[0]}"></i>${l[1]}</span>`).join('');
-  document.getElementById('chM2').innerHTML=plotMulti([{fn:normpdf(mu0,t0),col:'#8d8672',dash:'6 4',w:2},{fn:normpdf(pt.yb,Math.sqrt(s2/pt.n)),col:'#e09f3e',w:2},{fn:normpdf(mun,sd),col:'#f3dc8a',w:2.6,fill:1}],115,205,150,'θ verd. = 150','gm2a');
-  document.getElementById('ntM2').innerHTML=`n = <span>${pt.n}</span> · posterior N(<span>${mun.toFixed(2)}</span>, <span>${(sd*sd).toFixed(2)}</span>) · peso previo = <span>${(wp*100).toFixed(1)}%</span>`;
-}
-function drawM1App(idxPt){
-  const a=1.4,b=8.6,pt=M1_PTS[idxPt],an=a+pt.s,bn=b+pt.n-pt.s,med=an/(an+bn),wp=(a+b)/(a+b+pt.n);
-  document.getElementById('vM1').textContent=`n = ${pt.n}`;
-  document.getElementById('lgM1').innerHTML=[['#8d8672','A priori BE(1.4, 8.6)',1],['#e09f3e',`Verosimilitud (${pt.s}/${pt.n})`],['#f3dc8a',`Posterior BE(${an.toFixed(1)}, ${bn.toFixed(1)})`]].map(l=>`<span><i style="${l[2]?'border-top:2px dashed '+l[0]:'background:'+l[0]}"></i>${l[1]}</span>`).join('');
-  document.getElementById('chM1').innerHTML=plotMulti([{fn:bet(a,b),col:'#8d8672',dash:'6 4',w:2},{fn:bet(pt.s+1,pt.n-pt.s+1),col:'#e09f3e',w:2},{fn:bet(an,bn),col:'#f3dc8a',w:2.6,fill:1}],0,0.65,pt.n===14?pt.yb:0.28,pt.n===14?'ȳ = 0.2857':'θ verd. = 0.28','gm1a');
-  document.getElementById('ntM1').innerHTML=`n = <span>${pt.n}</span> · media post. = <span>${med.toFixed(4)}</span> · peso previo = <span>${(wp*100).toFixed(1)}%</span>`;
-}
-drawM2App(0);
-drawM1App(0);
-document.getElementById('snM2').innerHTML=plotMulti([{fn:normpdf(164,12),col:'#8d8672',dash:'6 4',w:2},{fn:normpdf(143.9608,5.5950),col:'#e09f3e',w:2.2},{fn:normpdf(148.4705,1.9728),col:'#f3dc8a',w:2.6,fill:1}],115,205,150,'θ verd. = 150','gm2s');
-document.getElementById('snM1').innerHTML=plotMulti([{fn:bet(1.4,8.6),col:'#8d8672',dash:'6 4',w:2},{fn:bet(5.4,18.6),col:'#e09f3e',w:2.2},{fn:bet(57.4,152.6),col:'#f3dc8a',w:2.6,fill:1}],0,0.65,0.28,'θ verd. = 0.28','gm1s');
-document.getElementById('rgM2').oninput=e=>drawM2App(+e.target.value);
-document.getElementById('rgM1').oninput=e=>drawM1App(+e.target.value);
-
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.m===undefined)return;const i=+t.dataset.m,k=+t.dataset.k;val[i][k]=+t.value;document.getElementById('v'+i+k).textContent=t.value;draw(i)});
-function go(i){cur=Math.max(0,Math.min(sl.length-1,i));sl.forEach((s,j)=>{const o=j-cur;s.style.transform='translateX('+o*45+'vw)';s.style.opacity=Math.abs(o)<1?1:0;s.classList.toggle('on',j==cur)});document.getElementById('bar').style.width=(cur+1)/sl.length*100+'%';document.getElementById('ct').textContent=(cur+1)+' / '+sl.length;document.getElementById('ib').classList.toggle('on',cur>1)}
-function ov(f){document.getElementById('ov').classList.toggle('on',f)}
+function buildIdx(){const it=[];sl.forEach((s,i)=>{if(s.dataset.idx)it.push({l:s.dataset.idx,i});if(s.dataset.met)it.push({l:s.dataset.met,i,m:1})});
+  const met=it.filter(x=>x.m),oth=it.filter(x=>!x.m),c=(x,k)=>`<div class="card sm" onclick="jump(${x.i})"><b>${String(k).padStart(2,'0')}</b>${x.l}</div>`;
+  const html=`<div class="row">${oth.slice(0,2).map((x,k)=>c(x,k+1)).join('')}</div><div class="row">${met.map((x,k)=>`<div class="card mt" onclick="jump(${x.i})"><span class="mk">${k+1}</span><em>MÉTODO</em>${x.l}</div>`).join('')}</div><div class="row">${oth.slice(2).map((x,k)=>c(x,k+3)).join('')}</div>`;
+  $('idxMain').innerHTML=html;$('idxOv').innerHTML=html;}
+function go(i){cur=Math.max(0,Math.min(sl.length-1,i));sl.forEach((s,j)=>{const o=j-cur;s.style.transform=o?'translateX('+o*45+'vw)':'';s.style.opacity=o?0:1;s.classList.toggle('on',j===cur)});
+  $('bar').style.width=(cur+1)/sl.length*100+'%';$('ct').textContent=(cur+1)+' / '+sl.length;$('ib').classList.toggle('on',cur>1);if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1))}
+function ov(f){$('ov').classList.toggle('on',f)}
 function jump(i){ov(0);go(i)}
-document.getElementById('lf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('lgo').innerHTML='<img src="'+r.result+'" alt="Logo UNALM">'};r.readAsDataURL(f)};
-document.getElementById('ib').onclick=()=>ov(1);
-document.getElementById('ov').onclick=e=>{if(e.target.id=='ov')ov(0)};
-document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);
-document.onkeydown=e=>{if(e.key==' '&&(e.target.tagName=='BUTTON'||e.target.type=='range'))return;if(e.key=='ArrowRight'||e.key==' ')go(cur+1);if(e.key=='ArrowLeft')go(cur-1);if(e.key=='Escape')ov(0);if(e.key=='i')ov(1)};
-let tx=0;document.ontouchstart=e=>tx=e.touches[0].clientX;document.ontouchend=e=>{if(e.target.type=='range')return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))};
-function renderLatex(){if(window.renderMathInElement&&!document.body.dataset.kdone){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});document.body.dataset.kdone='1'}}
-window.addEventListener('DOMContentLoaded',renderLatex);window.addEventListener('load',renderLatex);
-(()=>{const cv=document.getElementById('bg'),c=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,mx=-999,my=-999,t=0,cam=0;const ps=[];
-function rs(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,0,0);W=innerWidth;H=innerHeight}
+
+function init(){
+  buildIdx();
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  const on=(id,f)=>{$(id).addEventListener('input',f);f()};
+  on('rgKKT',drawKKT);on('rgRef',drawRef);on('rgPP',drawPP);on('rgQ1',drawQM);on('rgQ2',drawQM);on('rgMM1',drawMM);on('rgMM2',drawMM);
+  on('rgM2',drawM2);on('rgM4',drawM4);on('rgM3',drawM3);on('rgM1',drawM1);
+  drawM5();$('tgA').onclick=()=>{par5='a';drawM5()};$('tgB').onclick=()=>{par5='b';drawM5()};
+  let t5;$('rgM5').addEventListener('input',()=>{clearTimeout(t5);t5=setTimeout(drawM5s,30)});drawM5s();
+  drawStatic();
+  const h=parseInt(location.hash.slice(1));go(isFinite(h)?h-1:0);
+}
+$('ib').onclick=()=>ov(1);$('ov').onclick=e=>{if(e.target.id==='ov')ov(0)};
+$('nx').onclick=()=>go(cur+1);$('pv').onclick=()=>go(cur-1);
+document.addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='Escape')ov(0);if(e.key==='i')ov(1)});
+let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(e.target.closest('input[type=range],.tw,#ov'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+if(document.readyState==='complete')init();else window.addEventListener('load',init);
+
+/* ── Fondo animado ──────────────────────────────────────────── */
+(()=>{const cv=$('bg'),c=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=matchMedia('(max-width:820px)').matches;let W,H,mx=-999,my=-999,t=0,cam=0;const ps=[];
+function rs(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,0,0);W=innerWidth;H=innerHeight}
 rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-for(let i=0;i<75;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.6,z:.3+Math.random()*.7});
+for(let i=0;i<(mob?35:75);i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.6,z:.3+Math.random()*.7});
 function fr(){t++;const dc=(cur*W*.7-cam)*.04;cam+=dc;c.clearRect(0,0,W,H);for(let k=0;k<3;k++){const nx=((W*(.2+.5*k)-cam*(.15+k*.07))%(W*1.8)+W*1.8)%(W*1.8)-W*.4,ny=H*(.3+.25*k),ng=c.createRadialGradient(nx,ny,0,nx,ny,380);ng.addColorStop(0,'rgba(212,175,55,.07)');ng.addColorStop(1,'rgba(212,175,55,0)');c.fillStyle=ng;c.fillRect(0,0,W,H)}
 const g=c.createRadialGradient(mx,my,0,mx,my,260);g.addColorStop(0,'rgba(212,175,55,.14)');g.addColorStop(1,'rgba(212,175,55,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
 c.lineWidth=1;for(let k=0;k<4;k++){c.setLineDash([8,14]);c.lineDashOffset=-t*(.5+k*.25)-cam*.5;c.strokeStyle='rgba(212,175,55,'+(.1+k*.03)+')';c.beginPath();for(let x=0;x<=W;x+=12){const y=H*(.18+.22*k)+Math.sin((x+cam*(.6+k*.2))*.006+t*.008+k*1.7)*45+Math.exp(-Math.pow((x-mx)/160,2))*(my-H*(.18+.22*k))*.08;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
 for(let k=0;k<5;k++){c.save();c.translate(((W*(.86-.4*k)-cam*(.4+k*.1))%(W*1.8)+W*1.8)%(W*1.8)-W*.3,H*(.15+.18*(k%4)));c.rotate(t*.0025*(k%2?-1:1));c.setLineDash([4+k*3,10]);c.lineDashOffset=t*.6;c.strokeStyle='rgba(243,220,138,.16)';c.beginPath();c.ellipse(0,0,90+(k%3)*55,60+(k%3)*38,k,0,6.283);c.stroke();c.restore()}
-c.setLineDash([]);for(const p of ps){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<150){p.vx+=dx/d*.04;p.vy+=dy/d*.04}p.vx*=.99;p.vy*=.99;p.x+=p.vx-dc*p.z+Math.sin(t*.01+p.y)*.05;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0}
-for(let i=0;i<ps.length;i++){const a=ps[i];for(let j=i+1;j<ps.length;j++){const b=ps[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){c.strokeStyle='rgba(212,175,55,'+(.18*(1-d/110))+')';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}const dm=Math.hypot(a.x-mx,a.y-my);if(dm<170){c.strokeStyle='rgba(243,220,138,'+(.5*(1-dm/170))+')';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(mx,my);c.stroke()}c.fillStyle='rgba(243,220,138,.75)';c.beginPath();c.arc(a.x,a.y,a.r,0,6.283);c.fill()}
+c.setLineDash([]);for(const p of ps){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<150&&d>0){p.vx+=dx/d*.04;p.vy+=dy/d*.04}p.vx*=.99;p.vy*=.99;p.x+=p.vx-dc*p.z+Math.sin(t*.01+p.y)*.05;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0}
+for(let i=0;i<ps.length;i++){const a=ps[i];for(let j=i+1;j<ps.length;j++){const b=ps[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){c.strokeStyle='rgba(212,175,55,'+(.18*(1-d/110))+')';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}c.fillStyle='rgba(243,220,138,.75)';c.beginPath();c.arc(a.x,a.y,a.r,0,6.283);c.fill()}
 if(!rm)requestAnimationFrame(fr)}
 rm?fr():requestAnimationFrame(fr)})();
-go(0);
 </script></body></html>

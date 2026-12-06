@@ -1,9 +1,9 @@
-# Modelo 2: Normal con varianza conocida - Principio de Máxima Entropía (MEP) -------------------
+# Modelo 2: Normal con varianza conocida - Principio de Máxima Entropía (MEP) ----
 
 library(ggplot2)
 library(TeachingDemos)
 
-## 1. Datos simulados (adaptación de Gelman et al., 2014, Cap. 2, Ej. 8)
+## 1. Datos simulados (adaptación de Gelman et al., 2014, Cap. 2, Ej. 8) -------
 sigma <- 20
 sigma2 <- sigma^2
 theta.true <- 150
@@ -19,7 +19,7 @@ round(y, 2)
 n
 y.bar
 
-## 2. A priori deducida por MEP con restricciones de desigualdad (KKT)
+## 2. A priori deducida por MEP con restricciones de desigualdad (KKT) ---------
 # Restricciones: E[(theta - 180)^2] <= 400 y E[theta] <= 164
 mu.0 <- 164
 tau2.0 <- 400 - (164 - 180)^2
@@ -28,7 +28,7 @@ mu.0
 tau2.0
 tau.0
 
-## 3. Distribución posterior (n = 10)
+## 3. Distribución posterior (n = 10) ------------------------------------------
 tau2.n <- 1 / (1 / tau2.0 + n / sigma2)
 tau.n <- sqrt(tau2.n)
 mu.n <- (mu.0 / tau2.0 + n * y.bar / sigma2) * tau2.n
@@ -38,7 +38,7 @@ tau2.n
 tau.n
 w.prior
 
-# Verificación numérica de la constante de normalización con integrate()
+### Verificación numérica de la constante de normalización con integrate() -----
 nucleo <- function(theta) {
   exp(-0.5 * ((theta - mu.0)^2 / tau2.0 + n * (theta - y.bar)^2 / sigma2))
 }
@@ -50,31 +50,31 @@ posterior <- function(theta) {
 }
 integrate(posterior, lower = 50, upper = 250)$value
 
-## 4. Estimación puntual bajo funciones de pérdida (n = 10)
-# Pérdida cuadrática (media posterior)
+## 4. Estimación puntual bajo funciones de pérdida (n = 10) --------------------
+### Pérdida cuadrática (media posterior) ---------------------------------------
 theta.est.1 <- mu.n
 theta.est.1
 
-# Pérdida valor absoluto (mediana posterior)
+### Pérdida valor absoluto (mediana posterior) ---------------------------------
 theta.est.2 <- qnorm(0.5, mean = mu.n, sd = tau.n)
 theta.est.2
 
-# Pérdida 0-1 (moda posterior / MAP)
+### Pérdida 0-1 (moda posterior / MAP) -----------------------------------------
 theta.est.3 <- optimize(posterior, interval = c(mu.n - 20, mu.n + 20),
                         maximum = TRUE, tol = 1e-10)$maximum
 theta.est.3
 
-## 5. Intervalos de credibilidad al 95% (n = 10)
-# Intervalo de credibilidad central
+## 5. Intervalos de credibilidad al 95% (n = 10) -------------------------------
+### Intervalo de credibilidad central ------------------------------------------
 q1 <- qnorm(0.025, mean = mu.n, sd = tau.n)
 q2 <- qnorm(0.975, mean = mu.n, sd = tau.n)
 c(q1, q2)
 
-# Intervalo de máxima densidad posterior (HPD)
+### Intervalo de máxima densidad posterior (HPD) -------------------------------
 ic.hpd <- hpd(qnorm, mean = mu.n, sd = tau.n, conf = 0.95)
 ic.hpd
 
-## 6. Simulación de Monte Carlo (n = 10)
+## 6. Simulación de Monte Carlo (n = 10) ---------------------------------------
 m <- 5000
 RNGkind(sample.kind = "Rejection")
 set.seed(500)
@@ -92,7 +92,7 @@ c(h.media = h.media, ee.media = ee.media, h.var = h.var,
   h.prob.160 = h.prob.160, ee.prob.160 = ee.prob.160)
 ic.mc
 
-## 7. Análisis de sensibilidad: muestra pequeña (n = 10) vs. muestra grande (n = 100)
+## 7. Análisis de sensibilidad: muestra pequeña (n = 10) vs. muestra grande (n = 100) ----
 n.g <- length(y.100)
 y.bar.g <- mean(y.100)
 tau2.n.g <- 1 / (1 / tau2.0 + n.g / sigma2)
@@ -105,7 +105,7 @@ q2.g <- qnorm(0.975, mean = mu.n.g, sd = tau.n.g)
 c(n.g = n.g, y.bar.g = y.bar.g, mu.n.g = mu.n.g, tau.n.g = tau.n.g,
   w.prior.g = w.prior.g, q1.g = q1.g, q2.g = q2.g)
 
-## 8. Gráficos con ggplot2
+## 8. Gráficos con ggplot2 -----------------------------------------------------
 grid.theta <- seq(115, 205, length.out = 600)
 df.act <- data.frame(
   theta = rep(grid.theta, 3),

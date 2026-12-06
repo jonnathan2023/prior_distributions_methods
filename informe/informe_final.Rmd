@@ -97,11 +97,11 @@ Ríos Vera, Sebastián & 20211828 \\
 
 ## Introducción y motivación
 
-La inferencia bayesiana da un marco unificado para cuantificar la incertidumbre a través de la teoría de la probabilidad. En contraste con la estadística clásica —donde el parámetro poblacional $\theta$ se concibe como una constante fija desconocida—, el paradigma bayesiano trata a $\theta$ (o al vector de parámetros $\boldsymbol{\theta}$ en modelos multiparamétricos) como una variable aleatoria con una incertidumbre inicial, que va antes de la observación de la muestra $\underline{y} = (y_1, \dots, y_n)$ y se expresa mediante la distribución *a priori* $f(\theta)$ (López De Castilla, 2026). De acuerdo con Gelman et al. (2014), el proceso de análisis bayesiano de datos se da en tres etapas: (i) plantear un modelo probabilístico completo para todas las cantidades observables y no observables; (ii) condicionar en la muestra observada $\underline{y}$ mediante el Teorema de Bayes para obtener e interpretar la distribución posterior $f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)$; y (iii) evaluar el ajuste del modelo y la sensibilidad de las conclusiones ante los supuestos formulados.
+La inferencia bayesiana da un marco unificado para cuantificar la incertidumbre a través de la teoría de la probabilidad. En contraste con la estadística clásica —donde el parámetro poblacional $\theta$ se concibe como una constante fija desconocida—, el paradigma bayesiano trata a $\theta$ (o al vector de parámetros $\boldsymbol{\theta}$ en modelos multiparamétricos) como una variable aleatoria con una incertidumbre inicial, que va antes de la observación de la muestra $\underline{y} = (y_1, \dots, y_n)$ y se expresa mediante la distribución *a priori* $f(\theta)$ (López de Castilla, 2026). De acuerdo con Gelman et al. (2014), el proceso de análisis bayesiano de datos se da en tres etapas: (i) plantear un modelo probabilístico completo para todas las cantidades observables y no observables; (ii) condicionar en la muestra observada $\underline{y}$ mediante el Teorema de Bayes para obtener e interpretar la distribución posterior $f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)$; y (iii) evaluar el ajuste del modelo y la sensibilidad de las conclusiones ante los supuestos formulados.
 
 La distribución *a priori* $f(\theta)$ sintetiza el conocimiento previo (o su ausencia) y, al combinarse con la verosimilitud $L(\theta|\underline{y})$, produce una posterior que pondera información inicial y evidencia muestral (Gelman et al., 2014). Su especificación es el paso más crítico del análisis bayesiano, pues rara vez queda determinada de forma única y una elección poco rigurosa puede sesgar las inferencias, especialmente con muestras pequeñas (Kass & Wasserman, 1996).
 
-Ante la dificultad de elicitar creencias subjetivas, existen reglas formales como la **regla de Jeffreys**, definida a partir de la información de Fisher como $f(\theta) \propto [J(\theta)]^{1/2}$ en el caso uniparamétrico y $f(\boldsymbol{\theta}) \propto |\det(J(\boldsymbol{\theta}))|^{1/2}$ en el multiparamétrico (López De Castilla, 2026). Esta regla garantiza invarianza ante reparametrizaciones uno a uno y sirve como estándar de referencia en muestras grandes (Kass & Wasserman, 1996). Sin embargo, restringirse a Jeffreys o a familias conjugadas resulta insuficiente: la conjugación no indica cómo traducir juicios expertos ni ponderar datos históricos $\underline{y}_0$, mientras que Jeffreys multivariada puede fallar ante parámetros de ruido (*nuisance parameters*), infringir el principio de verosimilitud (Robert, 2007) y requerir verificar la propiedad de la posterior cuando $f(\boldsymbol{\theta})$ es impropia (Gelman et al., 2014).
+Ante la dificultad de elicitar creencias subjetivas, existen reglas formales como la **regla de Jeffreys**, definida a partir de la información de Fisher como $f(\theta) \propto [J(\theta)]^{1/2}$ en el caso uniparamétrico y $f(\boldsymbol{\theta}) \propto |\det(J(\boldsymbol{\theta}))|^{1/2}$ en el multiparamétrico (López de Castilla, 2026). Esta regla garantiza invarianza ante reparametrizaciones uno a uno y sirve como estándar de referencia en muestras grandes (Kass & Wasserman, 1996). Sin embargo, restringirse a Jeffreys o a familias conjugadas resulta insuficiente: la conjugación no indica cómo traducir juicios expertos ni ponderar datos históricos $\underline{y}_0$, mientras que Jeffreys multivariada puede fallar ante parámetros de ruido (*nuisance parameters*), infringir el principio de verosimilitud (Robert, 2007) y requerir verificar la propiedad de la posterior cuando $f(\boldsymbol{\theta})$ es impropia (Gelman et al., 2014).
 
 Con el propósito de abarcar tanto reglas formales objetivas como mecanismos de elicitación subjetiva e integración de información histórica, este trabajo desarrolla en profundidad **cinco métodos**: el **Principio de Máxima Entropía (MEP)**, las ***a priori* de Referencia de Bernardo y Berger**, las ***a priori* de Potencia (*Power Priors*)**, el **Método de Cuantiles (*Quantile Matching*)** y el **Emparejamiento de Momentos (*Moment Matching*)**. Su análisis conjunto permite comprender sus fundamentos matemáticos, contrastar sus propiedades teóricas e ilustrar su desempeño práctico en R.
 
@@ -152,7 +152,7 @@ Finalmente, conviene aclarar que la **conjugación** —propiedad por la cual $f
 
 ## Criterios y propiedades para evaluar una distribución a priori
 
-Dado que no existe una única distribución *a priori* universalmente óptima para todo problema estadístico, evaluar y contrastar distintos métodos de construcción exige definir previamente un conjunto de criterios teóricos rigurosos. Estos criterios permiten juzgar tanto la solidez matemática de la densidad $f(\theta)$ resultante como su comportamiento inferencial al combinarse con la verosimilitud $L(\theta|\underline{y})$, y sustentan la comparación teórica de los cinco métodos que se desarrollan a continuación.
+Dado que no existe una única distribución *a priori* universalmente óptima para todo problema estadístico, evaluar y contrastar distintos métodos de construcción exige definir previamente un conjunto de criterios teóricos rigurosos. Estos criterios permiten juzgar tanto la solidez matemática de la densidad $f(\theta)$ resultante como su comportamiento inferencial al combinarse con la verosimilitud $L(\theta|\underline{y})$, y sustentan la comparación teórica de los cinco métodos que se desarrollan a continuación. Cabe precisar que las cinco propiedades seleccionadas no son las únicas: la literatura discute otros criterios, como la admisibilidad de los estimadores resultantes, la concordancia con la cobertura frecuentista (*probability matching*), la coherencia, la consistencia ante marginalización o la compatibilidad con el principio de verosimilitud (Kass & Wasserman, 1996; Robert, 2007). Se eligieron estas cinco por ser las más pertinentes para contrastar los métodos estudiados en el marco del curso.
 
 ### Propiedades teóricas fundamentales
 
@@ -182,7 +182,7 @@ Una vez construida la distribución *a priori* $f(\theta)$ mediante el método c
 
 2. **Estimación puntual bajo funciones de pérdida:** desde la teoría de la decisión bayesiana, seleccionar un estimador puntual $a$ para $\theta$ equivale a minimizar la pérdida esperada posterior
    $$\rho(a, \underline{y}) = \mathbb{E}[L(\theta, a)|\underline{y}] = \int_{\Theta} L(\theta, a)\,f(\theta|\underline{y})\,d\theta$$
-   asociada a una función de pérdida $L(\theta, a)$ (López De Castilla, 2026). En cada ejercicio se reportan los tres estimadores puntuales clásicos:
+   asociada a una función de pérdida $L(\theta, a)$ (López de Castilla, 2026). En cada ejercicio se reportan los tres estimadores puntuales clásicos:
    - **Media posterior** $\mathbb{E}[\theta|\underline{y}]$: minimiza la pérdida cuadrática $L(\theta, a) = (\theta - a)^2$.
    - **Mediana posterior** (cuantil $0.50$ de $f(\theta|\underline{y})$): minimiza la pérdida de valor absoluto $L(\theta, a) = |\theta - a|$, resultando más robusta frente a asimetrías pronunciadas o colas pesadas.
    - **Moda posterior** (estimador máximo *a posteriori*, MAP): corresponde al valor de máxima densidad de $f(\theta|\underline{y})$ y se asocia con la pérdida $0\text{--}1$.
@@ -197,7 +197,7 @@ Una vez construida la distribución *a priori* $f(\theta)$ mediante el método c
 
 A continuación se desarrollan cinco métodos representativos para construir o calibrar distribuciones *a priori*. Con el propósito de mantener una exposición sistemática y homogénea, cada método se aborda bajo una misma estructura: fundamento teórico, clasificación del método, evaluación de propiedades (ventajas y limitaciones) y escenarios de aplicación idónea. La contrastación directa entre los cinco enfoques se concentra al cierre de esta sección en el cuadro comparativo teórico.
 
-### Maximum Entropy (MEP)
+### Principio de Máxima Entropía (MEP)
 
 #### Fundamento teórico
 
@@ -330,7 +330,7 @@ A la luz de las cinco propiedades evaluadas, el Principio de Máxima Entropía (
 
 Por el contrario, conviene evitar el MEP (o complementarlo con una medida base invariante $f_0(\theta)$) cuando la elección de la escala paramétrica sea arbitraria y resulte crítica la **invarianza ante reparametrizaciones** en el sentido de la Propiedad 3 (Kass & Wasserman, 1996), o cuando exista alto riesgo de conflicto entre la creencia previa y los datos y se prefieran distribuciones de **colas pesadas** según la Propiedad 4 (Robert, 2007).
 
-### Reference Priors (Bernardo & Berger)
+### A priori de Referencia (Bernardo & Berger)
 
 #### Fundamento teórico
 
@@ -340,8 +340,10 @@ Cuando no se dispone de información subjetiva previa o se busca establecer un e
 
 El principio conceptual de Bernardo consiste en elegir aquella distribución *a priori* $f(\theta)$ que maximiza la cantidad esperada de información sobre $\theta$ aportada por la muestra $\underline{y} = (y_1, \dots, y_n)$ conforme crece el tamaño muestral (Robert, 2007). Midiendo la ganancia de conocimiento entre la posterior $f(\theta|\underline{y})$ y la *a priori* $f(\theta)$ a través de la divergencia de Kullback–Leibler:
 $$K_n(f) = \int_{\Theta} f(\theta|\underline{y})\log\left(\frac{f(\theta|\underline{y})}{f(\theta)}\right) d\theta$$
-la *a priori* de referencia se define asintóticamente como la función que maximiza la divergencia esperada respecto a la distribución marginal de los datos $\underline{y}$:
-$$K^*(f) = \lim_{n \to \infty} \mathbb{E}\big[K_n(f)\big]$$
+la *a priori* de referencia se construye a partir de la divergencia esperada respecto a la distribución marginal de los datos $\underline{y}$:
+$$I_n(f) = \mathbb{E}\big[K_n(f)\big], \qquad f_n^* = \arg\max_{f} I_n(f)$$
+Dado que, para un parámetro continuo, $I_n(f)$ crece sin límite cuando $n \to \infty$, la *a priori* de referencia no se define como el maximizador de $\lim_{n \to \infty} I_n(f)$, sino como el límite —calculado sobre compactos $\Theta_r \uparrow \Theta$ y adecuadamente normalizado— de la sucesión de maximizadores $f_n^*$ (Robert, 2007):
+$$f_R(\theta) = \lim_{n \to \infty} f_n^*(\theta)$$
 Maximizar asintóticamente la distancia esperada desde la *a priori* hacia la posterior equivale a minimizar el peso relativo de los supuestos iniciales frente a la verosimilitud $L(\theta|\underline{y})$, formalizando la idea objetiva de permitir que la evidencia muestral domine la inferencia (Robert, 2007).
 
 ##### Caso uniparamétrico y coincidencia con la regla de Jeffreys
@@ -405,7 +407,7 @@ A partir de las propiedades evaluadas, las *a priori* de referencia de Bernardo 
 - **Modelos multiparamétricos con parámetros de ruido (Propiedades 1, 2 y 3):** problemas donde interesa un subconjunto específico de parámetros frente a otros de molestia y la regla multivariada de Jeffreys introduce sesgos marginales (Robert, 2007).
 - **Línea base en análisis de sensibilidad (Propiedades 1 y 4):** referencia objetiva para contrastar cuánto influyen las *a priori* informativas o débilmente informativas propuestas en un estudio aplicado (Gelman et al., 2014).
 
-### Power Priors
+### A priori de Potencia (*Power Priors*)
 
 #### Fundamento teórico
 
@@ -452,7 +454,8 @@ Una propiedad práctica relevante de la *a priori* de potencia con $a_0$ fijo es
 Existen dos grandes estrategias para tratar $a_0$: considerarlo un **parámetro aleatorio** dentro de una especificación jerárquica (por ejemplo, asignando $a_0 \sim \mathcal{BE}(c, c)$ mediante la *normalized power prior*) o fijarlo como un **escalar conocido** acompañado de análisis de sensibilidad y criterios cuantitativos de selección. Ibrahim et al. (2015) recomiendan el enfoque de $a_0$ fijo apoyado en valores guía cuantitativos por su interpretabilidad y viabilidad computacional, destacando dos criterios principales:
 
 - **Criterio de Información de Devianza (DIC):** evalúa el equilibrio entre el ajuste del modelo a los datos actuales y su complejidad efectiva $p_D(a_0)$:
-  $$\text{DIC}(a_0) = \text{Dev}(\overline{\boldsymbol{\theta}}) + 2\,p_D(a_0) = 2\,\mathbb{E}\big[\text{Dev}(\boldsymbol{\theta})\,|\,\underline{y}, \underline{y}_0, a_0\big] - \text{Dev}(\overline{\boldsymbol{\theta}}), \qquad a_{0,\text{DIC}}^{\text{opt}} = \arg\min_{0 \le a_0 \le 1} \text{DIC}(a_0)$$
+  $$\text{DIC}(a_0) = \text{Dev}(\overline{\boldsymbol{\theta}}) + 2\,p_D(a_0) = 2\,\mathbb{E}\big[\text{Dev}(\boldsymbol{\theta})\,|\,\underline{y}, \underline{y}_0, a_0\big] - \text{Dev}(\overline{\boldsymbol{\theta}}),$$
+  $$a_{0,\text{DIC}}^{\text{opt}} = \arg\min_{0 \le a_0 \le 1} \text{DIC}(a_0)$$
   donde $\overline{\boldsymbol{\theta}} = \mathbb{E}[\boldsymbol{\theta}|\underline{y}, \underline{y}_0, a_0]$ y $\text{Dev}(\boldsymbol{\theta}) = -2\log L(\boldsymbol{\theta}|\underline{y})$. En el modelo Bernoulli, mediante la función digamma $\psi(z) = \frac{d}{dz}\log\Gamma(z)$, el DIC admite expresión cerrada con $\mathbb{E}[\text{Dev}(\theta)|\underline{y}, \underline{y}_0, a_0] = -2[s(\psi(\alpha_n) - \psi(\alpha_n + \beta_n)) + (n - s)(\psi(\beta_n) - \psi(\alpha_n + \beta_n))]$ y $\text{Dev}(\overline{\theta}) = -2[s\log\overline{\theta} + (n - s)\log(1 - \overline{\theta})]$; en el modelo Normal de media (intercepto, con medias muestrales $\overline{y}$ y $\overline{y}_0$), se simplifica a $\text{DIC}(a_0) = n\log(2\pi\sigma^2) + \sigma^{-2}\sum_{i=1}^n(y_i - \overline{y})^2 + 2b_0 + (1 - b_0)^2 (\overline{y} - \overline{y}_0)^2/(\sigma^2/n)$ con $b_0 = n/(n + a_0 n_0)$ (Ibrahim et al., 2015).
 - **Criterio de Verosimilitud Marginal (MLC):** mide la compatibilidad predictiva entre la *a priori* de potencia y los datos actuales a través de la evidencia marginal $m(a_0)$:
   $$m(a_0) = \frac{\int_{\Theta} L(\boldsymbol{\theta}|\underline{y})\,\big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta}}{\int_{\Theta} \big[L(\boldsymbol{\theta}|\underline{y}_0)\big]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta}}, \qquad a_{0,\text{MLC}}^{\text{opt}} = \arg\min_{0 < a_0 \le 1} \big[-2\log m(a_0)\big]$$
@@ -473,7 +476,9 @@ Al contrastar la *a priori* de potencia frente a las cinco propiedades teóricas
    - *Limitación:* exige disponer de registros históricos comparables y asumir un vector de parámetros compartido $\boldsymbol{\theta}$ entre $\underline{y}_0$ y $\underline{y}$; ante diferencias estructurales entre estudios se requieren variantes avanzadas como *partial borrowing* o *commensurate power priors*.
 2. **Propiedad matemática (integrabilidad de $f(\boldsymbol{\theta})$ y existencia de posterior propia):**
    - *Ventaja:* al ser una verosimilitud elevada a una potencia, hereda directamente las condiciones de propiedad y normalidad asintótica ($n_0 \to \infty$) de la teoría de verosimilitud; además, si $f_0(\boldsymbol{\theta})$ es propia, tanto la *a priori* de potencia como la posterior son automáticamente propias.
-   - *Limitación:* si $f_0(\boldsymbol{\theta})$ es impropia, debe verificarse la convergencia de $\int_{\Theta} [L(\boldsymbol{\theta}|\underline{y}_0)]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta} < \infty$ (especialmente cuando $a_0$ es muy cercano a cero o $n_0$ es pequeño).
+   - *Limitación:* si $f_0(\boldsymbol{\theta})$ es impropia, debe verificarse la convergencia
+     $$\int_{\Theta} [L(\boldsymbol{\theta}|\underline{y}_0)]^{a_0} f_0(\boldsymbol{\theta})\,d\boldsymbol{\theta} < \infty$$
+     (especialmente cuando $a_0$ es muy cercano a cero o $n_0$ es pequeño).
 3. **Invarianza ante reparametrizaciones:**
    - *Ventaja parcial:* dado que la función de verosimilitud $L(\boldsymbol{\theta}|\underline{y}_0)$ es invariante ante reparametrizaciones uno a uno $\boldsymbol{\omega} = h(\boldsymbol{\theta})$, el factor $[L(\boldsymbol{\theta}|\underline{y}_0)]^{a_0}$ preserva dicha invarianza; la invarianza global de $f(\boldsymbol{\theta}|\underline{y}_0, a_0)$ queda entonces heredada de la *a priori* inicial $f_0(\boldsymbol{\theta})$ (si $f_0$ es invariante, como la regla de Jeffreys, la *a priori* de potencia también lo será).
    - *Limitación:* si se adopta una *a priori* inicial plana impropia $f_0(\boldsymbol{\theta}) \propto 1$, la invarianza se pierde por el factor del Jacobiano en $f_0$.
@@ -493,7 +498,7 @@ La *a priori* de potencia resulta especialmente idónea cuando se cumplen tres c
 
 Por el contrario, conviene evitar la formulación básica —o recurrir a extensiones como *partial borrowing* o *commensurate power priors*— cuando existan cambios estructurales marcados entre los estudios históricos y actuales o cuando los modelos no compartan el mismo vector de parámetros $\boldsymbol{\theta}$ (Ibrahim et al., 2015).
 
-### Quantile Matching
+### Método de Cuantiles (*Quantile Matching*)
 
 #### Fundamento teórico
 
@@ -533,7 +538,7 @@ Siguiendo los tres ejes taxonómicos establecidos:
 - **Modelamiento de parámetros positivos y asimétricos en ingeniería o confiabilidad:** tasas de falla exponenciales, tiempos de supervivencia o probabilidades próximas a los extremos $(0,1)$, donde las medias y desviaciones estándar suelen distorsionar la percepción de asimetría que los cuartiles $Q_1, Q_2, Q_3$ capturan naturalmente (Garthwaite et al., 2005).
 - **Situaciones que exigen validación visual inmediata junto al experto:** aplicaciones en las que interesa mostrar al especialista en tiempo real los cuantiles implicados por la densidad ajustada antes de recoger los datos actuales para corregir inconsistencias antes de la actualización bayesiana (Garthwaite et al., 2005).
 
-### Moment Matching
+### Emparejamiento de Momentos (*Moment Matching*)
 
 #### Fundamento teórico
 
@@ -613,7 +618,7 @@ Resúmenes numéricos previos (media y varianza). \\
 \textbf{Naturaleza constructiva} &
 \textbf{Deduce} la forma exponencial óptima vía variacional. &
 \textbf{Deduce} la forma $f_R(\theta)$ vía información KL. &
-\textbf{Modula} una base previa con $L(\theta|\underline{y}_0)^{a_0}$. &
+\textbf{Construye} la forma vía $f_0(\theta)\,L(\theta|\underline{y}_0)^{a_0}$, modulada por $a_0$. &
 \textbf{Calibra} hiperparámetros de una familia elegida. &
 \textbf{Calibra} hiperparámetros de una familia elegida. \\
 \addlinespace[2pt]
@@ -622,14 +627,14 @@ Bajo a moderado: exige soporte y restricciones finitas. &
 Mínimo: solo modelo muestral y orden de parámetros. &
 Alto: requiere muestra histórica compatible $\underline{y}_0$ y fijar $a_0$. &
 Alto: requiere expertos y al menos $k \ge d$ percentiles. &
-Moderado: requiere conocer o suponer $\mu_0$ y $\sigma_0^2$. \\
+Moderado: requiere conocer o suponer $\mu_0$ y $\tau_0^2$. \\
 \addlinespace[2pt]
 \textbf{Propiedad de $f(\theta)$ y posterior} &
 Propia si las restricciones garantizan finitud de $Z(\boldsymbol{\lambda})$. &
 Generalmente impropia; exige verificar posterior propia. &
 Propia si $f_0(\theta)$ y el núcleo ponderado integran finito. &
 Siempre propia bajo familias integrables válidas. &
-Siempre propia si $\mu_0$ y $\sigma_0^2$ respetan soporte. \\
+Siempre propia si $\mu_0$ y $\tau_0^2$ respetan soporte. \\
 \addlinespace[2pt]
 \textbf{Invarianza a reparametrizaciones} &
 No invariante: la entropía diferencial depende de la escala. &
@@ -648,7 +653,7 @@ Ignora incertidumbre de hiperparámetros; colas fijas de la familia. \\
 \textbf{Tratabilidad analítica y cómputo} &
 Cerrada en familia exponencial; numérica con cotas. &
 Cerrada en exponenciales simples; compleja en multiparamétricos. &
-Rara vez conjugada conjunta; suele exigir integración o MCMC. &
+Cerrada en familias conjugadas con $a_0$ fijo; integración o MCMC si no hay conjugación o $a_0$ es aleatorio. &
 Totalmente conjugada si se calibra familia conjugada. &
 Máxima simplicidad algebraica y conjugación directa. \\
 \addlinespace[2pt]
@@ -671,7 +676,7 @@ El contraste comparativo revela una tensión estructural inevitable entre automa
 
 En esta sección se ilustra el desempeño práctico de cada método de construcción mediante cinco ejercicios independientes en **R**, asignando un único método por modelo paramétrico (sin realizar comparaciones numéricas cruzadas entre métodos). En todos los casos, los datos muestrales $\underline{y}$, los registros históricos $\underline{y}_0$, las cotas previas o los resúmenes elicitados son **simulados** de forma reproducible mediante semilla fija (`set.seed`) o adaptados explícitamente de la literatura declarando los supuestos empleados.
 
-Cada aplicación sigue el protocolo analítico y computacional del curso (López De Castilla, 2026):
+Cada aplicación sigue el protocolo analítico y computacional del curso (López de Castilla, 2026):
 
 1. **Formulación e integración numérica:** se especifica el modelo en tres pasos (distribución fundamental, función de verosimilitud y deducción de la *a priori*), verificando mediante `integrate()` la constante de normalización $k$ y la propiedad de la distribución posterior incluso cuando la *a priori* es impropia o no conjugada.
 2. **Inferencia puntual y por intervalos:** se calculan los estimadores bajo pérdida cuadrática, absoluta y $0\text{--}1$, junto con los intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$ (empleando cuantiles numéricos `q.post` cuando no existe familia cerrada).
@@ -692,7 +697,7 @@ Siguiendo el flujo metodológico estándar en tres pasos, el modelo se formula a
 3. **Deducción de la distribución *a priori* $f(\theta)$ mediante Emparejamiento de Momentos:** sobre el soporte $\Theta = (0, 1)$ se elige la familia conjugada Beta $\theta \sim \mathcal{BE}(\alpha, \beta)$. Igualando sus momentos teóricos con $\mu_0 = 0.136$ y $\tau_0^2 = 0.103^2 = 0.010609$ (verificando $\tau_0^2 < \mu_0(1 - \mu_0) = 0.1175$):
    $$\alpha + \beta = \frac{0.136(1 - 0.136)}{0.103^2} - 1 \approx 10.075$$
    $$\alpha = 0.136 \times 10.075 \approx 1.37, \qquad \beta = 0.864 \times 10.075 \approx 8.70$$
-   Adoptando la calibración redondeada reportada por Gelman et al. (2014, p. 103), se especifica:
+   La calibración reportada por Gelman et al. (2014, p. 103) redondea este resultado a $\alpha + \beta = 10$ ensayos previos equivalentes; la diferencia es despreciable, pues $\mathcal{BE}(1.4, 8.6)$ reproduce prácticamente los mismos momentos objetivo (media $0.140$ frente a $0.136$ y desviación estándar $0.105$ frente a $0.103$). Por ello, y para conservar la comparabilidad directa con la fuente del caso, se adopta dicha calibración redondeada:
    $$\theta \sim \mathcal{BE}(\alpha = 1.4,\; \beta = 8.6), \qquad f(\theta) = \frac{\Gamma(10)}{\Gamma(1.4)\,\Gamma(8.6)}\,\theta^{0.4}(1 - \theta)^{7.6}\,I_{(0, 1)}(\theta)$$
 
 ### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
@@ -903,7 +908,7 @@ Los resultados permiten verificar en la práctica las propiedades del emparejami
 
 Como punto de partida se adapta el **Ejercicio 8 del Capítulo 2 de Gelman et al. (2014, p. 58)** sobre la estimación del peso medio corporal $\theta$ (en libras) en una población universitaria grande. En la formulación original de Gelman et al. (2014), la desviación estándar poblacional es conocida ($\sigma = 20\text{ lb}$, es decir, $\sigma^2 = 400$), se toma como referencia nominal el valor $180\text{ lb}$, se postula directamente una distribución *a priori* $\mathcal{N}(180, 40^2)$ y se evalúa el efecto del tamaño muestral ($n = 10$ frente a $n = 100$) sobre una media muestral $\overline{y} = 150\text{ lb}$.
 
-Para ilustrar de forma rigurosa el **Principio de Máxima Entropía (MEP)** en presencia de **restricciones de desigualdad (KKT)** y ajustarse al protocolo computacional del trabajo, se introducen tres adaptaciones explícitas respecto al enunciado original:
+Para ilustrar de forma rigurosa el **Principio de Máxima Entropía (MEP)** en presencia de **restricciones de desigualdad (KKT)** y ajustarse al protocolo computacional del trabajo, se introducen dos adaptaciones explícitas respecto al enunciado original:
 
 1. **Sustitución de la *a priori* postulada por restricciones en inecuación (información previa supuesta):** un estudio de bienestar universitario no conoce la forma funcional de $f(\theta)$ ni un valor puntual exacto para $\mu_0$, pero dispone de dos cotas estructurales sobre el peso medio $\theta \in \mathbb{R}$ de estudiantes de pregrado:
    - *Cota de dispersión cuadrática respecto al referente nacional ($180\text{ lb}$):* $\mathbb{E}\big[(\theta - 180)^2\big] \le 400\text{ lb}^2$ (ajustada de $40^2$ a $20^2 = 400$ para reflejar una cohorte estudiantil más homogénea que la población adulta total y permitir un compromiso visible entre *a priori* y datos en muestra pequeña).
@@ -1028,7 +1033,7 @@ Como se aprecia en la figura de actualización, la densidad posterior se ubica e
 A partir de $f(\theta|\underline{y})$ se obtienen los resúmenes inferenciales para $n = 10$:
 
 - **Estimación puntual bajo funciones de pérdida:** por la simetría y unimodalidad de la distribución normal posterior, los tres estimadores óptimos coinciden exactamente en $\mu_{10}$: media posterior bajo pérdida cuadrática $= `r round(theta.est.1, 4)`$, mediana posterior bajo pérdida de valor absoluto $= `r round(theta.est.2, 4)`$ y moda posterior (MAP) bajo pérdida $0\text{--}1$ $= `r round(theta.est.3, 4)`$.
-- **Intervalos de credibilidad al $95\%$:** el intervalo de credibilidad central es $[`r round(q1, 4)`,\; `r round(q2, 4)`]$ y el intervalo HPD calculado mediante `hpd(qnorm, ...)` resulta $[`r round(ic.hpd[1], 4)`,\; `r round(ic.hpd[2], 4)`]$ (amplitud $= `r round(q2 - q1, 4)`\text{ lb}$), coincidiendo ambos por simetría y unimodalidad.
+- **Intervalos de credibilidad al $95\%$:** el intervalo de credibilidad central es $[`r round(q1, 4)`,\; `r round(q2, 4)`]$ y el intervalo HPD (calculado con `hpd()`) resulta $[`r round(ic.hpd[1], 4)`,\; `r round(ic.hpd[2], 4)`]$ (amplitud $= `r round(q2 - q1, 4)`\text{ lb}$), coincidiendo ambos por simetría y unimodalidad.
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
 
@@ -1397,7 +1402,8 @@ El modelo queda especificado en tres pasos:
 1. **Distribución fundamental:** para cada lectura $i = 1, \dots, n$,
    $$y_i|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2), \qquad f(y|\mu, \sigma^2) = \frac{1}{\sqrt{2\pi\,\sigma^2}}\exp\left\{-\frac{1}{2\sigma^2}(y - \mu)^2\right\}$$
 2. **Función de verosimilitud:** dada la muestra aleatoria $\underline{y} = (y_1, \dots, y_n)$ con media muestral $\overline{y}$ y cuasivarianza $s^2 = \frac{1}{n-1}\sum_{i=1}^n (y_i - \overline{y})^2$:
-   $$L(\mu, \sigma^2|\underline{y}) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi\,\sigma^2}}\exp\left\{-\frac{1}{2\sigma^2}(y_i - \mu)^2\right\} \propto (\sigma^2)^{-n/2}\exp\left\{-\frac{1}{2\sigma^2}\left[(n - 1)s^2 + n(\mu - \overline{y})^2\right]\right\}$$
+   $$L(\mu, \sigma^2|\underline{y}) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi\,\sigma^2}}\exp\left\{-\frac{1}{2\sigma^2}(y_i - \mu)^2\right\}$$
+   $$\propto (\sigma^2)^{-n/2}\exp\left\{-\frac{1}{2\sigma^2}\left[(n - 1)s^2 + n(\mu - \overline{y})^2\right]\right\}$$
 3. **Deducción de la *a priori* de referencia $f(\mu, \sigma^2)$ (Bernardo & Berger) frente a Jeffreys multivariada:** en la parametrización $\boldsymbol{\theta} = (\mu, \sigma)$, las derivadas segundas esperadas de $\log f(y|\mu, \sigma)$ producen una matriz de información de Fisher diagonal (Robert, 2007):
    $$J(\mu, \sigma) = \begin{pmatrix} 1/\sigma^2 & 0 \\ 0 & 2/\sigma^2 \end{pmatrix}$$
    Si se aplicara directamente la regla multivariada de Jeffreys sin distinguir entre $\mu$ y $\sigma$, resultaría $f_J(\mu, \sigma) \propto |\det J(\mu, \sigma)|^{1/2} \propto \sigma^{-2}$ (equivalente por Jacobiano a $f_J(\mu, \sigma^2) \propto (\sigma^2)^{-3/2}$), cuya posterior marginal para $\mu$ tendría $n$ grados de libertad en lugar de $n - 1$ (Robert, 2007). En cambio, aplicando el procedimiento de referencia de Bernardo y Berger en dos bloques con ordenamiento $(\theta_1 = \mu,\; \theta_2 = \sigma)$:
@@ -1470,7 +1476,7 @@ Al integrar el parámetro de ruido $\sigma^2 \in (0, \infty)$ se obtiene la dist
 $$f(\mu|\underline{y}) = k\left[1 + \frac{n(\mu - \overline{y})^2}{(n - 1)s^2}\right]^{-n/2} \implies \mu|\underline{y} \sim t_{n-1}\!\left(\overline{y} = `r round(y.bar, 4)`,\; \frac{s^2}{n} = `r round(s2 / n, 4)`\right)$$
 donde la integración numérica con `integrate()` sobre todo $\mathbb{R}$ determina la constante normalizadora $k = `r round(k, 4)`$ y verifica $\int_{-\infty}^{\infty} f(\mu|\underline{y})\,d\mu = `r round(int.check, 6)`$.
 
-```{r m4-fig-actualizacion, fig.cap="Modelo 4 (A priori de Referencia): actualización bayesiana marginal de mu con muestra pequeña (n = 10)."}
+```{r m4-fig-actualizacion, fig.cap="Modelo 4 (A priori de Referencia): actualización bayesiana marginal de $\\mu$ con muestra pequeña (n = 10)."}
 grid.mu <- seq(8, 34, length.out = 600)
 dens.t.n <- dt((grid.mu - y.bar) / se.mu, df = n - 1) / se.mu
 dens.norm.cond <- dnorm(grid.mu, mean = y.bar, sd = se.mu)
@@ -1593,7 +1599,7 @@ knitr::kable(
 )
 ```
 
-```{r m4-fig-sensibilidad, fig.cap="Modelo 4 (A priori de Referencia): comparación de la referencia plana y las posteriores marginales de mu para n = 10 y n = 100."}
+```{r m4-fig-sensibilidad, fig.cap="Modelo 4 (A priori de Referencia): comparación de la referencia plana y las posteriores marginales de $\\mu$ para n = 10 y n = 100."}
 dens.t.ng <- dt((grid.mu - y.bar.g) / se.mu.g, df = n.g - 1) / se.mu.g
 df.sens.m4 <- data.frame(
   mu = rep(grid.mu, 3),
@@ -1795,7 +1801,7 @@ a0.opt.mlc.m5 <- a0.fino.m5[which.min(mlc.fino.m5)]
 
 En los datos simulados, la muestra histórica ($n_0 = 60$) presenta una media empírica $\overline{y}_0 = `r round(y0.bar.m5, 4)`$ (con $S_0 = `r round(S0.m5, 2)`$, $P_0 = `r round(P0.m5, 2)`$), mientras que la muestra actual ($n = 15$) registra $\overline{y} = `r round(y.bar.m5, 4)`$ (con $S = `r round(S.m5, 2)`$, $P = `r round(P.m5, 2)`$). Tomando como escenario base de referencia un descuento intermedio $a_0 = 0.50$ —que incorpora $a_0 n_0 = 30$ observaciones históricas efectivas para un total efectivo $n^* = 45$—, la integración numérica con `integrate()` sobre la marginal de $\alpha$ entrega la constante normalizadora $k = `r round(res.base$marg$k, 4)`$ (verificando $\int f(\alpha|\underline{y}, \underline{y}_0, 0.5)\,d\alpha = `r round(int.check.m5, 6)`$).
 
-```{r m5-fig-actualizacion, fig.cap="Modelo 5 (A priori de Potencia): actualización bayesiana marginal de alpha y beta con a0 = 0.50."}
+```{r m5-fig-actualizacion, fig.cap="Modelo 5 (A priori de Potencia): actualización bayesiana marginal de $\\alpha$ y $\\beta$ con $a_0 = 0.50$."}
 marg.prior.05 <- construir_marginal_alpha(0.5 * n0.m5, 0.5 * S0.m5, 0.5 * P0.m5)
 sim.prior.05  <- muestrear_posterior_m5(0.5 * n0.m5, 0.5 * S0.m5, 0.5 * P0.m5, marg.prior.05, m = 5000, seed = 501)
 dens.b.prior  <- function(b) sapply(b, function(bv) mean(dgamma(bv, shape = 0.5 * n0.m5 * sim.prior.05$alpha + c0.m5, rate = 0.5 * S0.m5 + d0.m5)))
@@ -1908,7 +1914,7 @@ knitr::kable(
 )
 ```
 
-```{r m5-fig-sensibilidad, fig.cap="Modelo 5 (A priori de Potencia): sensibilidad de las densidades posteriores marginales de alpha y beta frente al parámetro de descuento a0."}
+```{r m5-fig-sensibilidad, fig.cap="Modelo 5 (A priori de Potencia): sensibilidad de las densidades posteriores marginales de $\\alpha$ y $\\beta$ frente al parámetro de descuento $a_0$."}
 df.sens.m5 <- do.call(rbind, lapply(lista.sens.m5, function(r) {
   lbl <- paste0("a0 = ", sprintf("%.1f", r$a0))
   rbind(

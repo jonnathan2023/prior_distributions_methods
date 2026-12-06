@@ -1,11 +1,9 @@
-# ==============================================================================
-# Modelo 3: Exponencial — f(y|theta) = theta * exp(-theta * y)
-# Método de construcción de la a priori: Quantile Matching (Método de Cuantiles)
-# ==============================================================================
+# Modelo 3: Exponencial - Método de Cuantiles (Quantile Matching) --------------
+# f(y|theta) = theta * exp(-theta * y)
 
 library(ggplot2)
 
-# 1. Calibración de la distribución a priori Gamma por Quantile Matching -------
+## 1. Calibración de la distribución a priori Gamma por Quantile Matching ------
 # Cuartiles elicitados del experto sobre la tasa de fallas theta (fallas / 100 h)
 p.elicit <- c(0.25, 0.50, 0.75)
 Q.elicit <- c(0.50, 1.00, 1.80)
@@ -41,7 +39,7 @@ cat("Cuartiles ajustados:", paste(round(Q.ajus, 4), collapse = ", "), "\n")
 cat("Media previa:", round(media.0, 4), " DE previa:", round(de.0, 4), "\n")
 cat("IC 95% previo: [", round(ic.0[1], 4), ",", round(ic.0[2], 4), "]\n\n")
 
-# 2. Simulación de datos bajo parámetro verdadero conocido ---------------------
+## 2. Simulación de datos bajo parámetro verdadero conocido --------------------
 # Datos simulados: Y_i | theta ~ E(theta) con theta_verdadero = 2.0
 theta.true <- 2.0
 
@@ -55,7 +53,7 @@ sum.y <- sum(y)
 y.bar <- mean(y)
 mle.n <- 1 / y.bar
 
-# 3. Distribución posterior (n = 10): conjugada Gamma e integrate() ------------
+## 3. Distribución posterior (n = 10): conjugada Gamma e integrate() -----------
 alpha.n <- alpha.0 + n
 beta.n  <- beta.0 + sum.y
 w.prior <- beta.0 / (beta.0 + sum.y)
@@ -75,7 +73,7 @@ cat("alpha_n =", round(alpha.n, 4), " beta_n =", round(beta.n, 4),
 cat("Constante k =", formatC(k, format = "e", digits = 4),
     " Integral posterior =", round(int.check, 6), "\n\n")
 
-# 4. Estimación puntual bajo funciones de pérdida e intervalos al 95% ----------
+## 4. Estimación puntual bajo funciones de pérdida e intervalos al 95% ---------
 theta.est.1 <- alpha.n / beta.n
 theta.est.2 <- qgamma(0.5, shape = alpha.n, rate = beta.n)
 theta.est.3 <- optimize(posterior, interval = c(0.01, 5),
@@ -102,7 +100,7 @@ cat("Pérdida 0-1 (Moda / MAP):  ", round(theta.est.3, 4), "\n")
 cat("IC central 95%: [", round(q1, 4), ",", round(q2, 4), "] (amplitud:", round(q2 - q1, 4), ")\n")
 cat("IC HPD 95%:     [", round(ic.hpd[1], 4), ",", round(ic.hpd[2], 4), "] (amplitud:", round(ic.hpd[2] - ic.hpd[1], 4), ")\n\n")
 
-# Gráfico 1: Actualización bayesiana (n = 10)
+### Gráfico 1: Actualización bayesiana (n = 10) --------------------------------
 grid.theta <- seq(0.01, 3.8, length.out = 600)
 df.act <- data.frame(
   theta = rep(grid.theta, 3),
@@ -132,7 +130,7 @@ p1 <- ggplot(df.act, aes(x = theta, y = densidad, color = curva, linetype = curv
   theme_minimal(base_size = 11) +
   theme(legend.position = "top")
 
-# 5. Simulación de Monte Carlo (m = 5000) --------------------------------------
+## 5. Simulación de Monte Carlo (m = 5000) -------------------------------------
 m <- 5000
 RNGkind(sample.kind = "Rejection")
 set.seed(500)
@@ -158,7 +156,7 @@ cat("E[log(theta)|y]  Exacto =", round(log.exact, 4),   " MC =", round(h.log, 4)
 cat("P(theta > 2|y)   Exacto =", round(prob.gt2.exact, 4), " MC =", round(h.prob.gt2, 4), " EE =", round(ee.prob.gt2, 4), "\n")
 cat("IC empírico MC 95%: [", round(ic.mc[1], 4), ",", round(ic.mc[2], 4), "]\n\n")
 
-# 6. Comparación n pequeño (n = 10) vs. n grande (n = 100) ---------------------
+## 6. Comparación n pequeño (n = 10) vs. n grande (n = 100) --------------------
 n.g       <- length(y.100)
 sum.y.g   <- sum(y.100)
 y.bar.g   <- mean(y.100)
@@ -178,7 +176,7 @@ cat("Posterior (n = 100): Media =", round(media.g, 4), " DE =", round(de.g, 4),
     " Peso previo =", round(w.prior.g * 100, 1), "%\n")
 cat("IC 95% (n = 100): [", round(q1.g, 4), ",", round(q2.g, 4), "] (amplitud:", round(q2.g - q1.g, 4), ")\n")
 
-# Gráfico 2: Sensibilidad n = 10 vs. n = 100
+### Gráfico 2: Sensibilidad n = 10 vs. n = 100 ---------------------------------
 df.sens <- data.frame(
   theta = rep(grid.theta, 3),
   densidad = c(

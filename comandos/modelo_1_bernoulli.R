@@ -1,25 +1,25 @@
-# Modelo 1: Bernoulli - Emparejamiento de Momentos (Moment Matching) ---------------------------
+# Modelo 1: Bernoulli - Emparejamiento de Momentos (Moment Matching) -----------
 
 library(ggplot2)
 library(TeachingDemos)
 
-## 1. Datos históricos y calibración a priori por Emparejamiento de Momentos
+## 1. Datos históricos y calibración a priori por Emparejamiento de Momentos ----
 # Caso de tumores en ratas de laboratorio (Gelman et al., 2014, Cap. 5.1, Tabla 5.1)
 mu.0 <- 0.136
 tau.0 <- 0.103
 tau2.0 <- tau.0^2
 
-# Fórmulas de emparejamiento de momentos para Beta(alpha, beta)
+### Fórmulas de emparejamiento de momentos para Beta(alpha, beta) --------------
 suma.hp <- mu.0 * (1 - mu.0) / tau2.0 - 1
 alpha.calc <- mu.0 * suma.hp
 beta.calc <- (1 - mu.0) * suma.hp
 c(suma.hp = suma.hp, alpha.calc = alpha.calc, beta.calc = beta.calc)
 
-# Calibración adoptada reportada en Gelman et al. (2014, p. 103)
+### Calibración adoptada reportada en Gelman et al. (2014, p. 103) -------------
 alpha <- 1.4
 beta <- 8.6
 
-## 2. Datos del experimento actual (n = 14) y distribución posterior
+## 2. Datos del experimento actual (n = 14) y distribución posterior -----------
 n <- 14
 suma.y <- 4
 y.bar <- suma.y / n
@@ -29,7 +29,7 @@ beta.n <- beta + n - suma.y
 w.prior <- (alpha + beta) / (alpha + beta + n)
 c(alpha.n = alpha.n, beta.n = beta.n, w.prior = w.prior)
 
-# Verificación numérica de la constante de normalización k con integrate()
+### Verificación numérica de la constante de normalización k con integrate() ----
 nucleo <- function(theta) {
   theta^(alpha.n - 1) * (1 - theta)^(beta.n - 1)
 }
@@ -41,30 +41,30 @@ posterior <- function(theta) {
 }
 integrate(posterior, lower = 0, upper = 1)$value
 
-## 3. Estimación puntual bajo funciones de pérdida (n = 14)
-# Pérdida cuadrática (media posterior)
+## 3. Estimación puntual bajo funciones de pérdida (n = 14) --------------------
+### Pérdida cuadrática (media posterior) ---------------------------------------
 theta.est.1 <- alpha.n / (alpha.n + beta.n)
 theta.est.1
 
-# Pérdida valor absoluto (mediana posterior)
+### Pérdida valor absoluto (mediana posterior) ---------------------------------
 theta.est.2 <- qbeta(0.5, shape1 = alpha.n, shape2 = beta.n)
 theta.est.2
 
-# Pérdida 0-1 (moda posterior / MAP)
+### Pérdida 0-1 (moda posterior / MAP) -----------------------------------------
 theta.est.3 <- (alpha.n - 1) / (alpha.n + beta.n - 2)
 theta.est.3
 
-## 4. Intervalos de credibilidad al 95% (n = 14)
-# Intervalo de credibilidad central
+## 4. Intervalos de credibilidad al 95% (n = 14) -------------------------------
+### Intervalo de credibilidad central ------------------------------------------
 q1 <- qbeta(0.025, shape1 = alpha.n, shape2 = beta.n)
 q2 <- qbeta(0.975, shape1 = alpha.n, shape2 = beta.n)
 c(q1, q2, amplitud = q2 - q1)
 
-# Intervalo de máxima densidad posterior (HPD)
+### Intervalo de máxima densidad posterior (HPD) -------------------------------
 ic.hpd <- hpd(qbeta, shape1 = alpha.n, shape2 = beta.n, conf = 0.95)
 c(ic.hpd, amplitud = ic.hpd[2] - ic.hpd[1])
 
-## 5. Simulación de Monte Carlo (n = 14)
+## 5. Simulación de Monte Carlo (n = 14) ---------------------------------------
 m <- 5000
 RNGkind(sample.kind = "Rejection")
 set.seed(500)
@@ -89,7 +89,7 @@ c(h.media = h.media, ee.media = ee.media, h.var = h.var,
   h.prob.25 = h.prob.25, ee.prob.25 = ee.prob.25, prob.25.exacta = prob.25.exacta)
 ic.mc
 
-## 6. Análisis de sensibilidad: muestra pequeña (n = 14) vs. muestra grande simulada (n = 200)
+## 6. Análisis de sensibilidad: muestra pequeña (n = 14) vs. muestra grande simulada (n = 200) ----
 theta.true <- 0.28
 n.g <- 200
 RNGkind(sample.kind = "Rejection")
@@ -112,7 +112,7 @@ c(n.g = n.g, suma.y.g = suma.y.g, y.bar.g = y.bar.g,
   media.g = media.g, de.g = de.g, q1.g = q1.g, q2.g = q2.g,
   hpd1.g = ic.hpd.g[1], hpd2.g = ic.hpd.g[2])
 
-## 7. Dos únicos gráficos con ggplot2: Actualización y Sensibilidad
+## 7. Dos únicos gráficos con ggplot2: Actualización y Sensibilidad ------------
 grid.theta <- seq(0.001, 0.70, length.out = 600)
 
 df.act <- data.frame(

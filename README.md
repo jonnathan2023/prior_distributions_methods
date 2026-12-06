@@ -39,6 +39,8 @@ Implementación independiente de un método por modelo paramétrico (integració
 - [x] **Modelo 4 — Normal biparamétrico** $y|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2)$ $\longrightarrow$ *A priori de Referencia (Bernardo & Berger)*
 - [x] **Modelo 5 — Gamma multiparamétrico (2 parámetros)** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Potencia*
 
+> **Paquetes de R requeridos:** `ggplot2` (gráficos) y `TeachingDemos` (intervalos HPD con `hpd()`), además de `rmarkdown` y `knitr` para compilar el informe. Instalación: `install.packages(c("ggplot2", "TeachingDemos", "rmarkdown", "knitr"))`.
+
 ### 3. Cierre y Compilación
 - [x] **Síntesis de resultados, conclusiones, recomendaciones y limitaciones**
 - [x] **Compilación base en R Markdown / XeLaTeX** (`informe/informe_final.pdf`)
