@@ -24,7 +24,7 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 - [x] **Propiedades teóricas fundamentales** (requerimiento de información externa, propiedad matemática/integrabilidad, invarianza ante reparametrizaciones continua y discreta, robustez ante mala especificación/colas y tratabilidad analítica)
 - [x] **Protocolo de herramientas de análisis en R** (actualización gráfica, estimadores bajo pérdidas cuadrática, absoluta y 0–1, intervalos central y HPD al 95%, y análisis de sensibilidad)
 - [x] **Método 1 — Principio de Máxima Entropía (MEP):** cálculo variacional, problemas isoperimétricos, concavidad y condiciones KKT, ejemplos paso a paso (igualdad e inecuaciones) y evaluación de propiedades
-- [ ] **Método 2 — *A priori* de Referencia (Bernardo)**
+- [x] **Método 2 — *A priori* de Referencia (Bernardo & Berger):** información mutua KL esperada, coincidencia uniparamétrica con Jeffreys, separación interés–ruido en dos bloques $(\theta_1, \theta_2)$ y generalización por grupos ordenados y compactos $\Theta_n$
 - [ ] **Método 3 — *A priori* de Potencia (*Power Priors*)**
 - [ ] **Método 4 — Método de Cuantiles (*Quantile Matching*)**
 - [x] **Método 5 — Emparejamiento de Momentos (*Moment Matching*):** deducción cerrada para familias conjugadas (Beta, Gamma, Normal) y evaluación por propiedades
@@ -36,7 +36,7 @@ Implementación independiente de un método por modelo paramétrico (integració
 - [x] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Emparejamiento de Momentos*
 - [x] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Principio de Máxima Entropía (MEP)*
 - [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Método de Cuantiles*
-- [ ] **Modelo 4 — Gamma uniparamétrico** $y|\theta \sim \mathcal{G}(\theta, \beta_0)$ $\longrightarrow$ *A priori de Referencia (Bernardo)*
+- [x] **Modelo 4 — Normal biparamétrico** $y|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2)$ $\longrightarrow$ *A priori de Referencia (Bernardo & Berger)*
 - [ ] **Modelo 5 — Gamma multiparamétrico (2 parámetros)** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Potencia*
 
 ### 3. Cierre y Compilación
@@ -64,7 +64,7 @@ prior_distributions_methods/
 │   ├── modelo_1_bernoulli.R                         # Bernoulli - Emparejamiento de Momentos
 │   ├── modelo_2_normal.R                            # Normal (varianza conocida) - MEP
 │   ├── modelo_3_exponencial.R                       # Exponencial - Método de Cuantiles
-│   ├── modelo_4_gamma_uniparametrico.R              # Gamma uniparamétrico - Referencia
+│   ├── modelo_4_normal_biparametrico.R                # Normal biparamétrico - Referencia
 │   └── modelo_5_gamma_multiparametrico.R            # Gamma multiparamétrico - Power Priors
 │
 ├── presentacion/                                    # Diapositivas de exposición
