@@ -105,7 +105,7 @@ Ante la dificultad de elicitar creencias subjetivas en todo contexto aplicado, s
 
 La literatura bayesiana dispone de una gran variedad de técnicas para construir distribuciones *a priori* más allá de las conjugadas y de Jeffreys. Además de los métodos que se estudiarán en detalle en este trabajo, existen otras propuestas relevantes documentadas en la literatura, entre ellas el principio de razón insuficiente de Laplace, las distribuciones invariantes basadas en medidas de Haar izquierda y derecha, las verosimilitudes trasladadas por los datos, las *a priori* de emparejamiento de cobertura frecuentista (*coverage matching priors*), las *a priori* de máxima información de datos (*MDIP*) de Zellner y la *a priori* universal de Rissanen basada en teoría de codificación (Kass & Wasserman, 1996). A estas se suman las distribuciones *a priori* débilmente informativas y los modelos jerárquicos (Gelman et al., 2014), así como las mixturas de distribuciones conjugadas empleadas para representar creencias iniciales multimodales y otros patrones (López de Castilla Vásquez, 2026).
 
-Con el propósito de abarcar tanto reglas formales objetivas como mecanismos de elicitación subjetiva e integración de información histórica, este trabajo desarrolla en profundidad **cinco métodos**: el **Principio de Máxima Entropía (MEP)**, las ***a priori* de Referencia de Bernardo**, las ***a priori* de Potencia (*Power Priors*)**, el **Método de Cuantiles (*Quantile Matching*)** y el **Emparejamiento de Momentos (*Moment Matching*)**. Su análisis conjunto permite comprender sus fundamentos matemáticos, contrastar sus propiedades teóricas e ilustrar su desempeño práctico en R.
+Con el propósito de abarcar tanto reglas formales objetivas como mecanismos de elicitación subjetiva e integración de información histórica, este trabajo desarrolla en profundidad **cinco métodos**: el **Principio de Máxima Entropía (MEP)**, las ***a priori* de Referencia de Bernardo y Berger**, las ***a priori* de Potencia (*Power Priors*)**, el **Método de Cuantiles (*Quantile Matching*)** y el **Emparejamiento de Momentos (*Moment Matching*)**. Su análisis conjunto permite comprender sus fundamentos matemáticos, contrastar sus propiedades teóricas e ilustrar su desempeño práctico en R.
 
 ## Objetivos del trabajo
 
@@ -115,9 +115,9 @@ Desarrollar el fundamento teórico, clasificar y contrastar bajo propiedades rig
 
 **Objetivos específicos**
 
-1. Desarrollar el fundamento teórico de cinco métodos de construcción de distribuciones *a priori*: Principio de Máxima Entropía (MEP), A priori de Referencia (Bernardo), A priori de Potencia (*Power Priors*), Método de Cuantiles (*Quantile Matching*) y Emparejamiento de Momentos (*Moment Matching*).
+1. Desarrollar el fundamento teórico de cinco métodos de construcción de distribuciones *a priori*: Principio de Máxima Entropía (MEP), A priori de Referencia (Bernardo y Berger), A priori de Potencia (*Power Priors*), Método de Cuantiles (*Quantile Matching*) y Emparejamiento de Momentos (*Moment Matching*).
 2. Contrastar teóricamente los cinco métodos bajo propiedades matemáticas y estadísticas rigurosas: requerimiento de información externa, propiedad matemática de $f(\theta)$ y existencia de una posterior propia, invarianza ante reparametrizaciones, robustez ante mala especificación y tratabilidad analítica.
-3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Gamma uniparamétrico $\mathcal{G}(\theta, \beta_0)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$ y análisis de sensibilidad.
+3. Ilustrar cada método mediante un ejercicio aplicado en R sobre cinco modelos paramétricos —Bernoulli $\mathcal{B}(\theta)$, Normal con varianza conocida $\mathcal{N}(\theta, \sigma^2)$, Exponencial $\mathcal{E}(\theta)$, Normal biparamétrico $\mathcal{N}(\mu, \sigma^2)$ y Gamma multiparamétrico $\mathcal{G}(\alpha, \beta)$—, integrando actualización gráfica, estimación puntual bajo funciones de pérdida, intervalos de credibilidad central y de Máxima Densidad Posterior (HPD) al $95\%$ y análisis de sensibilidad.
 4. Analizar las ventajas, limitaciones y escenarios idóneos de cada método como criterio práctico para la especificación de distribuciones *a priori*.
 
 ## Alcance y estructura del documento
@@ -126,7 +126,7 @@ El documento se organiza en tres secciones principales, complementadas por las f
 
 - **Desarrollo Teórico:** presenta la clasificación general de las distribuciones *a priori* y los criterios teóricos e inferenciales para evaluarlas; desarrolla luego los cinco métodos bajo una misma estructura (fundamento, clasificación, evaluación de propiedades y escenarios idóneos) y concluye con un cuadro comparativo teórico.
 
-- **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con emparejamiento de momentos, Normal con varianza conocida mediante Máxima Entropía, Exponencial con método de cuantiles, Gamma uniparamétrico con *a priori* de referencia y Gamma multiparamétrico con *a priori* de potencia. Cada ejercicio presenta exactamente dos gráficos estándar: actualización bayesiana de $\theta$ y sensibilidad posterior.
+- **Aplicaciones Prácticas en R:** describe la metodología computacional empleada (cálculo numérico de la constante de normalización $k$ mediante `integrate()`, método de Monte Carlo y muestreo de rechazo cuando la posterior carece de forma cerrada) y desarrolla cinco ejercicios independientes, uno por cada método y modelo: Bernoulli con emparejamiento de momentos, Normal con varianza conocida mediante Máxima Entropía, Exponencial con método de cuantiles, Normal biparamétrico con *a priori* de referencia y Gamma multiparamétrico con *a priori* de potencia. Cada ejercicio presenta exactamente dos gráficos estándar: actualización bayesiana y sensibilidad posterior.
 - **Cierre:** sintetiza de forma independiente los hallazgos de cada aplicación, formula conclusiones y recomendaciones basadas en el contraste teórico, y expone las limitaciones del informe.
 
 Yendo con el alcance, la comparación entre los cinco métodos se efectúa **únicamente en el plano teórico**; en la parte práctica, cada aplicación ilustra un solo método para evaluar su comportamiento frente a cambios en el tamaño muestral $n$ (muestra pequeña frente a grande) o en hiperparámetros de control como el factor de descuento $a_0$ que ya se verá luego, sin comparar métodos entre sí a partir de resultados numéricos. Asimismo, todos los conjuntos de datos muestrales $\underline{y}$, los datos históricos $\underline{y}_0$ y la información de expertos (percentiles y momentos objetivo) son **simulados o supuestos**, y se declaran explícitamente como tales en cada aplicación.
@@ -323,19 +323,71 @@ A la luz de las cinco propiedades evaluadas, el Principio de Máxima Entropía (
 
 Por el contrario, conviene evitar el MEP (o complementarlo con una medida base invariante $f_0(\theta)$) cuando la elección de la escala paramétrica sea arbitraria y resulte crítica la **invarianza ante reparametrizaciones** (Propiedad 3; Kass & Wasserman, 1996; Robert, 2007), o cuando exista alto riesgo de conflicto entre la creencia previa y los datos y se prefieran distribuciones de **colas pesadas** (Propiedad 4; Robert, 2007).
 
-### Reference Priors (Bernardo)
+### Reference Priors (Bernardo & Berger)
 
 #### Fundamento teórico
 
-<!-- Maximización de la divergencia esperada de Kullback-Leibler (información mutua) entre f(\theta) y f(\theta|\underline{y}). Relación directa con la regla de Jeffreys en modelos uniparamétricos y su superioridad frente a Jeffreys multivariada en presencia de parámetros de ruido (nuisance parameters). -->
+Cuando no se dispone de información subjetiva previa o se desea construir una distribución *a priori* de mínima influencia, la **regla de Jeffreys** $f(\boldsymbol{\theta}) \propto |\det(J(\boldsymbol{\theta}))|^{1/2}$ constituye el punto de partida estándar en modelos regulares. Sin embargo, en presencia de múltiples parámetros $\boldsymbol{\theta} \in \Theta \subset \mathbb{R}^k$, dicha regla trata todas las coordenadas de manera simétrica y no distingue entre los **parámetros de interés** y los **parámetros de ruido** (*nuisance parameters*), lo cual puede generar inferencias marginales subóptimas o inconsistentes —como ocurre en el problema de Neyman–Scott o en la estimación de $\|\boldsymbol{\theta}\|^2$ bajo normalidad multivariada (Robert, 2007, Sec. 3.5.3–3.5.4; López de Castilla Vásquez, 2026)—. Para superar esta limitación, Bernardo (1979) y posteriormente Berger y Bernardo (1989, 1992a, 1992b, citados en Robert, 2007) propusieron el método de las **distribuciones *a priori* de referencia** (*reference priors*), en el cual la especificación previa depende tanto de la distribución fundamental $f(y|\boldsymbol{\theta})$ como del orden de importancia inferencial entre los parámetros.
+
+##### Criterio de información mutua (divergencia esperada de Kullback–Leibler)
+
+La idea formal del método consiste en seleccionar la distribución *a priori* $f(\theta)$ que maximiza la cantidad esperada de información sobre $\theta$ que aportan los datos $\underline{y}_{1:n} = (y_1, \dots, y_n)$ cuando el tamaño muestral crece indefinidamente (Bernardo, 1979, citado en Robert, 2007). Midiendo dicha ganancia informativa mediante la divergencia de Kullback–Leibler entre la distribución posterior $f(\theta|\underline{y}_{1:n})$ y la distribución *a priori* $f(\theta)$:
+$$K_n(f) = \int_{\Theta} f(\theta|\underline{y}_{1:n})\log\left(\frac{f(\theta|\underline{y}_{1:n})}{f(\theta)}\right) d\theta$$
+la *a priori* de referencia se define como aquella función que maximiza el límite asintótico de su valor esperado respecto a la distribución marginal de la muestra (Robert, 2007, Sec. 3.5.4):
+$$K^*(f) = \lim_{n \to \infty} \mathbb{E}\big[K_n(f)\big]$$
+De esta forma, maximizar la discrepancia asintótica esperada entre la *a priori* y la posterior equivale a minimizar el peso relativo de la especificación inicial frente a la evidencia contenida en la muestra, formalizando el criterio objetivo de «dejar que los datos dominen la inferencia» (Gelman et al., 2014; Robert, 2007).
+
+##### Caso uniparamétrico y coincidencia con la regla de Jeffreys
+
+En modelos con un único parámetro $\theta \in \Theta \subset \mathbb{R}$ sin parámetros de ruido y bajo condiciones estándar de regularidad asintótica, la maximización de $K^*(f)$ reproduce exactamente la **regla de Jeffreys** en espacios continuos (Kass & Wasserman, 1996; Robert, 2007):
+$$f(\theta) \propto \big[J(\theta)\big]^{1/2}, \qquad J(\theta) = -\mathbb{E}_{y|\theta}\!\left[\frac{\partial^2 \log f(y|\theta)}{\partial \theta^2}\right]$$
+y coincide con la asignación uniforme cuando $\Theta$ es finito (Robert, 2007). En particular, para el modelo Bernoulli $\mathcal{B}(\theta)$ se recupera la distribución propia $\mathcal{BE}(1/2, 1/2)$, para un parámetro de localización puro resulta la densidad plana $f(\theta) \propto 1$, y para un parámetro de escala $\sigma > 0$ se obtiene $f(\sigma) \propto \sigma^{-1}$ (Gelman et al., 2014; Robert, 2007).
+
+##### Caso biparamétrico: separación entre parámetro de interés y parámetro de ruido
+
+Cuando el vector paramétrico se descompone en dos componentes $\boldsymbol{\theta} = (\theta_1, \theta_2)$, donde $\theta_1$ es el **parámetro de interés** y $\theta_2$ actúa como **parámetro de ruido**, el método de Bernardo y Berger evita las paradojas de Jeffreys multivariada mediante un procedimiento secuencial en dos etapas (Robert, 2007, Sec. 3.5.4):
+
+1. **Condicional sobre el parámetro de ruido:** fijando el parámetro de interés $\theta_1$, se deriva la distribución *a priori* condicional de referencia $f(\theta_2|\theta_1)$ aplicando la regla de Jeffreys unidimensional sobre $\theta_2$ a partir de la componente correspondiente de la matriz de información de Fisher:
+   $$f(\theta_2|\theta_1) \propto \big[J_{22}(\theta_1, \theta_2)\big]^{1/2}$$
+2. **Marginalización y obtención de la componente de interés:** se integra el parámetro de ruido para construir el modelo efectivo $\tilde{f}(y|\theta_1) = \int f(y|\theta_1, \theta_2)\,f(\theta_2|\theta_1)\,d\theta_2$ (o, cuando $f(\theta_2|\theta_1)$ resulta impropia, restringiendo la integración a una sucesión anidada de conjuntos compactos $\Theta_k \uparrow \Theta$ y tomando el límite; Berger & Bernardo, 1989, citado en Robert, 2007). Aplicando luego la regla de Jeffreys unidimensional a $\tilde{f}(y|\theta_1)$ se deduce la densidad marginal $f(\theta_1)$ y se conforma la *a priori* conjunta $f(\theta_1, \theta_2) = f(\theta_1)\,f(\theta_2|\theta_1)$.
+
+Como ilustración directa en el **modelo Normal biparamétrico** $y|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2)$, en la parametrización $(\mu, \sigma)$ la matriz de información de Fisher es diagonal, $J(\mu, \sigma) = \text{diag}(1/\sigma^2,\; 2/\sigma^2)$ (Robert, 2007, Ej. 3.5.6; López de Castilla Vásquez, 2026). Si se aplicara Jeffreys multivariada sin jerarquía entre parámetros se obtendría $f_J(\mu, \sigma) \propto |\det J(\mu, \sigma)|^{1/2} \propto \sigma^{-2}$, equivalente por Jacobiano a $f_J(\mu, \sigma^2) \propto (\sigma^2)^{-3/2}$, lo cual altera los grados de libertad de la inferencia marginal sobre $\mu$. En contraste, el ordenamiento $(\theta_1 = \mu,\; \theta_2 = \sigma)$ asigna $f(\sigma|\mu) \propto \sigma^{-1}$ (sobre compactos) y conduce a la *a priori* de referencia $f_R(\mu, \sigma) \propto \sigma^{-1}$, equivalente mediante la transformación $\sigma^2 = g(\sigma)$ con Jacobiano $|d\sigma/d\sigma^2| = (2\sigma)^{-1}$ a:
+$$f(\mu, \sigma^2) \propto \frac{1}{\sigma^2} = (\sigma^2)^{-1}, \qquad \mu \in \mathbb{R},\; \sigma^2 > 0$$
+reproduciendo exactamente la distribución no informativa de independencia empleada en el curso y garantizando la calibración exacta $t_{n-1}$ para $\mu|\underline{y}$ (Gelman et al., 2014; López de Castilla Vásquez, 2026; Robert, 2007).
+
+De manera conceptual, Berger y Bernardo (1992b, citado en Robert, 2007) extienden este esquema a $k$ parámetros particionando $\boldsymbol{\theta}$ en $m$ grupos ordenados de importancia inferencial $(\boldsymbol{\theta}_{(1)}, \dots, \boldsymbol{\theta}_{(m)})$: el algoritmo opera de forma recursiva hacia atrás desde el bloque menos prioritario ($\boldsymbol{\theta}_{(m)}$) hasta el bloque principal ($\boldsymbol{\theta}_{(1)}$), condicionando sucesivamente sobre subbloques de la inversa de $J(\boldsymbol{\theta})$ y aproximando las integrales divergentes mediante compactos crecientes $\Theta_k \uparrow \Theta$. Cuando no existe una jerarquía sustantiva natural, se recomienda tratar cada coordenada como un grupo separado en lugar de colapsar todos los parámetros en la regla conjunta de Jeffreys (Robert, 2007).
 
 #### Clasificación del método
 
-<!-- Método formal, no informativo / objetivo. Construye la forma de la a priori sin información externa; suele ser impropia, por lo que se debe verificar que la posterior sea propia. Depende del orden de importancia de los parámetros (parámetro de interés vs. de ruido). -->
+De acuerdo con la taxonomía del trabajo, el método de Bernardo y Berger genera distribuciones *a priori* **no informativas (u objetivas)** orientadas a servir como estándar de referencia neutral (Gelman et al., 2014; Kass & Wasserman, 1996). Según el origen de la información previa, constituye una **regla formal** derivada íntegramente de la distribución muestral $f(y|\boldsymbol{\theta})$ y del ordenamiento inferencial del problema, sin requerir elicitación subjetiva ni datos históricos $\underline{y}_0$ (Robert, 2007). Por su naturaleza constructiva, el método **construye la forma funcional** de $f(\boldsymbol{\theta})$ directamente mediante el criterio asintótico de Kullback–Leibler y la información de Fisher, en lugar de calibrar hiperparámetros dentro de una familia postulada.
 
 #### Evaluación de propiedades (ventajas y limitaciones)
 
+Al contrastar el método frente a las cinco propiedades teóricas fundamentales se observan las siguientes ventajas y limitaciones:
+
+1. **Requerimiento de información externa:**
+   - *Ventaja:* no exige datos históricos ni juicios subjetivos externos, derivando $f(\boldsymbol{\theta})$ de manera sistemática únicamente a partir del modelo probabilístico $f(\underline{y}|\boldsymbol{\theta})$ y de la jerarquía de parámetros de interés frente a parámetros de ruido (Robert, 2007).
+   - *Limitación:* la solución obtenida depende explícitamente de cómo se ordene e interprete el problema inferencial; distintos ordenamientos entre parámetros de interés y de ruido pueden producir distintas *a priori* de referencia (Robert, 2007, Ej. 3.5.12).
+2. **Propiedad matemática (integrabilidad de $f(\boldsymbol{\theta})$ y existencia de posterior propia):**
+   - *Ventaja:* logra inferencias marginales consistentes en modelos donde la regla multivariada de Jeffreys introduce sesgos o paradojas en presencia de parámetros de ruido (Robert, 2007).
+   - *Limitación:* las *a priori* de referencia son con frecuencia **impropias** ($\int_{\Theta} f(\boldsymbol{\theta})\,d\boldsymbol{\theta} = \infty$), lo que obliga a recurrir a sucesiones de compactos $\Theta_k \uparrow \Theta$ durante su deducción y a demostrar analítica o numéricamente que la distribución posterior resultante sea propia para el tamaño muestral disponible (Gelman et al., 2014; Robert, 2007).
+3. **Invarianza ante reparametrizaciones:**
+   - *Ventaja parcial:* en modelos uniparamétricos (donde coincide con Jeffreys) satisface plenamente la invarianza continua ante transformaciones uno a uno diferenciables; en modelos multiparamétricos preserva la invarianza bajo transformaciones biyectivas aplicadas **dentro de cada bloque** ordenado de parámetros (Robert, 2007, Sec. 3.5.4).
+   - *Limitación:* no es invariante ante reparametrizaciones que mezclen parámetros pertenecientes a distintos niveles de importancia (entre un grupo de interés y un grupo de ruido), y al basarse en la información de Fisher puede vulnerar el principio de verosimilitud cuando $J(\boldsymbol{\theta})$ depende del diseño o regla de parada del muestreo (Kass & Wasserman, 1996; Robert, 2007, Ej. 3.5.7).
+4. **Robustez ante mala especificación y comportamiento en las colas:**
+   - *Ventaja:* al evitar concentraciones subjetivas fuertes y dejar que la verosimilitud domine la posterior, ofrece un marco robusto frente a creencias previas mal especificadas y exhibe, en modelos uniparamétricos y de localización–escala, una estrecha concordancia asintótica con la cobertura frecuentista (como las *matching priors* de Welch y Peers; Gelman et al., 2014; Robert, 2007, Sec. 3.5.5).
+   - *Limitación:* por su carácter frecuentemente impropio, no admite análisis estándar de sensibilidad mediante cotas de vecindades $\epsilon$-contaminadas sin generar rangos triviales ($-\infty$ y $+\infty$; Kass & Wasserman, 1996).
+5. **Tratabilidad analítica:**
+   - *Ventaja:* en modelos regulares de localización–escala como el Normal biparamétrico, la *a priori* de referencia $f(\mu, \sigma^2) \propto \sigma^{-2}$ produce factorizaciones condicionales y marginales analíticamente cerradas ($\sigma^2|\underline{y} \sim \text{Inv-}\chi^2$, $\mu|\sigma^2, \underline{y} \sim \mathcal{N}$ y $\mu|\underline{y} \sim t_{n-1}$; Gelman et al., 2014; López de Castilla Vásquez, 2026).
+   - *Limitación:* en modelos generales con varios grupos o sin información de Fisher diagonal, calcular las esperanzas inversas recursivas y las constantes normalizadoras posteriores resulta algebraicamente complejo y requiere integración numérica o simulación computacional (Robert, 2007).
+
 #### Escenarios de aplicación idónea
+
+A partir de las propiedades evaluadas, las *a priori* de referencia de Bernardo y Berger resultan especialmente recomendables en tres escenarios:
+
+- **Ausencia de información previa fiable o exigencia de objetividad (Propiedades 1 y 4):** estudios científicos, regulatorios o exploratorios donde se busca un estándar formal de mínima influencia para que los datos dominen la distribución posterior (Gelman et al., 2014; Kass & Wasserman, 1996).
+- **Modelos multiparamétricos con parámetros de ruido (Propiedades 1, 2 y 3):** situaciones en las que un parámetro tiene prioridad inferencial frente a otros de molestia —como la media $\mu$ frente a la varianza desconocida $\sigma^2$ en el modelo Normal— y la regla multivariada de Jeffreys conduce a grados de libertad inadecuados o paradojas de marginalización (Robert, 2007).
+- **Línea base para análisis de sensibilidad (Propiedades 1 y 4):** como punto de referencia neutral para contrastar cuánto modifican los resultados posteriores las distribuciones *a priori* informativas o débilmente informativas propuestas en un problema aplicado (Gelman et al., 2014).
 
 ### Power Priors
 
@@ -892,15 +944,240 @@ El contraste evidencia con nitidez las propiedades del método MEP en la prácti
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
 
-## Modelo 4: Modelo Gamma uniparamétrico — \texorpdfstring{$y|\theta \sim \mathcal{G}(\theta, \beta_0)$}{y|theta ~ G(theta, beta0)}
+## Modelo 4: Modelo Normal biparamétrico — \texorpdfstring{$y|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2)$}{y|(mu, sigma2) ~ N(mu, sigma2)}
 
-<!-- Sugerencia: Aplicar A priori de Referencia (Bernardo) con tasa \beta_0 conocida y parámetro de forma desconocido \theta > 0 (en modelos uniparamétricos coincide con la regla de Jeffreys: f(\theta) \propto [J(\theta)]^{1/2} = [\psi_1(\theta)]^{1/2}, donde \psi_1 es la función trigamma; alternativamente, si se fija la forma \alpha_0 y se estima la tasa \theta, resulta f(\theta) \propto \theta^{-1}). Al ser impropia y no conjugada para \theta, verificar que la posterior sea propia y calcular k mediante integrate() junto con muestreo de rechazo. -->
+### Planteamiento del ejercicio y deducción de la a priori de referencia \texorpdfstring{$f(\mu, \sigma^2)$}{f(mu, sigma2)}
 
-### Planteamiento del ejercicio y deducción de la a priori de referencia \texorpdfstring{$f(\theta)$}{f(theta)}
+Para ilustrar la construcción de una **distribución *a priori* de referencia de Bernardo y Berger** en presencia de un parámetro de ruido (*nuisance parameter*), se adapta el planteamiento clásico del modelo Normal biparamétrico presentado en **Gelman et al. (2014, Cap. 3, Sec. 3.2, pp. 64--67)** y **López de Castilla Vásquez (2026, Unidad 3)**, junto con la derivación de referencia desarrollada en **Robert (2007, Cap. 3, Sec. 3.5.4, Ej. 3.5.6)**. Considérese la calibración de un sensor óptico de laboratorio cuyas lecturas de desviación $y_i$ (en nanosegundos respecto a un patrón nominal) siguen una distribución normal con media desconocida $\mu \in \mathbb{R}$ —**parámetro de interés** principal— y varianza desconocida $\sigma^2 > 0$ —**parámetro de ruido**—, sin disponer de información previa sustantiva confiable antes del experimento.
 
-### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
+Con el fin de contrastar el comportamiento inferencial de la *a priori* de referencia frente al tamaño muestral bajo parámetros verdaderos conocidos, se simulan en R observaciones independientes desde $y_i|(\mu_{\text{verdadero}}, \sigma_{\text{verdadero}}^2) \sim \mathcal{N}(25,\; 10^2)$ (`set.seed(2026)`), evaluando primero una muestra piloto pequeña ($n = 10$) y luego una muestra ampliada ($n = 100$) que extiende la primera.
+
+Siguiendo el flujo metodológico del curso (López de Castilla Vásquez, 2026), el modelo se especifica en tres pasos:
+
+1. **Distribución fundamental:** para cada lectura $i = 1, \dots, n$,
+   $$y_i|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2), \qquad f(y|\mu, \sigma^2) = \frac{1}{\sqrt{2\pi\,\sigma^2}}\exp\left\{-\frac{1}{2\sigma^2}(y - \mu)^2\right\}$$
+2. **Función de verosimilitud:** dada la muestra aleatoria $\underline{y} = (y_1, \dots, y_n)$ con media muestral $\overline{y}$ y cuasivarianza $s^2 = \frac{1}{n-1}\sum_{i=1}^n (y_i - \overline{y})^2$:
+   $$L(\mu, \sigma^2|\underline{y}) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi\,\sigma^2}}\exp\left\{-\frac{1}{2\sigma^2}(y_i - \mu)^2\right\} \propto (\sigma^2)^{-n/2}\exp\left\{-\frac{1}{2\sigma^2}\left[(n - 1)s^2 + n(\mu - \overline{y})^2\right]\right\}$$
+3. **Deducción de la *a priori* de referencia $f(\mu, \sigma^2)$ (Bernardo & Berger) frente a Jeffreys multivariada:** en la parametrización $\boldsymbol{\theta} = (\mu, \sigma)$, las derivadas segundas esperadas de $\log f(y|\mu, \sigma)$ producen una matriz de información de Fisher diagonal (Robert, 2007, Ej. 3.5.6):
+   $$J(\mu, \sigma) = \begin{pmatrix} 1/\sigma^2 & 0 \\ 0 & 2/\sigma^2 \end{pmatrix}$$
+   Si se aplicara directamente la regla multivariada de Jeffreys sin distinguir entre $\mu$ y $\sigma$, resultaría $f_J(\mu, \sigma) \propto |\det J(\mu, \sigma)|^{1/2} \propto \sigma^{-2}$ (equivalente por Jacobiano a $f_J(\mu, \sigma^2) \propto (\sigma^2)^{-3/2}$), cuya posterior marginal para $\mu$ tendría $n$ grados de libertad en lugar de $n - 1$ (Robert, 2007). En cambio, aplicando el procedimiento de referencia de Bernardo y Berger en dos bloques con ordenamiento $(\theta_1 = \mu,\; \theta_2 = \sigma)$:
+   - Fijado $\mu$, la distribución condicional de referencia para el parámetro de ruido $\sigma$ es $f(\sigma|\mu) \propto [J_{22}(\mu, \sigma)]^{1/2} \propto \sigma^{-1}$ (definida como límite sobre compactos $[-M_k, M_k]\times [c_k^{-1}, c_k]$).
+   - Al integrar el parámetro de ruido sobre los compactos y aplicar la regla de Jeffreys al modelo marginal efectivo de localización, se obtiene la *a priori* de referencia conjunta $f_R(\mu, \sigma) \propto \sigma^{-1}$ (Robert, 2007).
+   - Pasando a la parametrización del curso $(\mu, \sigma^2)$ mediante $\sigma = (\sigma^2)^{1/2}$ con Jacobiano $|d\sigma/d\sigma^2| = \frac{1}{2\sigma}$, resulta la **a priori de referencia**:
+     $$f(\mu, \sigma^2) = f_R(\mu, \sqrt{\sigma^2})\left|\frac{d\sigma}{d\sigma^2}\right| \propto \frac{1}{\sigma} \cdot \frac{1}{2\sigma} \propto \frac{1}{\sigma^2} = (\sigma^2)^{-1}, \qquad \mu \in \mathbb{R},\; \sigma^2 > 0$$
+     que coincide con la distribución no informativa de independencia empleada en el curso (Gelman et al., 2014; López de Castilla Vásquez, 2026). Aunque $f(\mu, \sigma^2)$ es **impropia** ($\int_0^\infty\int_{-\infty}^\infty \sigma^{-2}\,d\mu\,d\sigma^2 = \infty$), la posterior conjunta es **propia** siempre que $n \ge 2$ y $s^2 > 0$.
+
+### Obtención de la posterior \texorpdfstring{$f(\mu, \sigma^2|\protect\underline{y})$}{f(mu, sigma2|y)} e inferencia marginal en R
+
+```{r m4-datos-posterior}
+library(ggplot2)
+
+mu.true <- 25
+sigma.true <- 10
+sigma2.true <- sigma.true^2
+
+RNGkind(sample.kind = "Rejection")
+set.seed(2026)
+y.100 <- rnorm(100, mean = mu.true, sd = sigma.true)
+y <- y.100[1:10]
+
+n <- length(y)
+y.bar <- mean(y)
+s2 <- var(y)
+s <- sqrt(s2)
+se.mu <- s / sqrt(n)
+
+nucleo.mu <- function(mu) {
+  (1 + n * (mu - y.bar)^2 / ((n - 1) * s2))^(-n / 2)
+}
+k <- 1 / integrate(nucleo.mu, lower = -Inf, upper = Inf)$value
+posterior.mu <- function(mu) k * nucleo.mu(mu)
+int.check <- integrate(posterior.mu, lower = -Inf, upper = Inf)$value
+
+esperado.mu <- function(mu) mu * posterior.mu(mu)
+mu.est.1 <- integrate(esperado.mu, lower = -Inf, upper = Inf)$value
+
+cuantiles.mu <- function(mu, q) {
+  integrate(posterior.mu, lower = -Inf, upper = mu)$value - q
+}
+mu.est.2 <- uniroot(cuantiles.mu, interval = c(y.bar - 30, y.bar + 30),
+                    q = 0.5, tol = 1e-10)$root
+mu.est.3 <- optimize(posterior.mu, interval = c(y.bar - 20, y.bar + 20),
+                     maximum = TRUE, tol = 1e-10)$maximum
+
+q1 <- uniroot(cuantiles.mu, interval = c(y.bar - 40, y.bar + 40),
+              q = 0.025, tol = 1e-10)$root
+q2 <- uniroot(cuantiles.mu, interval = c(y.bar - 40, y.bar + 40),
+              q = 0.975, tol = 1e-10)$root
+
+q.post <- function(p, a, b) {
+  uniroot(cuantiles.mu, interval = c(a, b), q = p, tol = 1e-10)$root
+}
+if (requireNamespace("TeachingDemos", quietly = TRUE)) {
+  ic.hpd <- TeachingDemos::hpd(q.post, conf = 0.95, a = y.bar - 40, b = y.bar + 40)
+} else {
+  opt.hpd <- optimize(function(u) q.post(u + 0.95, y.bar - 40, y.bar + 40) -
+                        q.post(u, y.bar - 40, y.bar + 40),
+                      interval = c(0, 0.05), tol = 1e-10)
+  ic.hpd <- c(q.post(opt.hpd$minimum, y.bar - 40, y.bar + 40),
+              q.post(opt.hpd$minimum + 0.95, y.bar - 40, y.bar + 40))
+}
+```
+
+Para la muestra pequeña de tamaño $n = 10$, los valores simulados fueron `r paste(round(y, 2), collapse = ", ")`, con media muestral $\overline{y} = `r round(y.bar, 4)`$, cuasivarianza $s^2 = `r round(s2, 4)`$ y error estándar $s/\sqrt{n} = `r round(se.mu, 4)`$. Combinando la verosimilitud normal con la *a priori* de referencia $f(\mu, \sigma^2) \propto (\sigma^2)^{-1}$, la distribución posterior conjunta se factoriza exactamente como $f(\mu, \sigma^2|\underline{y}) = f(\mu|\sigma^2, \underline{y})\,f(\sigma^2|\underline{y})$ (Gelman et al., 2014; López de Castilla Vásquez, 2026):
+$$\sigma^2|\underline{y} \sim \text{Inv-}\chi^2(n - 1,\; s^2) = \text{Inv-}\chi^2(9,\; `r round(s2, 4)`), \qquad \mu|\sigma^2, \underline{y} \sim \mathcal{N}\!\left(`r round(y.bar, 4)`,\; \frac{\sigma^2}{10}\right)$$
+Al integrar el parámetro de ruido $\sigma^2 \in (0, \infty)$ se obtiene la distribución posterior marginal cerrada del parámetro de interés $\mu$:
+$$f(\mu|\underline{y}) = k\left[1 + \frac{n(\mu - \overline{y})^2}{(n - 1)s^2}\right]^{-n/2} \implies \mu|\underline{y} \sim t_{n-1}\!\left(\overline{y} = `r round(y.bar, 4)`,\; \frac{s^2}{n} = `r round(s2 / n, 4)`\right)$$
+donde la integración numérica con `integrate()` sobre todo $\mathbb{R}$ determina la constante normalizadora $k = `r round(k, 4)`$ y verifica $\int_{-\infty}^{\infty} f(\mu|\underline{y})\,d\mu = `r round(int.check, 6)`$.
+
+```{r m4-fig-actualizacion, fig.cap="Modelo 4 (A priori de Referencia): actualización bayesiana marginal de mu con muestra pequeña (n = 10)."}
+grid.mu <- seq(8, 34, length.out = 600)
+dens.t.n <- dt((grid.mu - y.bar) / se.mu, df = n - 1) / se.mu
+dens.norm.cond <- dnorm(grid.mu, mean = y.bar, sd = se.mu)
+prior.ref.nivel <- rep(0.015, length(grid.mu))
+
+df.act.m4 <- data.frame(
+  mu = rep(grid.mu, 3),
+  densidad = c(prior.ref.nivel, dens.norm.cond, dens.t.n),
+  curva = factor(
+    rep(c("A priori de referencia plana",
+          "Verosimilitud condicional (s^2 fijo)",
+          "Posterior marginal t9 (n = 10)"),
+        each = length(grid.mu)),
+    levels = c("A priori de referencia plana",
+               "Verosimilitud condicional (s^2 fijo)",
+               "Posterior marginal t9 (n = 10)")
+  )
+)
+
+ggplot(df.act.m4, aes(x = mu, y = densidad, color = curva, linetype = curva)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = mu.true, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#E67E22", "#1F4E79")) +
+  labs(x = expression(mu ~ "(media poblacional)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Como ilustra el gráfico de actualización, al partir de una *a priori* de referencia plana para $\mu$, la distribución posterior queda centrada enteramente en la evidencia muestral ($\overline{y} = `r round(y.bar, 4)`$) sin sesgo de localización previo; a la vez, integrar la incertidumbre sobre $\sigma^2$ ensancha las colas de la posterior marginal $t_{9}$ respecto a la aproximación normal condicional con $s^2$ fijo.
+
+A partir de $f(\mu|\underline{y})$ se obtienen los resúmenes inferenciales para $n = 10$:
+
+- **Estimación puntual bajo funciones de pérdida:** por simetría y unimodalidad de la distribución $t_9$, los tres estimadores óptimos coinciden exactamente en $\overline{y}$: media posterior bajo pérdida cuadrática $= `r round(mu.est.1, 4)`$, mediana posterior bajo pérdida de valor absoluto $= `r round(mu.est.2, 4)`$ y moda posterior (MAP) bajo pérdida $0\text{--}1$ $= `r round(mu.est.3, 4)`$.
+- **Intervalos de credibilidad al $95\%$:** el intervalo de credibilidad central calculado por inversión numérica de cuantiles es $[`r round(q1, 4)`,\; `r round(q2, 4)`]$ (que coincide con $\overline{y} \pm t_{9, 0.975}\,s/\sqrt{n}$), y el intervalo HPD obtenido mediante `hpd(q.post, ...)` resulta $[`r round(ic.hpd[1], 4)`,\; `r round(ic.hpd[2], 4)`]$ (amplitud $= `r round(q2 - q1, 4)`$), conteniendo al valor verdadero $\mu_{\text{verdadero}} = 25$.
 
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
+
+```{r m4-montecarlo}
+m <- 5000
+RNGkind(sample.kind = "Rejection")
+set.seed(500)
+chi2.sim <- rchisq(m, df = n - 1)
+sigma2.sim <- (n - 1) * s2 / chi2.sim
+mu.sim <- rnorm(m, mean = y.bar, sd = sqrt(sigma2.sim / n))
+
+media.mu.exacta <- y.bar
+var.mu.exacta <- ((n - 1) / (n - 3)) * (s2 / n)
+media.s2.exacta <- ((n - 1) / (n - 3)) * s2
+prob.25.exacta <- 1 - pt((25 - y.bar) / se.mu, df = n - 1)
+
+h.mu <- mean(mu.sim)
+ee.mu <- sqrt(var(mu.sim) / m)
+h.var.mu <- var(mu.sim)
+h.s2 <- mean(sigma2.sim)
+ee.s2 <- sqrt(var(sigma2.sim) / m)
+h.prob.25 <- mean(mu.sim > 25)
+ee.prob.25 <- sqrt(var(mu.sim > 25) / m)
+ic.mc.mu <- quantile(mu.sim, probs = c(0.025, 0.975))
+
+tab.mc.m4 <- data.frame(
+  Cantidad = c(
+    "$\\mathbb{E}[\\mu|\\underline{y}]$",
+    "$\\text{Var}(\\mu|\\underline{y})$",
+    "$\\mathbb{E}[\\sigma^2|\\underline{y}]$",
+    "$\\Pr(\\mu > 25|\\underline{y})$"
+  ),
+  Exacto = sprintf("%.4f", c(media.mu.exacta, var.mu.exacta, media.s2.exacta, prob.25.exacta)),
+  MonteCarlo = sprintf("%.4f", c(h.mu, h.var.mu, h.s2, h.prob.25)),
+  EE_MC = c(sprintf("%.4f", ee.mu), "--", sprintf("%.4f", ee.s2), sprintf("%.4f", ee.prob.25))
+)
+
+knitr::kable(
+  tab.mc.m4,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r"),
+  col.names = c("Cantidad inferencial", "Valor exacto", "Estimación MC ($\\bar{h}$)", "Error estándar ($EE_{\\bar{h}}$)"),
+  caption = "Modelo 4: verificación del método de Monte Carlo por composición (m = 5000) frente a valores analíticos exactos (n = 10)."
+)
+```
+
+Siguiendo la estrategia multiparamétrica por composición (`set.seed(500)`), se simularon $m = 5{,}000$ pares $(\mu^{(j)}, (\sigma^2)^{(j)})$ generando primero $(\sigma^2)^{(j)} \sim \text{Inv-}\chi^2(9, s^2)$ y luego $\mu^{(j)}|\sigma^{2(j)} \sim \mathcal{N}(\overline{y}, \sigma^{2(j)}/10)$ (Gelman et al., 2014). Los estimadores Monte Carlo reproducen con precisión los valores analíticos exactos —incluida la varianza marginal de la $t_9$, $\frac{n-1}{n-3}\frac{s^2}{n}$, y la media posterior de $\sigma^2$— dentro de sus respectivos errores estándar, con intervalo empírico al $95\%$ de $[`r round(ic.mc.mu[1], 4)`,\; `r round(ic.mc.mu[2], 4)`]$ para $\mu|\underline{y}$.
+
+Finalmente, se contrasta la muestra pequeña ($n = 10$) frente a la muestra grande ($n = 100$) generada bajo $\mu_{\text{verdadero}} = 25$ y $\sigma_{\text{verdadero}}^2 = 100$.
+
+```{r m4-tabla-sensibilidad}
+n.g <- length(y.100)
+y.bar.g <- mean(y.100)
+s2.g <- var(y.100)
+s.g <- sqrt(s2.g)
+se.mu.g <- s.g / sqrt(n.g)
+de.mu.marg <- sqrt(var.mu.exacta)
+de.mu.marg.g <- sqrt(((n.g - 1) / (n.g - 3)) * (s2.g / n.g))
+
+q1.g <- y.bar.g + qt(0.025, df = n.g - 1) * se.mu.g
+q2.g <- y.bar.g + qt(0.975, df = n.g - 1) * se.mu.g
+
+tab.sens.m4 <- data.frame(
+  Escenario = c("A priori de referencia", "Posterior ($n = 10$, $t_9$)", "Posterior ($n = 100$, $t_{99}$)"),
+  Media_mu = c("--", sprintf("%.4f", y.bar), sprintf("%.4f", y.bar.g)),
+  DE_mu = c("$\\infty$", sprintf("%.4f", de.mu.marg), sprintf("%.4f", de.mu.marg.g)),
+  s2_obs = c("--", sprintf("%.4f", s2), sprintf("%.4f", s2.g)),
+  IC_95 = c(
+    "$(-\\infty, +\\infty)$",
+    paste0("[", sprintf("%.4f", q1), ", ", sprintf("%.4f", q2), "]"),
+    paste0("[", sprintf("%.4f", q1.g), ", ", sprintf("%.4f", q2.g), "]")
+  ),
+  Longitud_IC = c("$\\infty$", sprintf("%.4f", q2 - q1), sprintf("%.4f", q2.g - q1.g))
+)
+
+knitr::kable(
+  tab.sens.m4,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r", "c", "r"),
+  col.names = c("Escenario", "$\\mathbb{E}[\\mu|\\underline{y}]$", "$DE(\\mu|\\underline{y})$", "$s^2$", "IC / HPD 95\\% ($\\mu$)", "Amplitud"),
+  caption = "Modelo 4: sensibilidad de la distribución posterior marginal de mu frente al tamaño muestral (n = 10 vs. n = 100)."
+)
+```
+
+```{r m4-fig-sensibilidad, fig.cap="Modelo 4 (A priori de Referencia): comparación de la referencia plana y las posteriores marginales de mu para n = 10 y n = 100."}
+dens.t.ng <- dt((grid.mu - y.bar.g) / se.mu.g, df = n.g - 1) / se.mu.g
+df.sens.m4 <- data.frame(
+  mu = rep(grid.mu, 3),
+  densidad = c(prior.ref.nivel, dens.t.n, dens.t.ng),
+  escenario = factor(
+    rep(c("A priori de referencia plana", "Posterior marginal (n = 10)", "Posterior marginal (n = 100)"),
+        each = length(grid.mu)),
+    levels = c("A priori de referencia plana", "Posterior marginal (n = 10)", "Posterior marginal (n = 100)")
+  )
+)
+
+ggplot(df.sens.m4, aes(x = mu, y = densidad, color = escenario, linetype = escenario)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = mu.true, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#2E86C1", "#1B4F72")) +
+  labs(x = expression(mu ~ "(media poblacional)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Los resultados muestran en la práctica las propiedades del método de referencia de Bernardo y Berger:
+
+- **Consistencia al crecer $n$:** al pasar de $n = 10$ a $n = 100$, la media posterior de $\mu$ se aproxima con rapidez al parámetro verdadero $\mu_{\text{verdadero}} = 25$ ($\overline{y}_{100} = `r round(y.bar.g, 4)`$), la cuasivarianza muestral converge hacia $\sigma_{\text{verdadero}}^2 = 100$ ($s^2_{100} = `r round(s2.g, 4)`$) y la amplitud del intervalo al $95\%$ se reduce a menos de un tercio (de $`r round(q2 - q1, 4)`$ a $`r round(q2.g - q1.g, 4)`$).
+- **Propiedades verificadas:** aunque $f(\mu, \sigma^2) \propto \sigma^{-2}$ es **impropia** y no aporta información subjetiva externa, genera una posterior **propia** desde $n \ge 2$ y una marginal exacta $t_{n-1}$ sobre el parámetro de interés $\mu$, evitando la subestimación de incertidumbre que produciría la regla multivariada de Jeffreys sin jerarquía entre parámetros.
 
 ## Modelo 5: Modelo Gamma multiparamétrico — \texorpdfstring{$y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$}{y|(alpha, beta) ~ G(alpha, beta)}
 
