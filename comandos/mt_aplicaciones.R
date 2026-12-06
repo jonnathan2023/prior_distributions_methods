@@ -1,9 +1,11 @@
 # Aplicaciones de los métodos para hallar distribuciones a priori
 
-# Método 1 --------------------------------------------------------------------------------------
+# Modelo 1: Bernoulli - Emparejamiento de Momentos (Moment Matching) ---------------------------
 
-# Método 2 --------------------------------------------------------------------------------------
+# Modelo 2: Normal con varianza conocida - Máxima Entropía (MaxEnt) ----------------------------
 
-# Método 3 --------------------------------------------------------------------------------------
+# Modelo 3: Exponencial - Método de Cuantiles (Quantile Matching) ------------------------------
 
-# Método 4 --------------------------------------------------------------------------------------
+# Modelo 4: Gamma uniparamétrico - A priori de Referencia (Bernardo) ---------------------------
+
+# Modelo 5: Gamma multiparamétrico (2 parámetros) - A priori de Potencia (Power Priors) --------
