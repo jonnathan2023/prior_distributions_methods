@@ -1,0 +1,933 @@
+Contenido tipeada::::
+=================
+% 
+% ESTADÍSTICA BAYESIANA - NOTACIÓN Y FORMULARIO COMPLETO DEL CURSO
+% Autor de las diapositivas: Dr. Carlos López de Castilla Vásquez
+% Institución: Universidad Nacional Agraria La Molina (UNALM) - 2026-2
+%
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\geometry{margin=2.5cm}
+
+\title{\textbf{Estadística Bayesiana: Compendio Fiel de Notación y Teoría}\\
+\large Unidades 1 a 6}
+\author{Dr. Carlos López de Castilla Vásquez\\
+Universidad Nacional Agraria La Molina (UNALM) - 2026-2}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% UNIDAD 1: INTRODUCCIÓN
+% ==============================================================================
+\section{Unidad 1: Introducción a la Estadística Bayesiana}
+
+\subsection{Antecedentes Históricos}
+\begin{itemize}
+    \item La estadística Bayesiana le debe su nombre al trabajo pionero del reverendo Thomas Bayes titulado: \textit{An Essay towards solving a Problem in the Doctrine of Chances}, publicado póstumamente en 1764.
+    \item El artículo fue enviado a la Real Sociedad de Londres por Richard Price en 1763, quien escribió:
+    \begin{quote}
+    ``\textit{Yo ahora le mando un ensayo que he encontrado entre los papeles de nuestro fallecido amigo Thomas Bayes y el cual, en mi opinión, tiene un gran mérito y bien merece ser preservado...}''
+    \end{quote}
+    \item Aunque la obra de Thomas Bayes data ya de más de dos siglos, la estadística Bayesiana es relativamente nueva y actualmente ostenta un gran desarrollo, aunque no ajena también a grandes controversias.
+\end{itemize}
+
+\subsection{Incertidumbre y Enfoques de Probabilidad}
+La Estadística es el estudio de la \textit{incertidumbre}. Una forma de lidiar con ella es pensar en las probabilidades.
+Existen tres enfoques diferentes para definir probabilidades:
+\begin{enumerate}
+    \item \textbf{Definición clásica:} Se basa en la suposición de que cada resultado es igualmente probable.
+    \item \textbf{Definición frecuentista:} Requiere que se tenga una secuencia hipotética de eventos infinitos.
+    \item \textbf{Definición Bayesiana:} Se basa en una perspectiva \textit{personal}, donde la probabilidad es una medida del conocimiento que se tiene sobre un fenómeno de interés. Se trata de un enfoque \textit{subjetivo}, pero que puede funcionar bien en una base estadística rigurosa, y que conduce a resultados mucho más intuitivos en comparación al enfoque frecuentista.
+\end{enumerate}
+
+\subsection{Teorema de Bayes para Eventos}
+Sean $A$ y $B$ dos eventos con $\Pr(B) > 0$, entonces:
+\[
+\Pr(A|B) = \frac{\Pr(B|A)\,\Pr(A)}{\Pr(B)}
+\]
+Si se tiene $k$ eventos $A_1, \dots, A_k$, los cuales constituyen una partición del espacio muestral $\Omega$:
+\[
+\Pr(A_i|B) = \frac{\Pr(B|A_i)\,\Pr(A_i)}{\Pr(B)} = \frac{\Pr(B|A_i)\,\Pr(A_i)}{\sum_{j=1}^k \Pr(B|A_j)\,\Pr(A_j)}
+\]
+donde $\Pr(B) = \sum_{j=1}^k \Pr(B|A_j)\,\Pr(A_j)$ se le conoce como \textbf{probabilidad total}.
+
+\subsubsection*{Ejemplo 1: Transmisión de señales}
+\begin{itemize}
+    \item Un transmisor está enviando un mensaje mediante un código binario con señales de 0 y 1.
+    \item Cada señal transmitida debe pasar por dos relevadores antes de llegar finalmente al receptor.
+    \item En cada relevador, la probabilidad de que la señal enviada sea diferente de la señal recibida (inversión de señal) es de $0.10$. Los relevadores funcionan independientemente uno de otro.
+    \item El $60\%$ de todas las señales enviadas desde el transmisor son 1.
+    \item Si un 1 es recibido por el receptor, ¿cuál es la probabilidad de que haya sido enviado realmente un 1?
+\end{itemize}
+
+\subsection{Fundamentos de la Inferencia Bayesiana}
+\begin{itemize}
+    \item Los objetivos en la estadística Bayesiana son \textbf{representar y actualizar} la incertidumbre asociada a un parámetro $\theta$.
+    \item Un punto importante en la definición clásica de inferencia es que el parámetro $\theta$ es considerado como \textbf{constante}.
+    \item La diferencia fundamental entre la teoría clásica y la Bayesiana está en que en la Bayesiana $\theta$ es considerado una \textbf{variable aleatoria}.
+    \item La incertidumbre inicial sobre $\theta$ se representa usando una distribución inicial o \textbf{distribución a priori} $f(\theta)$.
+    \item El proceso de actualización de la distribución a priori se realiza incorporando la información contenida en los datos, lo que permite hallar la \textbf{distribución posterior} para $\theta$.
+\end{itemize}
+
+\subsection{Teorema de Bayes para Variables Continuas y Discretas}
+El teorema de Bayes en términos de funciones de probabilidad o densidad se formula como:
+\[
+f(\theta|\underline{y}) = \frac{f(\underline{y}|\theta)\,f(\theta)}{f(\underline{y})}
+\]
+La distribución marginal para $y$, llamada \textbf{distribución predictiva a priori}, se obtiene de la siguiente manera:
+\[
+f(y) = \begin{cases}
+\displaystyle \sum_{\theta} f(y|\theta)\,f(\theta), & \text{si } \theta \text{ es discreta} \\[10pt]
+\displaystyle \int_{\theta} f(y|\theta)\,f(\theta)\,d\theta, & \text{si } \theta \text{ es continua}
+\end{cases}
+\]
+
+\subsection{Elementos del Modelo Bayesiano}
+\begin{itemize}
+    \item \textbf{Distribución a priori $f(\theta)$:} Representa lo que es conocido de $\theta$ antes de observar los datos y se denota por $f(\theta)$.
+    \item \textbf{Distribución posterior $f(\theta|\underline{y})$:} Representa lo que se conoce de $\theta$ después de observar los datos y se denota por $f(\theta|\underline{y})$.
+    \item \textbf{Distribución muestral $f(y|\theta)$:} Incorpora la información proporcionada por los datos. En muchos casos la distribución muestral se reemplaza por la \textbf{función de verosimilitud} $L(\theta|\underline{y})$ en el teorema de Bayes cuando se dispone de una muestra aleatoria.
+    \item \textbf{Núcleo de la distribución posterior:}
+    \[
+    f(\theta|\underline{y}) \propto f(\underline{y}|\theta)\,f(\theta) \quad \text{o bien} \quad f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)
+    \]
+\end{itemize}
+
+\subsubsection*{Ejemplo 2: Modelo Bernoulli}
+Suponga que se toma una muestra aleatoria de tamaño $n$ desde la distribución:
+\[
+y|\theta \sim \mathcal{B}(\theta)
+\]
+y que a priori $\theta \sim \mathcal{BE}(\alpha, \beta)$. Hallar la distribución posterior $\theta|\underline{y}$.
+
+\subsubsection*{Ejemplo 3: Modelo Poisson}
+Suponga que se toma una muestra aleatoria de tamaño $n$ desde la distribución:
+\[
+y|\lambda \sim \mathcal{P}(\lambda)
+\]
+y que a priori $\lambda \sim \mathcal{G}(\alpha, \beta)$. Hallar la distribución posterior $\lambda|\underline{y}$.
+
+\subsection{Distribución Predictiva Posterior}
+Luego de obtener la distribución posterior es posible realizar el proceso de predicción sobre una cantidad no observable $\tilde{y}$ que se define a partir de la distribución muestral.
+Algunas opciones son:
+\[
+\tilde{y} = \tilde{y}_i, \qquad \tilde{y} = \sum_{i=1}^m \tilde{y}_i, \qquad \tilde{y} = \frac{1}{m}\sum_{i=1}^m \tilde{y}_i
+\]
+La \textbf{distribución predictiva posterior} se define como:
+\[
+f(\tilde{y}|\underline{y}) = \begin{cases}
+\displaystyle \sum_{\theta} f(\tilde{y}|\theta)\,f(\theta|\underline{y}), & \text{si } \theta \text{ es discreta} \\[10pt]
+\displaystyle \int_{\theta} f(\tilde{y}|\theta)\,f(\theta|\underline{y})\,d\theta, & \text{si } \theta \text{ es continua}
+\end{cases}
+\]
+
+\subsubsection*{Ejemplo 4: Distribución predictiva posterior modelo Bernoulli}
+Considerar el modelo Bernoulli del ejemplo 2. Hallar la distribución predictiva posterior para $\tilde{y} = \tilde{y}_i$, un nuevo ensayo de Bernoulli.
+
+\subsubsection*{Ejemplo 5: Distribución predictiva posterior modelo Poisson}
+Considerar el modelo de Poisson del ejemplo 3. Hallar la distribución predictiva posterior para $\tilde{y} = \sum_{i=1}^m \tilde{y}_i$, el número total de eventos de interés en una nueva muestra $\tilde{y}_1, \dots, \tilde{y}_m$. Asumir que $\alpha$ es un número entero.
+
+\newpage
+% ==============================================================================
+% UNIDAD 2: MODELOS UNIPARAMÉTRICOS
+% ==============================================================================
+\section{Unidad 2: Modelos Uniparamétricos}
+
+\subsection{Modelo Bernoulli}
+Se tiene una secuencia de ensayos independientes de Bernoulli $\underline{y} = (y_1, \dots, y_n)$.
+La función de verosimilitud es:
+\[
+L(\theta|\underline{y}) = \theta^{\sum_{i=1}^n y_i}\,(1-\theta)^{n - \sum_{i=1}^n y_i}
+\]
+Si la distribución a priori conjugada es $\theta \sim \mathcal{BE}(\alpha, \beta)$, entonces la distribución posterior es:
+\[
+\theta|\underline{y} \sim \mathcal{BE}\left(\alpha_n = \sum_{i=1}^n y_i + \alpha, \;\; \beta_n = n - \sum_{i=1}^n y_i + \beta\right)
+\]
+La distribución predictiva posterior para $\tilde{y} = \sum_{i=1}^m \tilde{y}_i$, el número de éxitos en una nueva muestra de tamaño $m$, es Beta-Binomial:
+\[
+\tilde{y}|\underline{y} \sim \mathcal{BB}(m, \alpha_n, \beta_n)
+\]
+
+\subsubsection*{Ejemplo 6: Tratamiento para cáncer}
+Un médico propone un nuevo tratamiento para una forma de cáncer. Sea $\theta$ la proporción de pacientes con el nuevo tratamiento que sobreviven más de seis meses. Se considera que $\theta \sim \mathcal{BE}(\alpha = 3, \beta = 7)$.
+\begin{enumerate}
+    \item Una muestra de 15 pacientes recibió el tratamiento y 9 sobrevivieron más de seis meses. Hallar la distribución posterior $\theta|\underline{y}$.
+    \item Calcular la probabilidad posterior que la proporción de pacientes con el nuevo tratamiento que sobreviven más de seis meses sea mayor del $60\%$ ($\Pr(\theta > 0.60 | \underline{y})$).
+    \item ¿Cuál es la probabilidad que en una nueva muestra de 5 pacientes solo 2 de ellos sobrevivan más de seis meses? ($\Pr(\tilde{y}=2 | \underline{y})$).
+\end{enumerate}
+
+\subsection{Modelo Normal}
+
+\subsubsection{Caso 1: Modelo normal con varianza conocida}
+Se tiene una muestra $\underline{y} = (y_1, \dots, y_n)$ obtenida a partir de la distribución normal:
+\[
+f(y|\theta) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left\{ -\frac{1}{2\sigma^2}(y - \theta)^2 \right\}
+\]
+La función de verosimilitud es:
+\[
+L(\theta|\underline{y}) \propto \exp\left\{ -\frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \theta)^2 \right\} \propto \exp\left\{ -\frac{n}{2\sigma^2}\left(\theta^2 - 2\theta\bar{y}\right) \right\}
+\]
+La distribución a priori conjugada es:
+\[
+\theta \sim \mathcal{N}(\mu_0, \tau_0^2)
+\]
+La distribución posterior es:
+\[
+\theta|\underline{y} \sim \mathcal{N}\left(
+\mu_n = \frac{\frac{1}{\tau_0^2}\mu_0 + \frac{n}{\sigma^2}\bar{y}}{\frac{1}{\tau_0^2} + \frac{n}{\sigma^2}}, \quad
+\tau_n^2 = \frac{1}{\frac{1}{\tau_0^2} + \frac{n}{\sigma^2}}
+\right)
+\]
+La distribución predictiva posterior para una nueva observación $\tilde{y} = \tilde{y}_i$ es:
+\[
+\tilde{y}|\underline{y} \sim \mathcal{N}\left(\mu_n, \;\; \tau_n^2 + \sigma^2\right)
+\]
+
+\subsubsection*{Ejemplo 7: Presión sanguínea}
+Un pequeño estudio piloto evaluó la efectividad de una droga experimental en el control de la presión sanguínea de pacientes con moderada hipertensión. El cambio en la presión sanguínea de los pacientes (en mmHg) después de tomar la droga tiene una distribución normal con media desconocida y variancia 25.
+El experimento fue llevado a cabo con una muestra de 8 pacientes obteniéndose los siguientes resultados (valores negativos significan que la droga disminuyó la presión sanguínea, valores positivos que la incrementó): $-3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9$ y $-8.9$.
+\begin{enumerate}
+    \item Obtener la distribución posterior para la media a partir de una distribución a priori $\theta \sim \mathcal{N}(0, 100)$.
+    \item Calcular la probabilidad posterior de que el cambio promedio en la presión sanguínea de los pacientes sea menor que cero ($\Pr(\theta < 0 | \underline{y})$).
+    \item Hallar la distribución predictiva posterior para el cambio en la presión sanguínea de un nuevo paciente. Calcular la probabilidad que la droga disminuya su presión sanguínea.
+\end{enumerate}
+
+\subsubsection{Caso 2: Modelo normal con media conocida}
+La función de verosimilitud para $\underline{y} = (y_1, \dots, y_n)$ es:
+\[
+L(\sigma^2|\underline{y}) \propto (\sigma^2)^{-n/2} \exp\left\{ -\frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \theta)^2 \right\}
+\]
+La distribución a priori conjugada es la distribución $\chi^2$-inversa escalada:
+\[
+\sigma^2 \sim \text{Inv-}\chi^2(\upsilon_0, \sigma_0^2)
+\]
+La distribución posterior es:
+\[
+\sigma^2|\underline{y} \sim \text{Inv-}\chi^2\left(
+\upsilon_n = \upsilon_0 + n, \quad
+\sigma_n^2 = \frac{\upsilon_0\sigma_0^2 + \sum_{i=1}^n (y_i - \theta)^2}{\upsilon_n}
+\right)
+\]
+
+\subsubsection*{Ejemplo 8: Máquina empaquetadora}
+Una máquina empaqueta un determinado producto de tal manera que el peso de los paquetes se distribuye normalmente con una media igual a 500 gramos.
+Últimamente se ha recibido un número importante de quejas relacionadas al peso de los paquetes por lo que se considera la posibilidad que el proceso no se encuentre funcionando de forma correcta. El proceso de control de calidad toma en cuenta la variabilidad que es un indicador de confiabilidad del producto. Se considera que el proceso se encuentra bajo control cuando la varianza no supera los $0.05 \text{ gramos}^2$.
+Se elige al azar una muestra de 14 paquetes cuyos pesos (en gramos) son:
+$499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85, 500.27, 499.75, 499.81, 499.95$.
+Suponga que a priori: $\sigma^2 \sim \text{Inv-}\chi^2(\upsilon_0 = 4, \sigma_0^2 = 0.025)$.
+\begin{enumerate}
+    \item Hallar la distribución posterior $\sigma^2|\underline{y}$.
+    \item Calcular la probabilidad posterior que el proceso se encuentre fuera de control ($\Pr(\sigma^2 > 0.05 | \underline{y})$).
+\end{enumerate}
+
+\subsection{Modelo Poisson}
+Se tiene una muestra $\underline{y} = (y_1, \dots, y_n)$ obtenida desde la distribución de Poisson con parámetro $\theta$.
+La distribución a priori conjugada es Gamma:
+\[
+\theta \sim \mathcal{G}(\alpha, \beta)
+\]
+La distribución posterior es:
+\[
+\theta|\underline{y} \sim \mathcal{G}\left(
+\alpha_n = \alpha + \sum_{i=1}^n y_i, \quad
+\beta_n = \beta + n
+\right)
+\]
+La distribución predictiva posterior para una nueva observación $\tilde{y} = \tilde{y}_i$, cuando $\alpha$ es entero positivo, es Binomial Negativa:
+\[
+\tilde{y}|\underline{y} \sim \mathcal{BN}(\alpha_n, \beta_n)
+\]
+
+\subsubsection*{Ejemplo 9: Incendios semanales}
+Suponga que el número de incendios semanales ocurridos en una ciudad tiene distribución de Poisson con parámetro $\theta$. Se decide utilizar una distribución a priori $\theta \sim \mathcal{G}(\alpha = 2, \beta = 1)$.
+\begin{enumerate}
+    \item Hallar la distribución posterior si el número total de incendios observados en una muestra de 10 semanas fue 4 ($\sum_{i=1}^{10} y_i = 4$).
+    \item Calcular la probabilidad posterior que el número promedio de incendios semanales en la ciudad sea menor que uno ($\Pr(\theta < 1 | \underline{y})$).
+    \item Calcular la probabilidad que, para la siguiente semana, el número de incendios en la ciudad sea menor que tres ($\Pr(\tilde{y} < 3 | \underline{y})$).
+\end{enumerate}
+
+\subsection{Modelo Exponencial}
+La distribución exponencial es usada para modelar tiempos de espera. Su función de densidad es:
+\[
+f(y|\theta) = \theta \exp\{-\theta y\}, \quad y > 0
+\]
+y el parámetro $\theta$ es llamado la tasa.
+La distribución a priori conjugada es Gamma:
+\[
+\theta \sim \mathcal{G}(\alpha, \beta)
+\]
+La correspondiente distribución posterior es:
+\[
+\theta|\underline{y} \sim \mathcal{G}\left(
+\alpha_n = \alpha + n, \quad
+\beta_n = \beta + \sum_{i=1}^n y_i
+\right)
+\]
+
+\subsubsection*{Ejemplo 10: Tiempo de vida}
+Suponga que el tiempo de vida de un componente eléctrico tiene distribución exponencial con parámetro $\theta$ y que su distribución a priori es $\theta \sim \mathcal{G}(\alpha = 45, \beta = 5)$.
+En una muestra de 10 componentes se encontraron los siguientes resultados (en miles de horas):
+$0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007$.
+\begin{enumerate}
+    \item Hallar la distribución posterior para $\theta|\underline{y}$.
+    \item Calcular la probabilidad posterior que el tiempo medio de vida sea mayor de 100 horas.
+\end{enumerate}
+
+\subsection{Distribuciones a Priori No Informativas}
+Muchas veces se desean distribuciones a priori que puedan garantizar una mínima influencia en la distribución posterior.
+Tales distribuciones son llamadas distribuciones a priori de referencia y la densidad a priori es descrita como vaga, plana, difusa o no informativa.
+La razón para utilizar distribuciones a priori no informativas es dejar que los datos hablen por sí mismos de modo que el proceso de inferencia no se encuentre afectado por información externa a ellos. Una aproximación usada para definir distribuciones a priori no informativas fue desarrollada por Jeffreys, quien se basó en transformaciones uno a uno del parámetro.
+
+\subsubsection{Principio de Invariancia de Jeffreys}
+El principio considera que cualquier regla para determinar la distribución a priori debe conducir a un resultado equivalente si se aplica al parámetro transformado.
+La distribución a priori no informativa de Jeffreys es:
+\[
+f(\theta) \propto [J(\theta)]^{1/2}
+\]
+donde $J(\theta)$ es la información de Fisher:
+\[
+J(\theta) = \mathbb{E}\left[ \left( \frac{d}{d\theta}\log f(y|\theta) \right)^2 \Bigg| \theta \right] = -\mathbb{E}\left[ \frac{d^2}{d\theta^2}\log f(y|\theta) \Bigg| \theta \right]
+\]
+
+\subsubsection*{Ejemplo 11: Continuación Tratamiento para cáncer}
+Considerar la información del ejemplo 6 sobre un nuevo tratamiento para una forma de cáncer. Suponga que el médico no tiene información previa sobre $\theta$.
+\begin{enumerate}
+    \item Hallar la distribución a priori no informativa de Jeffreys para $\theta$ ($\theta \sim \mathcal{BE}(1/2, 1/2)$).
+    \item Una muestra de 15 pacientes recibió el tratamiento y 9 de ellos sobrevivieron más de seis meses. Hallar la distribución posterior para $\theta|\underline{y}$.
+    \item ¿Cuál es la probabilidad que en una nueva muestra de 5 pacientes solo 2 de ellos sobrevivan más de seis meses? ($\Pr(\tilde{y}=2 | \underline{y})$).
+\end{enumerate}
+
+\subsection{Mixtura de Distribuciones a Priori}
+Suponga que $f_1(\theta), f_2(\theta), \dots, f_k(\theta)$ son distribuciones a priori conjugadas para $\theta$ que conducen a las distribuciones posteriores:
+$f_1(\theta|\underline{y}), f_2(\theta|\underline{y}), \dots, f_k(\theta|\underline{y})$ respectivamente.
+Considere la siguiente mixtura de distribuciones:
+\[
+f(\theta) = \sum_{i=1}^k w_i f_i(\theta)
+\]
+donde $w_i$ es el peso de cada distribución a priori $f_i(\theta)$, con $w_i > 0$ y $\sum w_i = 1$.
+La distribución posterior es:
+\[
+f(\theta|\underline{y}) = \sum_{i=1}^k w_i^* f_i(\theta|\underline{y})
+\]
+donde los pesos actualizados $w_i^*$ incorporan la evidencia marginal aportada por los datos observados $\underline{y}$.
+
+\subsubsection*{Ejemplo 12: Moneda con imperfecciones}
+Suponga que una moneda se hace girar sobre una mesa y sea $\theta$ la probabilidad de que aparezca cara. Dadas las posibles imperfecciones en el borde de la moneda, se podría pensar que $\theta$ es aproximadamente $0.3$ o $0.7$. Se considera la siguiente distribución a priori:
+\[
+f(\theta) = \frac{1}{4}\mathcal{BE}_1(6, 14) + \frac{3}{4}\mathcal{BE}_2(7, 3)
+\]
+\begin{enumerate}
+    \item Hallar la distribución posterior asumiendo que en diez lanzamientos de la moneda se observaron 4 caras y 6 sellos.
+    \item Calcular la probabilidad que $\theta$ se encuentre entre $0.3$ y $0.7$ ($\Pr(0.3 < \theta < 0.7 | \underline{y})$).
+\end{enumerate}
+
+\newpage
+% ==============================================================================
+% UNIDAD 3: MODELOS MULTIPARAMÉTRICOS
+% ==============================================================================
+\section{Unidad 3: Modelos Multiparámetricos}
+
+\subsection{Introducción}
+Aunque un problema puede considerar modelos con varios parámetros, las conclusiones se suelen presentar solo para algunos pocos parámetros.
+En este caso el objetivo del análisis bayesiano será obtener la distribución posterior marginal de estos parámetros.
+Se empieza por calcular la distribución posterior conjunta y luego las distribuciones marginales de interés, por integración o a través del proceso de simulación.
+En muchos problemas no existe un real interés en algunos de los parámetros involucrados pero deben ser considerados para poder construir un modelo realista. Parámetros de este tipo son llamados \textbf{parámetros de ruido} (\textit{nuisance parameters}).
+
+\subsection{Distribución a Priori de Jeffreys Multivariada}
+La versión multivariada para la distribución a priori no informativa de Jeffreys es:
+\[
+f(\bm{\theta}) \propto |\det(J(\bm{\theta}))|^{1/2}
+\]
+donde $J(\bm{\theta})$ es la matriz de información de Fisher cuyos elementos son:
+\[
+J_{ii} = -\mathbb{E}\left[ \frac{\partial^2 \log f(y|\bm{\theta})}{\partial \theta_i^2} \Bigg| \bm{\theta} \right], \qquad
+J_{ij} = -\mathbb{E}\left[ \frac{\partial^2 \log f(y|\bm{\theta})}{\partial \theta_i \partial \theta_j} \Bigg| \bm{\theta} \right]
+\]
+Una alternativa es usar el producto de las distribuciones a priori de Jeffreys asumiendo independencia.
+
+\subsubsection*{Ejemplo 13: Modelo normal}
+Sea la distribución fundamental $y|\bm{\theta} \sim \mathcal{N}(\mu, \sigma^2)$. Hallar la distribución a priori no informativa de Jeffreys para $\bm{\theta} = (\mu, \sigma^2)$.
+
+\subsubsection*{Ejemplo 14: Modelo multinomial}
+Sea la distribución fundamental $y|\bm{\pi} \sim \mathcal{M}(n, \pi_1, \pi_2, \pi_3)$. Hallar la distribución a priori no informativa de Jeffreys para $\bm{\pi} = (\pi_1, \pi_2, \pi_3)$.
+
+\subsection{Modelo Normal con Media y Varianza Desconocidas}
+
+\subsubsection{Caso 1: Distribución a priori no informativa}
+Considere un vector $\underline{y} = (y_1, \dots, y_n)$ de $n$ observaciones independientes desde la distribución $\mathcal{N}(\mu, \sigma^2)$.
+La distribución a priori no informativa para $\mu$ y $\sigma^2$ asumiendo independencia entre ambos parámetros es:
+\[
+f(\mu, \sigma^2) \propto \frac{1}{\sigma^2}
+\]
+La distribución posterior conjunta es:
+\[
+f(\mu, \sigma^2|\underline{y}) \propto \sigma^{-n-2} \exp\left\{ -\frac{1}{2\sigma^2}\left[ (n-1)s^2 + n(\mu - \bar{y})^2 \right] \right\}
+\]
+La distribución posterior conjunta se puede factorizar de la siguiente manera:
+\[
+f(\mu, \sigma^2|\underline{y}) = f(\mu|\sigma^2, \underline{y})\,f(\sigma^2|\underline{y})
+\]
+donde:
+\begin{enumerate}
+    \item La distribución posterior condicional de $\mu$ dado $\sigma^2$ es:
+    \[
+    \mu|\sigma^2, \underline{y} \sim \mathcal{N}\left( \bar{y}, \;\; \frac{\sigma^2}{n} \right)
+    \]
+    \item La distribución posterior marginal de $\sigma^2$ es:
+    \[
+    \sigma^2|\underline{y} \sim \text{Inv-}\chi^2(n-1, s^2)
+    \]
+    \item La distribución posterior marginal para $\mu$ es:
+    \[
+    f(\mu|\underline{y}) = \int_0^\infty f(\mu, \sigma^2|\underline{y})\,d\sigma^2 \sim t_{n-1}\left( \bar{y}, \;\; \frac{s^2}{n} \right)
+    \]
+\end{enumerate}
+Un intervalo de credibilidad central al $(1-\alpha) \times 100\%$ para $\mu$ basado en su distribución marginal es:
+\[
+\bar{y} - t_{n-1, 1-\alpha/2}\,\frac{s}{\sqrt{n}} \le \mu \le \bar{y} + t_{n-1, 1-\alpha/2}\,\frac{s}{\sqrt{n}}
+\]
+La distribución predictiva posterior para $\tilde{y} = \tilde{y}_i$ es:
+\[
+f(\tilde{y}|\underline{y}) = \int_0^\infty \int_{-\infty}^\infty f(\tilde{y}|\mu, \sigma^2)\,f(\mu, \sigma^2|\underline{y})\,d\mu\,d\sigma^2 \sim t_{n-1}\left( \bar{y}, \;\; \left(1 + \frac{1}{n}\right)s^2 \right)
+\]
+
+\subsubsection*{Ejemplo 15: Estimación de la velocidad de la luz}
+Se realizó un experimento para medir el tiempo que requiere la luz para viajar una distancia de 7442 metros. Las medidas tomadas son desviaciones con respecto de 24800 nanosegundos (datos de Simon Newcomb, $n = 66$).
+
+\subsubsection{Caso 2: Distribución a priori conjugada}
+La distribución a priori condicional para $\mu$ dado $\sigma^2$ es normal y la distribución para $\sigma^2$ es $\chi^2$-inversa escalada:
+\[
+\mu|\sigma^2 \sim \mathcal{N}\left( \mu_0, \;\; \frac{\sigma^2}{k_0} \right), \qquad
+\sigma^2 \sim \text{Inv-}\chi^2(\upsilon_0, \sigma_0^2)
+\]
+La distribución obtenida es llamada normal-$\chi^2$-inversa de escala y se denota por:
+\[
+(\mu, \sigma^2) \sim \mathcal{N}\text{Inv-}\chi^2\left( \mu_0, \frac{\sigma^2}{k_0}, \upsilon_0, \sigma_0^2 \right)
+\]
+La distribución posterior es:
+\[
+(\mu, \sigma^2)|\underline{y} \sim \mathcal{N}\text{Inv-}\chi^2\left( \mu_n, \frac{\sigma^2}{k_n}, \upsilon_n, \sigma_n^2 \right)
+\]
+donde se demuestra que:
+\begin{align*}
+\mu_n &= \frac{k_0}{k_0 + n}\mu_0 + \frac{n}{k_0 + n}\bar{y} \\[6pt]
+k_n &= k_0 + n \\[6pt]
+\upsilon_n &= \upsilon_0 + n \\[6pt]
+\upsilon_n\sigma_n^2 &= \upsilon_0\sigma_0^2 + (n-1)s^2 + \frac{k_0 n}{k_0 + n}(\bar{y} - \mu_0)^2
+\end{align*}
+Las distribuciones resultantes son:
+\begin{itemize}
+    \item La distribución posterior condicional de $\mu$ dado $\sigma^2$ es:
+    \[
+    \mu|\sigma^2, \underline{y} \sim \mathcal{N}\left( \mu_n, \;\; \frac{\sigma^2}{k_n} \right) \sim \mathcal{N}\left(
+    \frac{\frac{k_0}{\sigma^2}\mu_0 + \frac{n}{\sigma^2}\bar{y}}{\frac{k_0}{\sigma^2} + \frac{n}{\sigma^2}}, \;\;
+    \frac{1}{\frac{k_0}{\sigma^2} + \frac{n}{\sigma^2}}
+    \right)
+    \]
+    \item La distribución posterior marginal de $\sigma^2$ es:
+    \[
+    \sigma^2|\underline{y} \sim \text{Inv-}\chi^2(\upsilon_n, \sigma_n^2)
+    \]
+    \item La distribución posterior marginal de $\mu$ es:
+    \[
+    f(\mu|\underline{y}) \propto \left[ 1 + \frac{k_n(\mu - \mu_n)^2}{\upsilon_n\sigma_n^2} \right]^{-(\upsilon_n + 1)/2} \sim t_{\upsilon_n}\left( \mu_n, \;\; \frac{\sigma_n^2}{k_n} \right)
+    \]
+\end{itemize}
+Un intervalo de credibilidad al $(1-\alpha) \times 100\%$ para $\mu$ es:
+\[
+\mu_n - t_{\upsilon_n, 1-\alpha/2}\,\frac{\sigma_n}{\sqrt{k_n}} \le \mu \le \mu_n + t_{\upsilon_n, 1-\alpha/2}\,\frac{\sigma_n}{\sqrt{k_n}}
+\]
+
+\subsubsection*{Ejemplo 16: Rendimiento de un proceso químico}
+Se sabe que el rendimiento porcentual promedio de un proceso químico es aproximadamente $12\%$. Sin embargo se han observado rendimientos por debajo del valor mencionado. Para comprobar si el rendimiento ha disminuido se toma una muestra aleatoria de tamaño 20 de un lote de materia prima y se obtuvo una media de $11.5$ y una desviación estándar de $0.3567$.
+Suponga que el rendimiento porcentual tiene distribución normal y que la distribución a priori conjunta es:
+\[
+(\mu, \sigma^2) \sim \mathcal{N}\text{Inv-}\chi^2\left( \mu_0 = 12, \frac{\sigma^2}{k_0} = \frac{\sigma^2}{2}, \upsilon_0 = 3, \sigma_0^2 = 4 \right)
+\]
+\begin{enumerate}
+    \item Hallar un intervalo de credibilidad central del $95\%$ para $\mu$ usando su distribución posterior marginal.
+    \item Hallar un intervalo de credibilidad central del $95\%$ para $\sigma^2$ usando su distribución posterior marginal.
+    \item Simular 1000 números pseudoaleatorios para $(\mu, \sigma^2)$ usando la distribución posterior conjunta $(\mu, \sigma^2)|\underline{y}$. Considerar \texttt{set.seed(200)}.
+    \item Graficar los valores simulados para $\mu$ en la pregunta anterior. ¿Es posible afirmar que el rendimiento promedio del proceso ha disminuido?
+\end{enumerate}
+
+\subsection{Modelo Multinomial}
+Si $\underline{y} = (y_1, \dots, y_k)$ es el vector de observaciones entonces:
+\[
+\underline{y}|\bm{\theta} \sim \mathcal{M}(n, \bm{\theta})
+\]
+donde $\bm{\theta} = (\theta_1, \dots, \theta_k)$, con $\sum_{j=1}^k \theta_j = 1$ y $\sum_{j=1}^k y_j = n$.
+La distribución a priori conjugada es Dirichlet:
+\[
+\bm{\theta} \sim \mathcal{D}(\alpha_1, \dots, \alpha_k)
+\]
+La distribución posterior es:
+\[
+\bm{\theta}|\underline{y} \sim \mathcal{D}\left( \alpha_1^n = \alpha_1 + y_1, \;\; \dots, \;\; \alpha_k^n = \alpha_k + y_k \right)
+\]
+
+\subsubsection*{Ejemplo 17: Intención de voto}
+Se realizó una encuesta para analizar la intención de voto entre dos candidatos.
+De las 1570 personas encuestadas, $y_1 = 660$ apoyaron al candidato A, $y_2 = 581$ al candidato B y $y_3 = 329$ votarían en blanco o anularían su voto.
+Se asume que $\underline{y}|\bm{\theta} \sim \mathcal{M}(n = 1570, \theta_1, \theta_2, \theta_3)$ y que a priori $\bm{\theta} \sim \mathcal{D}(\alpha_1 = 2, \alpha_2 = 2, \alpha_3 = 2)$.
+\begin{enumerate}
+    \item Calcular los parámetros de la distribución posterior $\bm{\theta}|\underline{y}$.
+    \item Usar el proceso de simulación para estimar la diferencia entre las proporciones de los que apoyan a los dos candidatos $\theta_1 - \theta_2$ considerando 1000 números pseudoaleatorios y \texttt{set.seed(300)}.
+\end{enumerate}
+
+\newpage
+% ==============================================================================
+% UNIDAD 4: INFERENCIA BAYESIANA
+% ==============================================================================
+\section{Unidad 4: Inferencia Bayesiana}
+
+\subsection{Introducción y Teoría de la Decisión}
+La teoría de decisión es un área de suma importancia en estadística ya que muchos problemas del mundo real pueden tomar la forma de un problema de decisión.
+El proceso de inferencia estadística puede ser entendido como un problema de decisión: luego de observar un conjunto de datos, ¿qué valor debo utilizar para estimar el parámetro? ¿qué decisión debo tomar con respecto a las hipótesis consideradas?
+En la estadística Bayesiana el proceso de inferencia se realiza sobre la distribución posterior.
+
+\subsection{Elementos en la Teoría de Decisión}
+Existen muchos enfoques en la teoría de la decisión pero quizás el más coherente sea el enfoque Bayesiano ya que considera toda la información disponible para la toma de decisiones.
+\begin{itemize}
+    \item Se tiene un espacio paramétrico $\Theta$ que describe todos los posibles estados de la naturaleza.
+    \item Se considera un conjunto de acciones $\mathcal{A}$ sobre las cuales tomar la decisión.
+    \item Se define una función pérdida $L(\theta, a)$ que determina la pérdida en la que se incurre al tomar la decisión $a$ cuando el verdadero estado de la naturaleza es $\theta$.
+\end{itemize}
+
+\subsection{Pérdida Esperada Posterior, Regla de Decisión y Riesgo de Bayes}
+Se requiere una distribución posterior $f(\theta|\underline{y})$ que contenga toda la información disponible sobre el parámetro.
+La idea es optar por la acción que minimice la pérdida esperada posterior. Se busca minimizar la siguiente expresión:
+\[
+\rho(a, \underline{y}) = \int_{\Theta} L(\theta, a)\,f(\theta|\underline{y})\,d\theta
+\]
+El resultado anterior representa la pérdida esperada al tomar la acción $a$ habiendo observado el valor $\underline{y}$.
+Los diferentes valores de $\underline{y}$ determinarán distintos valores de $a$ que minimicen la pérdida esperada posterior. El conjunto de estos valores, denotados por $d(\underline{y})$, constituyen la \textbf{regla de decisión de Bayes}.
+Para una regla de Bayes se puede calcular el riesgo asociado a este conjunto de acciones usando el \textbf{riesgo de Bayes}:
+\[
+R_B(d) = \int_{\mathcal{Y}} \rho(d(\underline{y}), \underline{y})\,f(\underline{y})\,d\underline{y}
+\]
+El riesgo de Bayes será menor al costo esperado de cualquier otra estrategia o decisión.
+
+\subsubsection*{Ejemplo 18: Política de vacunación}
+Una autoridad en salud pública desea desarrollar una política de vacunación contra una enfermedad la cual es causa de ausentismo en el trabajo. Estudios realizados sugieren que el $60\%$ de la población ya está inmunizada. Se ha desarrollado una prueba simple en la piel para decidir a quién se debe vacunar, pero no es completamente confiable.
+La pérdida por no vacunar a un individuo vulnerable es 20 soles mientras que la pérdida por vacunar a una persona inmune es 8 soles. No hay pérdida cuando se vacuna a una persona vulnerable o cuando no se vacuna a una persona inmune.
+Las probabilidades de reacción a la prueba mencionada se presentan a continuación:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Estado & Insignificante & Suave & Moderada & Fuerte \\
+\midrule
+Inmune & 0.35 & 0.30 & 0.21 & 0.14 \\
+Vulnerable & 0.09 & 0.17 & 0.25 & 0.49 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+    \item Calcular las probabilidades posteriores.
+    \item Hallar las pérdidas esperadas posteriores y la correspondiente regla de Bayes $d(\underline{y})$.
+    \item Calcular el riesgo de Bayes $R_B(d)$.
+\end{enumerate}
+
+\subsubsection*{Ejemplo 19: Densidad de un material}
+Un material es clasificado por la compañía que lo produce según su densidad. Sea $\theta$ la verdadera densidad del material.
+Si $0 < \theta \le 1$ el material es de tipo A, si $1 < \theta \le 2$ el material es de tipo B y si $\theta > 2$ el material es de tipo C.
+El material es sometido a una prueba cuyo resultado, $y$, definirá cómo será clasificado.
+Suponga que:
+\[
+f(y|\theta) = \exp\{-y + \theta\}, \quad y > \theta
+\]
+y que $\theta \sim \mathcal{E}(1)$.
+La pérdida (en soles) obtenida por clasificar incorrectamente el material se da en la siguiente tabla:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Verdadero & \multicolumn{3}{c}{Clasificado como tipo} \\
+\cmidrule(lr){2-4}
+tipo & A & B & C \\
+\midrule
+A & 0 & 2 & 4 \\
+B & 1 & 0 & 1 \\
+C & 2 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+    \item Obtener la distribución posterior $f(\theta|\underline{y})$.
+    \item ¿Cómo clasificaría un material sometido a prueba cuyo resultado es $y = 4$?
+\end{enumerate}
+
+\subsection{Estimación Puntual}
+La distribución posterior ofrece un resumen completo del proceso de inferencia sobre el parámetro $\theta$. Sin embargo, en algunos casos es necesario obtener un valor estimado del parámetro desconocido: ¿qué valor elegir como estimador de $\theta$?
+Se define una función pérdida $L(\theta, a)$ que determina la pérdida en la que se incurre al tomar la decisión $a$ cuando el verdadero estado es $\theta$. La idea es optar por la acción que minimice la pérdida esperada posterior $\rho(a, \underline{y}) = \int_\Theta L(\theta, a) f(\theta|\underline{y}) d\theta$.
+\begin{enumerate}
+    \item \textbf{Teorema (Pérdida cuadrática):} El estimador para $\theta$ bajo la función pérdida cuadrática:
+    \[
+    L(\theta, a) = (\theta - a)^2
+    \]
+    es la \textbf{media} de la distribución posterior: $\hat{\theta} = \mathbb{E}(\theta|\underline{y})$.
+    \item \textbf{Teorema (Pérdida valor absoluto):} El estimador para $\theta$ bajo la función pérdida valor absoluto:
+    \[
+    L(\theta, a) = |\theta - a|
+    \]
+    es la \textbf{mediana} de la distribución posterior.
+    \item \textbf{Teorema (Pérdida 0--1):} El estimador para $\theta$ bajo la función pérdida 0--1:
+    \[
+    L(\theta, a) = \begin{cases}
+    0, & \text{si } |a - \theta| \le \epsilon \\
+    1, & \text{si } |a - \theta| > \epsilon
+    \end{cases}
+    \]
+    es la \textbf{moda} de la distribución posterior.
+\end{enumerate}
+
+\subsubsection*{Ejemplo 20: Incendios semanales (Estimación puntual)}
+Suponga que el número de incendios semanales ocurridos en una ciudad tiene distribución de Poisson con parámetro $\theta$. Se decide utilizar una distribución a priori conjugada:
+$\theta \sim \mathcal{G}(\alpha = 2, \beta = 1)$.
+Suponga que el número total de incendios observados en una muestra de 10 semanas fue 4 ($\sum_{i=1}^{10} y_i = 4$).
+Hallar la distribución posterior $\theta|\underline{y}$ y luego estimar el número medio de incendios por semana usando las funciones pérdida cuadrática, valor absoluto y 0--1.
+
+\subsection{Intervalos de Credibilidad}
+\begin{itemize}
+    \item \textbf{Intervalo de credibilidad central posterior del $100(1-\alpha)\%$:}
+    Consiste de dos cuantiles debajo y por encima de los cuales se tiene exactamente $100(\alpha/2)\%$ de la probabilidad posterior.
+    \item \textbf{Intervalo de máxima densidad posterior (Highest Posterior Density - HPD):}
+    Es la región que contiene el $100(1-\alpha)\%$ de la probabilidad posterior, tal que la función de densidad dentro de la región nunca es menor a la de cualquier punto fuera de la misma.
+\end{itemize}
+
+\subsubsection*{Ejemplo 20: Incendios semanales (continuación)}
+Hallar el intervalo de credibilidad central y de máxima densidad posterior del $98\%$ para $\theta$.
+
+\subsection{Pruebas de Hipótesis y Factor de Bayes}
+Una prueba de hipótesis consiste en tomar una decisión entre dos alternativas: $H_0: \theta \in \Omega_0$ y $H_1: \theta \in \Omega_1$.
+En el análisis Bayesiano se calculan las probabilidades a priori y a posteriori para $H_0$ y $H_1$:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Momento & A favor de $H_0$ & A favor de $H_1$ \\
+\midrule
+A priori & $\pi_0 = \Pr(\theta \in \Omega_0 | f(\theta))$ & $\pi_1 = \Pr(\theta \in \Omega_1 | f(\theta))$ \\[6pt]
+Posterior & $\alpha_0 = \Pr(\theta \in \Omega_0 | f(\theta|\underline{y}))$ & $\alpha_1 = \Pr(\theta \in \Omega_1 | f(\theta|\underline{y}))$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+La razón $\pi_1 / \pi_0$ es llamada \textbf{odds a priori} y la razón $\alpha_1 / \alpha_0$ es llamada \textbf{odds posterior}.
+Se elige como verdadera la hipótesis que tenga la mayor probabilidad sobre la distribución posterior.
+El \textbf{factor de Bayes} a favor de $H_1$ es:
+\[
+B = \frac{\alpha_1 / \alpha_0}{\pi_1 / \pi_0} = \frac{\alpha_1 \pi_0}{\alpha_0 \pi_1}
+\]
+y nos informa de los cambios en nuestras creencias luego de observar los datos $\underline{y}$.
+
+\subsubsection*{Ejemplo 20: Incendios semanales (continuación)}
+¿Se puede afirmar que el número medio de incendios por semana es menor a 1? Hallar el odds a priori, el odds posterior y el factor de Bayes.
+
+\subsubsection*{Escala de Interpretación del Factor de Bayes (Jeffreys)}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Factor de Bayes & Evidencia & A favor de \\
+\midrule
+Mayor de 100 & Extrema & Hipótesis alterna \\
+De 30 a menos de 100 & Muy fuerte & Hipótesis alterna \\
+De 10 a menos de 30 & Fuerte & Hipótesis alterna \\
+De 3 a menos de 10 & Moderada & Hipótesis alterna \\
+Mayor de 1 a menos de 3 & Débil & Hipótesis alterna \\
+1 & Ninguna & Ninguna \\
+De 0.3 a menos de 1 & Débil & Hipótesis nula \\
+De 0.1 a menos de 0.3 & Moderada & Hipótesis nula \\
+De 0.03 a menos de 0.1 & Fuerte & Hipótesis nula \\
+De 0.01 a menos de 0.03 & Muy fuerte & Hipótesis nula \\
+Menor de 0.01 & Extrema & Hipótesis nula \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+% ==============================================================================
+% UNIDAD 5: MODELO DE REGRESIÓN BAYESIANO
+% ==============================================================================
+\section{Unidad 5: Modelo de Regresión Bayesiano}
+
+\subsection{Modelo de Regresión Lineal}
+El objetivo es describir el comportamiento de una variable respuesta $y$ en función de $k$ variables predictoras $x_1, \dots, x_k$.
+Se define el valor de la media de $y_i$ como:
+\[
+\mathbb{E}(Y_i | \bm{\beta}, X) = \beta_0 + \beta_1 x_{i1} + \dots + \beta_k x_{ik}, \qquad i = 1, \dots, n
+\]
+Si $\bm{x}_i = (1, x_{i1}, \dots, x_{ik})$ y $\bm{\beta} = (\beta_0, \dots, \beta_k)^T$ entonces:
+\[
+\mathbb{E}(Y_i | \bm{\beta}, X) = \bm{x}_i \bm{\beta} \qquad \text{y} \qquad \text{Var}(Y_i | \bm{\beta}, X) = \sigma^2
+\]
+Se asume que los errores son independientes con distribución normal cuya media es cero y varianza $\sigma^2$:
+\[
+Y_i = \mathbb{E}(Y_i | \bm{\beta}, X) + \epsilon_i, \qquad \epsilon_i \sim \mathcal{N}(0, \sigma^2)
+\]
+
+\subsection{Modelo de Regresión Bayesiano}
+Se asume a priori una distribución no informativa:
+\[
+f(\bm{\beta}, \sigma^2) \propto \frac{1}{\sigma^2}
+\]
+\begin{enumerate}
+    \item La distribución condicional para $\bm{\beta}$ dado $\sigma^2$ es:
+    \[
+    \bm{\beta}|\sigma^2, \underline{y} \sim \mathcal{N}\left( \hat{\bm{\beta}}, \;\; \sigma^2 V_\beta \right)
+    \]
+    donde:
+    \[
+    \hat{\bm{\beta}} = (X^T X)^{-1} X^T \underline{y}, \qquad V_\beta = (X^T X)^{-1}
+    \]
+    \item Se puede probar que la distribución marginal para $\sigma^2$ es:
+    \[
+    \sigma^2|\underline{y} \sim \text{Inv-}\chi^2(n - k - 1, \;\; s^2)
+    \]
+    donde:
+    \[
+    s^2 = \frac{1}{n - k - 1} (\underline{y} - X\hat{\bm{\beta}})^T (\underline{y} - X\hat{\bm{\beta}})
+    \]
+    \item La distribución predictiva posterior es:
+    \[
+    f(\tilde{y}|\underline{y}) = \int \int f(\tilde{y}|\bm{\beta}, \sigma^2)\,f(\bm{\beta}, \sigma^2|\underline{y})\,d\bm{\beta}\,d\sigma^2
+    \]
+\end{enumerate}
+El proceso de estimación Bayesiano del modelo de regresión se realiza usando el proceso de simulación.
+
+\subsection{Validación del Modelo}
+
+\subsubsection{Método 1: Uso de la distribución predictiva posterior}
+\begin{itemize}
+    \item Uno de los métodos para validar el modelo usa la distribución predictiva posterior.
+    \item Se simulan varias muestras $\tilde{y}_1, \dots, \tilde{y}_n$ de la distribución predictiva posterior usando las observaciones del conjunto de datos.
+    \item Se observará la posición relativa de $y_i$ con respecto a la distribución de los valores simulados de $\tilde{y}_i$.
+    \item Si $y_i$ se encuentra hacia alguno de los extremos significa que es un outlier potencial.
+    \item Se puede resumir cada distribución predictiva usando los cuantiles 5 y 95 para luego unir sus valores con una línea.
+\end{itemize}
+
+\subsubsection{Método 2: Residuales Bayesianos}
+Un segundo método para validar el modelo está basado en el uso de los residuales Bayesianos.
+Se sabe que:
+\[
+\epsilon_i \sim \mathcal{N}(0, \sigma^2) \qquad \text{donde} \qquad \epsilon_i = y_i - \bm{x}_i \bm{\beta}
+\]
+La probabilidad a priori que $y_i$ sea un outlier es:
+\[
+\Pr(|\epsilon_i| > k\sigma) = 2\Phi(-k)
+\]
+donde $\Phi$ es la función de distribución acumulada de la normal estándar.
+La probabilidad posterior que $y_i$ sea un outlier es:
+\[
+p_i = \Pr(|\epsilon_i| > k\sigma | \underline{y}) = \int \left[ 1 - \Phi(z_1) + \Phi(z_2) \right] f(\sigma^2|\underline{y})\,d\sigma^2
+\]
+Las funciones $z_1$ y $z_2$ son:
+\[
+z_1 = \frac{k - \hat{\epsilon}_i/\sigma}{\sqrt{1 - h_{ii}}}, \qquad
+z_2 = \frac{-k - \hat{\epsilon}_i/\sigma}{\sqrt{1 - h_{ii}}}
+\]
+donde $\hat{\epsilon}_i = y_i - \bm{x}_i \hat{\bm{\beta}}$ y $h_{ii}$ es el $i$-ésimo valor leverage.
+Las probabilidades posteriores pueden ser graficadas con cada una de las variables predictoras para detectar la presencia de outliers.
+
+\subsubsection*{Ejemplo 21: Empresa inmobiliaria}
+Una empresa inmobiliaria desea hallar un modelo de regresión para $Y =$ precio de un departamento (miles de dólares) en función de: $X_1 =$ área construida ($\text{m}^2$), $X_2 =$ distancia al centro comercial (cientos de metros) y $X_3 =$ antigüedad (años).
+La empresa quiere estimar el precio de los departamentos para las siguientes combinaciones:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Combinación & Área ($X_1$) & Distancia ($X_2$) & Antigüedad ($X_3$) \\
+\midrule
+A & 200 & 8 & 0 \\
+B & 150 & 8 & 0 \\
+C & 200 & 10 & 1 \\
+D & 150 & 10 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+    \item Hallar el modelo de regresión lineal múltiple usando el método de mínimos cuadrados ordinarios.
+    \item Realizar el proceso de simulación de los coeficientes de regresión del modelo, considerando una distribución a priori no informativa. Usar 5000 números pseudoaleatorios y \texttt{set.seed(500)}.
+    \item Estimar los coeficientes de regresión del modelo usando los valores simulados obtenidos en la pregunta anterior.
+    \item Estimar el precio promedio de los departamentos en las combinaciones A, B, C y D usando los valores simulados obtenidos en la pregunta 2.
+    \item Realizar el proceso de simulación del precio de los departamentos en las combinaciones A, B, C y D a partir de la distribución predictiva posterior usando \texttt{set.seed(600)}.
+    \item Estimar el precio de los departamentos en las combinaciones A, B, C y D usando los valores simulados obtenidos en la pregunta anterior.
+    \item Validar el modelo de regresión estimado usando la distribución predictiva posterior y los residuales Bayesianos. Usar \texttt{set.seed(700)}.
+\end{enumerate}
+
+\newpage
+% ==============================================================================
+% UNIDAD 6: MÉTODOS COMPUTACIONALES BAYESIANOS
+% ==============================================================================
+\section{Unidad 6: Métodos Computacionales Bayesianos}
+
+\subsection{Introducción}
+En muchos problemas prácticos la distribución posterior no tiene una forma analítica simple, especialmente cuando la distribución a priori no es conjugada con la función de verosimilitud.
+Para superar estas dificultades, se emplean métodos computacionales Bayesianos basados en simulación.
+\begin{itemize}
+    \item El \textbf{método de Monte Carlo} se usa cuando es posible simular muestras a partir de una distribución posterior que pertenece a una función de probabilidad conocida.
+    \item El \textbf{muestreo de rechazo} es una alternativa que permite obtener una muestra a partir de la distribución posterior utilizando distribuciones auxiliares más fáciles de simular.
+\end{itemize}
+
+\subsection{Distribuciones No Conjugadas}
+Cuando la distribución a priori no es conjugada con la verosimilitud se tienen modelos bayesianos no conjugados.
+La distribución posterior:
+\[
+f(\theta|\underline{y}) = \frac{f(\underline{y}|\theta)\,f(\theta)}{f(\underline{y})} = k\,f(\underline{y}|\theta)\,f(\theta)
+\]
+donde $k$ es la constante de normalización.
+El principal desafío en modelos no conjugados es que la constante rara vez tiene una forma analítica cerrada.
+Para modelos de un solo parámetro:
+\[
+k = \begin{cases}
+\displaystyle \frac{1}{\sum_{\theta} f(\underline{y}|\theta)\,f(\theta)}, & \text{si } \theta \text{ es discreta} \\[12pt]
+\displaystyle \frac{1}{\int_{\theta} f(\underline{y}|\theta)\,f(\theta)\,d\theta}, & \text{si } \theta \text{ es continua}
+\end{cases}
+\]
+
+\subsubsection*{Ejemplo 22: Componentes con falla}
+Una planta industrial produce un componente electrónico que tiene probabilidad 0.50 de presentar una falla menor detectable en inspección.
+En cada turno se producen $n$ componentes, cuyo valor es aleatorio, ya que la producción se detiene cuando ocurre una falla crítica en la maquinaria.
+Sea $y$ el número de componentes con falla menor en el turno. Se sabe por experiencia histórica que $n \sim \mathcal{GE}(0.25)$.
+\begin{enumerate}
+    \item Hallar la distribución posterior para $n|\underline{y}$ si $y = 5$.
+    \item Calcular el valor esperado y la variancia posterior de $n$.
+    \item Calcular la mediana y moda posterior de $n$.
+\end{enumerate}
+
+\subsubsection*{Ejemplo 23: Tiempo de respuesta}
+Un ingeniero de sistemas está evaluando el tiempo de respuesta de un servidor que atiende solicitudes de consulta.
+Se asume que el tiempo de respuesta tiene distribución exponencial con parámetro $\theta$ que representa la tasa de atención del servidor.
+Se decide utilizar la siguiente distribución a priori:
+\[
+f(\theta) = \frac{2}{\pi(1 + \theta^2)}, \quad \theta \ge 0
+\]
+Se registraron los tiempos de respuesta (en segundos) en una muestra de 5 solicitudes: $1.61, 3.72, 2.00, 1.53$ y $0.43$.
+\begin{enumerate}
+    \item Hallar la distribución posterior $f(\theta|\underline{y})$.
+    \item Calcular el valor esperado y la variancia posterior.
+    \item Calcular la mediana y moda posterior.
+    \item Obtener un intervalo de credibilidad central posterior del $92\%$ para $\theta$.
+    \item Encontrar el estimador para $\theta$, cuando la función pérdida es:
+    \[
+    L(\theta, a) = \frac{(\theta - a)^2}{\theta}
+    \]
+\end{enumerate}
+
+\subsection{Método de Monte Carlo}
+El método de Monte Carlo es una familia de técnicas de simulación que utilizan números aleatorios para aproximar cantidades matemáticas complejas.
+Suponga que se desea estimar $h(\theta)$ usando su media posterior:
+\[
+\mathbb{E}(h(\theta)|\underline{y}) = \int h(\theta)\,f(\theta|\underline{y})\,d\theta
+\]
+Se simula una muestra independiente $\theta^{(1)}, \dots, \theta^{(m)}$ a partir de la distribución posterior $f(\theta|\underline{y})$.
+El estimador de Monte Carlo para $h(\theta)$ y su error estándar asociado son:
+\[
+\bar{h} = \frac{1}{m}\sum_{j=1}^m h(\theta^{(j)})
+\]
+\[
+EE_{\bar{h}} = \sqrt{\frac{1}{m(m - 1)}\sum_{j=1}^m \left( h(\theta^{(j)}) - \bar{h} \right)^2}
+\]
+
+\subsubsection*{Ejemplo 24: Reacción frente a un antibiótico}
+Se desea estudiar la proporción de pacientes que presentan una reacción negativa frente a un nuevo antibiótico.
+Se llevó a cabo un estudio administrando una dosis del antibiótico a una muestra de 16 pacientes de los cuales 7 presentaron una reacción negativa.
+Luego de consultar con algunos especialistas se decide usar a priori una distribución $\theta \sim \mathcal{BE}(\alpha = 2, \beta = 4)$.
+Usar el método de Monte Carlo para estimar el logaritmo de la probabilidad que tiene un paciente de presentar una reacción negativa usando una muestra de 1000 valores simulados sobre la distribución posterior con \texttt{set.seed(500)}.
+
+\subsection{Muestreo de Rechazo (Rejection Sampling)}
+El muestreo de rechazo es usado para simular valores a partir de una distribución posterior $f(\theta|\underline{y})$ que no pertenece a una familia de distribuciones conocida.
+Se debe encontrar una distribución fácil de muestrear $g(\theta)$, llamada \textbf{función envolvente}, tal que para $M > 0$:
+\[
+f(\theta|\underline{y}) \le M\,g(\theta), \quad \forall \theta
+\]
+Se genera un valor $\theta^{(j)} \sim g(\theta)$ y se calcula el ratio:
+\[
+R = \frac{f(\theta^{(j)}|\underline{y})}{M\,g(\theta^{(j)})}
+\]
+Se genera $u \sim \mathcal{U}(0, 1)$ y se acepta que $\theta^{(j)}$ proviene de $f(\theta|\underline{y})$ si $u < R$.
+
+\subsubsection*{Ejemplo 25: Métodos de muestreo}
+El número de incendios semanales ocurridos en una ciudad tiene distribución de Poisson con parámetro $\theta$, cuya distribución a priori es Rayleigh con parámetro $\sigma = 2$.
+La distribución de Rayleigh con parámetro $\sigma$ es:
+\[
+f(\theta) = \frac{\theta}{\sigma^2} \exp\left\{ -\frac{\theta^2}{2\sigma^2} \right\}, \quad \theta \ge 0
+\]
+\begin{enumerate}
+    \item Hallar la distribución posterior si en una muestra de cinco semanas se observaron en total dos incendios ($\sum_{i=1}^5 y_i = 2$).
+    \item Implementar el muestreo de rechazo con \texttt{set.seed(4572)} usando 5000 valores simulados desde una función envolvente $\text{Gamma}(\text{shape} = 2, \text{scale} = 0.5)$ y calcular $\Pr(0.4 < \theta < 0.8 | \underline{y})$.
+\end{enumerate}
+
+\end{document}
+
+==================
+Notación y simbología::
+====================
+
+### REGLAS ESTRICTAS DE NOTACIÓN, SIMBOLOGÍA Y FLUJO (ESTADÍSTICA BAYESIANA)
+
+Al redactar explicaciones, demostraciones, ejercicios o documentos en LaTeX/RMarkdown, cumple de forma estricta y consistente con la siguiente notación y estructura del curso:
+
+1. SIMBOLOGÍA GENERAL
+- **Observaciones y datos:**
+  - Observación individual: $y$ (o $y_i$).
+  - Vector de observaciones / muestra: $\underline{y} = (y_1, \dots, y_n)$. Nunca usar $\mathbf{y}$, $\vec{y}$ ni $\bm{y}$.
+  - Media muestral: $\overline{y}$ (reservar la barra superior exclusivamente para promedios, nunca para la muestra).
+  - Nueva observación o cantidad a predecir: $\tilde{y}$ (o $\tilde{y}_i$). Nunca usar $y^*$ ni $y_{\text{new}}$.
+- **Parámetros:**
+  - Parámetro univariado: $\theta$. Vector de parámetros: $\bm{\theta}$.
+- **Funciones del teorema de Bayes:**
+  - Condicionalidad: usar SIEMPRE una sola barra vertical `|` (ejemplo: $f(\theta|\underline{y})$, $L(\theta|\underline{y})$, $y|\theta$). Nunca usar doble barra `\|`.
+  - Distribución fundamental / muestral: $f(y|\theta)$ o $f(\underline{y}|\theta)$.
+  - Función de verosimilitud: $L(\theta|\underline{y})$. Nunca usar $\mathcal{L}(\theta)$.
+  - Distribución a priori: $f(\theta)$ (o $f(\bm{\theta})$). Nunca usar $\pi(\theta)$ ni $p(\theta)$; reservar $\pi_0, \pi_1$ (a priori) y $\alpha_0, \alpha_1$ (posteriores) solo para probabilidades de hipótesis $H_0, H_1$.
+  - Distribución posterior: $f(\theta|\underline{y})$. En modelos no conjugados, expresar explícitamente la constante de normalización como $k$: $f(\theta|\underline{y}) = k\,f(\underline{y}|\theta)\,f(\theta)$.
+- **Operadores y cantidades clave:**
+  - Probabilidad: $\Pr(\cdot)$. Nunca usar $P(\cdot)$ ni $\mathbb{P}(\cdot)$.
+  - Esperanza y varianza: $\mathbb{E}[\cdot]$ y $\text{Var}(\cdot)$.
+  - Logaritmo natural y exponencial: $\log$ y $\exp\{\dots\}$ (siempre con llaves). Evitar $\ln$ y $e^{(\dots)}$.
+  - Información de Fisher: $J(\theta)$ y matriz $J(\bm{\theta})$. Nunca usar $I(\theta)$.
+  - Función indicadora: $I_{(\cdot)}(\cdot)$ (obligatoria cuando el soporte depende del parámetro o existe truncamiento/censura).
+- **Hiperparámetros y actualización:**
+  - Grados de libertad en $\text{Inv-}\chi^2$: $\upsilon_0$ y $\upsilon_n$ (usar `\upsilon`, nunca `\nu`).
+  - Hiperparámetros actualizados (posteriores): usar subíndice $n$ ($\alpha_n, \beta_n, \mu_n, \tau_n^2, k_n, \upsilon_n, \sigma_n^2$). Usar superíndice $n$ solo en Dirichlet ($\alpha_j^n$) y asterisco solo en pesos de mixturas ($w_i^*$).
+- **Simulación y Monte Carlo:**
+  - Valores simulados $\theta^{(1)}, \dots, \theta^{(m)}$, estimador $\bar{h}$, error estándar $EE_{\bar{h}}$, envolvente de muestreo de rechazo $g(\theta)$, cota $M$, cociente $R$ y $u \sim \mathcal{U}(0,1)$.
+
+2. VARIABLES ADICIONALES
+- Reservar $x, x_{ij}, \bm{x}_i, X$ exclusivamente para variables predictoras en modelos de regresión.
+- Si se requieren variables auxiliares adicionales (transformaciones, variables mudas de integración, etc.), emplear $w, z$ (o $t, v$ si $w_i$ ya se usa para pesos de mixturas).
+
+3. NOTACIÓN DE DISTRIBUCIONES (FORMATO ESTRICTO)
+Usar `\mathcal{}` en todas las familias indicadas y respetar exactamente sus parametrizaciones:
+- Bernoulli: $\mathcal{B}(\theta)$
+- Beta: $\mathcal{BE}(\alpha, \beta)$
+- Beta-Binomial: $\mathcal{BB}(m, \alpha_n, \beta_n)$
+- Normal (parametrizada con varianza): $\mathcal{N}(\mu_0, \tau_0^2)$
+- t de Student (locación-escala): $\mathcal{T}_{\upsilon_n}(\mu, \sigma^2)$
+- Chi-cuadrado inversa escalada: $\text{Inv-}\chi^2(\upsilon_0, \sigma_0^2)$
+- Normal-Chi-cuadrado inversa de escala: $\mathcal{N}\text{Inv-}\chi^2(\mu_0, \sigma^2/k_0, \upsilon_0, \sigma_0^2)$
+- Poisson: $\mathcal{P}(\theta)$
+- Exponencial (parametrizada con tasa): $\mathcal{E}(\theta)$ con $f(y|\theta) = \theta\exp\{-\theta y\}$
+- Gamma (parametrizada en forma-tasa): $\mathcal{G}(\alpha, \beta)$
+- Binomial Negativa: $\mathcal{BN}(\alpha_n, \beta_n)$
+- Multinomial: $\mathcal{M}(n, \bm{\theta})$
+- Dirichlet: $\mathcal{D}(\alpha_1, \dots, \alpha_k)$
+- Geométrica: $\mathcal{GE}(p)$
+- Uniforme: $\mathcal{U}(0, 1)$
+
+4. FLUJO METODOLÓGICO OBLIGATORIO EN MODELADO
+Cuando el problema o sección involucre construir y actualizar un modelo bayesiano, seguir estrictamente este orden:
+1) **Distribución fundamental:** plantear $y|\theta \sim \dots$ y su densidad/masa $f(y|\theta)$ (incluyendo explícitamente la función indicadora $I_{(\cdot)}(\cdot)$ si el soporte depende de $\theta$ o hay censura/truncamiento).
+2) **Función de verosimilitud:** construir $L(\theta|\underline{y})$ para la muestra $\underline{y} = (y_1, \dots, y_n)$.
+3) **Distribución a priori:** deducir o especificar $f(\theta)$ según el método requerido (conjugada, Jeffreys, Máxima Entropía, cuantiles, igualación de momentos, mixtura, etc.).
+4) **Distribución posterior:** obtener el núcleo $f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta)$ y concluir la forma cerrada o la expresión con constante de normalización $k$ (usando integración numérica, Monte Carlo o muestreo de rechazo si no es conjugada).
+5) **Inferencia y predicción (cuando aplique):** estimación puntual minimizando la pérdida esperada posterior $\rho(a, \underline{y})$ bajo $L(\theta, a)$, intervalos de credibilidad central y HPD al $100(1-\alpha)\%$, contraste de hipótesis con factor de Bayes $B$, y distribución predictiva posterior $f(\tilde{y}|\underline{y})$.
+====================
