@@ -25,7 +25,7 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 - [x] **Protocolo de herramientas de análisis en R** (actualización gráfica, estimadores bajo pérdidas cuadrática, absoluta y 0–1, intervalos central y HPD al 95%, y análisis de sensibilidad)
 - [x] **Método 1 — Principio de Máxima Entropía (MEP):** cálculo variacional, problemas isoperimétricos, concavidad y condiciones KKT, ejemplos paso a paso (igualdad e inecuaciones) y evaluación de propiedades
 - [x] **Método 2 — *A priori* de Referencia (Bernardo & Berger):** información mutua KL esperada, coincidencia uniparamétrica con Jeffreys, separación interés–ruido en dos bloques $(\theta_1, \theta_2)$ y generalización por grupos ordenados y compactos $\Theta_n$
-- [ ] **Método 3 — *A priori* de Potencia (*Power Priors*)**
+- [x] **Método 3 — *A priori* de Potencia (*Power Priors*):** formulación con parámetro de descuento $a_0 \in [0, 1]$, extensión a $K_0$ estudios históricos, derivación cerrada en Bernoulli y Regresión Lineal Normal, criterios DIC/MLC y evaluación de propiedades
 - [ ] **Método 4 — Método de Cuantiles (*Quantile Matching*)**
 - [x] **Método 5 — Emparejamiento de Momentos (*Moment Matching*):** deducción cerrada para familias conjugadas (Beta, Gamma, Normal) y evaluación por propiedades
 - [ ] **Cuadro comparativo teórico**
@@ -37,7 +37,7 @@ Implementación independiente de un método por modelo paramétrico (integració
 - [x] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Principio de Máxima Entropía (MEP)*
 - [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Método de Cuantiles*
 - [x] **Modelo 4 — Normal biparamétrico** $y|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2)$ $\longrightarrow$ *A priori de Referencia (Bernardo & Berger)*
-- [ ] **Modelo 5 — Gamma multiparamétrico (2 parámetros)** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Potencia*
+- [x] **Modelo 5 — Gamma multiparamétrico (2 parámetros)** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Potencia*
 
 ### 3. Cierre y Compilación
 - [ ] **Síntesis de resultados, conclusiones, recomendaciones y limitaciones**
@@ -76,12 +76,14 @@ prior_distributions_methods/
     ├── bayesian_data_analysis_gelman.pdf            # Gelman et al. (2014)
     ├── prior_rules_kass&wasserman.pdf               # Kass & Wasserman (1996)
     ├── The Bayesian Choice 2nd ed - C. Robert (2007).pdf  # Robert (2007)
-    └── Maximum entropy/                             # Bibliografía específica de MEP y optimización
-        ├── entropy-19-00486-with-cover.pdf          # Muñoz-Cobo et al. (2017)
-        ├── Gelfand, Fomin - Calculus of Variations.pdf  # Gelfand & Fomin (1963)
-        ├── MEP_C_Dudik-etal_2007.pdf                # Dudík et al. (2007)
-        ├── MEP_C_W03-1018.pdf                       # Kazama & Tsujii (2003)
-        └── opti_bv_cvxbook.pdf                      # Boyd & Vandenberghe (2004)
+    ├── Maximum entropy/                             # Bibliografía específica de MEP y optimización
+    │   ├── entropy-19-00486-with-cover.pdf          # Muñoz-Cobo et al. (2017)
+    │   ├── Gelfand, Fomin - Calculus of Variations.pdf  # Gelfand & Fomin (1963)
+    │   ├── MEP_C_Dudik-etal_2007.pdf                # Dudík et al. (2007)
+    │   ├── MEP_C_W03-1018.pdf                       # Kazama & Tsujii (2003)
+    │   └── opti_bv_cvxbook.pdf                      # Boyd & Vandenberghe (2004)
+    └── Power priors/                                # Bibliografía específica de A priori de Potencia
+        └── Ibrahim_etal_2015_The_Power_Prior.pdf    # Ibrahim et al. (2015)
 ```
 
 ---
