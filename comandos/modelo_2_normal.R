@@ -131,15 +131,6 @@ p1 <- ggplot(df.act, aes(x = theta, y = densidad, color = curva, linetype = curv
   theme_minimal(base_size = 11) +
   theme(legend.position = "top")
 
-p.mc <- ggplot(data.frame(theta = theta.sim), aes(x = theta)) +
-  geom_histogram(aes(y = after_stat(density)), bins = 35,
-                 fill = "#59A14F", color = "white", alpha = 0.65) +
-  stat_function(fun = dnorm, args = list(mean = mu.n, sd = tau.n),
-                color = "#1F4E79", linewidth = 1) +
-  labs(title = "Simulación de Monte Carlo (m = 5000) vs. densidad exacta (n = 10)",
-       x = expression(theta ~ "(peso medio en lb)"), y = "Densidad") +
-  theme_minimal(base_size = 11)
-
 df.sens <- data.frame(
   theta = rep(grid.theta, 3),
   densidad = c(
