@@ -31,24 +31,24 @@ knitr::opts_chunk$set(
 \begin{spacing}{1.05}
 \centering
 
-{\Large\bfseries UNIVERSIDAD NACIONAL AGRARIA LA MOLINA}\\[0.22cm]
-{\normalsize\bfseries FACULTAD DE ECONOMÍA Y PLANIFICACIÓN}\\[0.1cm]
-{\normalsize DEPARTAMENTO DE ESTADÍSTICA E INFORMÁTICA}
+{\Large\bfseries UNIVERSIDAD NACIONAL AGRARIA LA MOLINA}
 
-\vspace{0.55cm}
-\includegraphics[width=4.0cm]{logo.png}
-\vspace{0.55cm}
+\vspace{0.15cm}
+{\large\bfseries FACULTAD DE ECONOMÍA Y PLANIFICACIÓN}\\[0.12cm]
+{\large\bfseries DEPARTAMENTO DE ESTADÍSTICA E INFORMÁTICA}
 
-\noindent\rule{0.84\textwidth}{0.6pt}\\[0.32cm]
-{\small\bfseries\MakeUppercase{Trabajo de investigación}}\\[0.2cm]
-{\LARGE\bfseries Métodos de construcción de la distribución \textit{a priori}}\\[0.18cm]
-\noindent\rule{0.84\textwidth}{0.6pt}
+\vspace{0.6cm}
+\includegraphics[width=4.6cm]{logo.png}
+\vspace{0.6cm}
 
-\vspace{0.65cm}
-{\normalsize\bfseries Grupo 1}
+{\large\bfseries Trabajo de investigación:\\[0.18cm]
+{\Large Métodos de construcción de la distribución a priori}}
 
-\vspace{0.25cm}
-{\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{12pt}
+\vspace{0.75cm}
+{\normalsize\bfseries Grupo 1:}
+
+\vspace{0.35cm}
+{\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{10pt}
 \begin{tabular}{lc}
 \toprule
 \textbf{Integrante} & \textbf{Código} \\
@@ -60,9 +60,11 @@ Ríos & IDcode \\
 \bottomrule
 \end{tabular}}
 
-\vspace{0.7cm}
+\vspace{0.75cm}
 {\normalsize
-\textbf{Curso:} Estadística Bayesiana\\[0.18cm]
+\textbf{Curso:} Estadística Bayesiana
+
+\vspace{0.2cm}
 \textbf{Docente:} Carlos López de Castilla Vásquez
 }
 
