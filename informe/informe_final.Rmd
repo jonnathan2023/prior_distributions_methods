@@ -490,15 +490,41 @@ Por el contrario, conviene evitar la formulación básica —o recurrir a extens
 
 #### Fundamento teórico
 
-<!-- Traducción de creencias subjetivas de expertos mediante la igualación de cuantiles teóricos de f(\theta) a percentiles elicitados (ej. mediana y percentil 90). -->
+El método de emparejamiento de cuantiles (*Quantile Matching*) construye una distribución *a priori* paramétrica $f(\theta|\boldsymbol{\eta})$ —con función de distribución acumulada $F(\theta|\boldsymbol{\eta})$ y función cuantil $Q(p|\boldsymbol{\eta}) = F^{-1}(p|\boldsymbol{\eta})$— calibrando el vector de hiperparámetros $\boldsymbol{\eta} \in \mathbb{R}^d$ de modo que determinados cuantiles teóricos coincidan con percentiles elicitados a partir del juicio de uno o varios expertos (Garthwaite et al., 2005). A diferencia de solicitar directamente momentos abstractos como la varianza o la asimetría, expresar juicios mediante percentiles posee una interpretación probabilística directa y resulta cognitivamente más natural para especialistas aplicados (Azzolina et al., 2021).
+
+En la práctica estándar de elicitación estructurada, suele emplearse el **método de bisección** por intervalos variables: se solicita primero al experto la mediana $q_{0.50}$ que divide el soporte paramétrico $\Theta$ en dos regiones equiprobables, y a continuación se bisecan ambas mitades condicionadas para obtener el cuartil inferior $q_{0.25}$ y el cuartil superior $q_{0.75}$, o bien terciles y cuantiles de cola según la precisión deseada (Garthwaite et al., 2005). Dados $k$ pares $(p_j, q_j)$ elicitados con $0 < p_1 < \dots < p_k < 1$ tales que $\Pr(\theta \le q_j) = p_j$, la calibración distingue dos regímenes según la relación entre $k$ y la dimensión $d = \dim(\boldsymbol{\eta})$:
+
+1. **Sistema determinado ($k = d$) y derivación cerrada en familias de localización-escala:** cuando el número de cuantiles iguala al de hiperparámetros, se resuelve el sistema exacto de $d$ ecuaciones:
+   $$F(q_j|\boldsymbol{\eta}) = p_j \quad \Longleftrightarrow \quad Q(p_j|\boldsymbol{\eta}) = q_j, \qquad j = 1, \dots, d$$
+   Para ilustrar la deducción analítica en una familia Normal $\theta \sim \mathcal{N}(\mu_0, \tau_0^2)$ ($d = 2$) a partir de dos cuantiles $(p_1, q_1)$ y $(p_2, q_2)$, se estandariza cada punto mediante $q_j = \mu_0 + \tau_0 z_{p_j}$, donde $z_{p_j} = \Phi^{-1}(p_j)$. Restando ambas ecuaciones se elimina $\mu_0$ y se obtiene la solución cerrada:
+   $$\tau_0 = \frac{q_2 - q_1}{z_{p_2} - z_{p_1}}, \qquad \mu_0 = q_1 - \tau_0 z_{p_1} = \frac{z_{p_2}q_1 - z_{p_1}q_2}{z_{p_2} - z_{p_1}}$$
+   De manera análoga, si el parámetro es estrictamente positivo y se postula $\theta \sim \text{Log-}\mathcal{N}(\mu_0, \tau_0^2)$, basta sustituir $q_j$ por $\log(q_j)$ en las expresiones anteriores para obtener $\tau_0 = \frac{\log(q_2/q_1)}{z_{p_2} - z_{p_1}}$ y $\mu_0 = \log(q_1) - \tau_0 z_{p_1}$ (Garthwaite et al., 2005). En familias asimétricas como Beta o Gamma, el sistema $k = 2$ carece de forma algebraica explícita y se resuelve numéricamente mediante búsqueda de raíces.
+
+2. **Sistema sobredeterminado ($k > d$) y ajuste por mínimos cuadrados:** para verificar la coherencia interna del experto y amortiguar el error aleatorio de elicitación, se recomienda obtener más cuantiles que hiperparámetros —por ejemplo, los tres cuartiles $(Q_1, Q_2, Q_3)$ para una familia biparamétrica Gamma o Beta— y ajustar $\boldsymbol{\eta}$ minimizando una función de discrepancia cuadrática sobre la escala de cuantiles o de probabilidades acumuladas (Azzolina et al., 2021):
+   $$\hat{\boldsymbol{\eta}} = \arg\min_{\boldsymbol{\eta}} \sum_{j=1}^{k} \left[Q(p_j|\boldsymbol{\eta}) - q_j\right]^2 \qquad \text{o bien} \qquad \hat{\boldsymbol{\eta}} = \arg\min_{\boldsymbol{\eta}} \sum_{j=1}^{k} \left[F(q_j|\boldsymbol{\eta}) - p_j\right]^2$$
+   La minimización numérica (por ejemplo, mediante algoritmos cuasi-Newton como BFGS) permite contrastar de inmediato los cuantiles ajustados $Q(p_j|\hat{\boldsymbol{\eta}})$ con los juicios originales del experto como medida diagnóstica de bondad de ajuste (Garthwaite et al., 2005).
 
 #### Clasificación del método
 
-<!-- Informativa / subjetiva, basada en elicitación de expertos. No construye la forma de la a priori: calibra los hiperparámetros de una familia previamente elegida (ej. Beta). -->
+Siguiendo los tres ejes taxonómicos establecidos:
+
+1. **Según el contenido informativo:** es un método **informativo / subjetivo**, ya que incorpora directamente creencias cuantitativas de especialistas sobre la localización, dispersión y asimetría esperadas de $\theta$ (Azzolina et al., 2021).
+2. **Según el origen de la información:** procede de la **elicitación estructurada de expertos** (juicios probabilísticos individuales o agregados), diferenciándose tanto de las reglas formales derivadas de la verosimilitud como del préstamo directo de datos históricos (Garthwaite et al., 2005).
+3. **Según su naturaleza constructiva:** al igual que el emparejamiento de momentos, **no deduce la forma funcional de $f(\theta)$** por sí mismo, sino que **calibra los hiperparámetros** de una familia paramétrica elegida de antemano (Azzolina et al., 2021).
 
 #### Evaluación de propiedades (ventajas y limitaciones)
 
+- **Requerimiento de información externa:** demanda la disponibilidad de especialistas dispuestos a participar en sesiones guiadas de elicitación para fijar al menos $k \ge d$ percentiles coherentes, además de especificar previamente la familia paramétrica de $f(\theta)$ (Azzolina et al., 2021). Como ventaja operativa, el concepto de mediana o cuartil es mucho más intuitivo para expertos no estadísticos que el de varianza o momentos de orden superior (Garthwaite et al., 2005).
+- **Propiedad matemática de $f(\theta)$ y existencia de posterior propia:** siempre que la familia elegida sea integrable y el optimizador satisfaga las restricciones de soporte de $\boldsymbol{\eta}$ (por ejemplo $\alpha_0 > 0,\; \beta_0 > 0$), la *a priori* resultante es necesariamente **propia** ($\int_\Theta f(\theta)\,d\theta = 1$), garantizando automáticamente distribuciones posteriores propias para cualquier tamaño de muestra $n \ge 1$ (Garthwaite et al., 2005).
+- **Invarianza ante reparametrizaciones:** a diferencia del emparejamiento de momentos, el emparejamiento de cuantiles **sí es invariante ante transformaciones monótonas estrictas** $w = h(\theta)$, dado que el ordenamiento probabilístico se preserva exactamente: $\Pr(W \le h(q_p)) = \Pr(\theta \le q_p) = p$ tanto en modelos continuos como discretos (Garthwaite et al., 2005). Su única salvedad práctica aparece cuando la familia paramétrica fijada originalmente para $\theta$ no pertenece a la misma clase bajo $h$ (por ejemplo, una Gamma sobre una tasa frente a una Gamma inversa sobre un tiempo medio), obligando a elegir la parametrización donde se desea conservar conjugación.
+- **Robustez ante mala especificación y comportamiento de las colas:** constituye la vulnerabilidad principal del método. Diversos estudios empíricos muestran un sesgo recurrente de **exceso de confianza** (*overconfidence*): los expertos suelen asignar intervalos intercuartílicos o de credibilidad demasiado estrechos —capturando en ocasiones menos del $50\%$ real dentro de intervalos nominales del $50\%$— y subestiman eventos extremos en las colas (Garthwaite et al., 2005). A pesar de este sesgo, al comparar reglas directas de ajuste para distribuciones Beta y continuas, el ajuste por cuantiles genera densidades menos sobreajustadas y mejor calibradas en colas que el ajuste basado en evaluaciones directas de la densidad o probabilidades acumuladas puntuales (Garthwaite et al., 2005).
+- **Tratabilidad analítica y costo computacional:** el cómputo de calibración es despreciable incluso cuando $k > d$ requiere optimización numérica, y una vez obtenidos $\hat{\boldsymbol{\eta}}$ el método hereda íntegramente la **tratabilidad analítica cerrada** de la familia elegida —en particular la **conjugación** Beta, Gamma o Normal—, evitando algoritmos iterativos en modelos uniparamétricos (Azzolina et al., 2021). En contraste, en modelos sobredeterminados el ajuste depende de la métrica de pérdida adoptada (escala cuantil frente a escala de probabilidad).
+
 #### Escenarios de aplicación idónea
+
+- **Ensayos clínicos y estudios biomédicos sin series históricas homogéneas:** diseño bayesiano de ensayos fase II/III, estimación de tasas de respuesta o parámetros farmacocinéticos donde especialistas clínicos aportan percentiles esperados de eficacia y seguridad (Azzolina et al., 2021).
+- **Modelamiento de parámetros positivos y asimétricos en ingeniería o confiabilidad:** tasas de falla exponenciales, tiempos de supervivencia o probabilidades próximas a los extremos $(0,1)$, donde las medias y desviaciones estándar suelen distorsionar la percepción de asimetría que los cuartiles $Q_1, Q_2, Q_3$ capturan naturalmente (Garthwaite et al., 2005).
+- **Situaciones que exigen validación visual inmediata junto al experto:** aplicaciones en las que interesa mostrar al especialista en tiempo real los cuantiles implicados por la densidad ajustada antes de recoger los datos actuales para corregir inconsistencias antes de la actualización bayesiana (Garthwaite et al., 2005).
 
 ### Moment Matching
 
@@ -550,7 +576,86 @@ El emparejamiento de momentos resulta especialmente recomendable en tres escenar
 
 ## Cuadro comparativo teórico de los métodos
 
-<!-- Tabla resumen que contrasta los 5 métodos únicamente en el plano teórico, según: clasificación (no informativa / débilmente informativa / informativa), origen de la información (regla formal, datos históricos, expertos), naturaleza (construye la forma vs. calibra hiperparámetros) y las cinco propiedades teóricas (requerimiento de información externa, propiedad matemática de f(\theta) y existencia de posterior propia, invarianza ante reparametrizaciones, robustez ante mala especificación y colas, y tratabilidad analítica), además de sus escenarios idóneos. -->
+El Cuadro \ref{tab:cuadro-comparativo-teorico} sintetiza y contrasta los cinco métodos exclusivamente en el plano teórico, articulando los tres ejes de clasificación y las cinco propiedades metodológicas examinadas a lo largo de este capítulo.
+
+\begin{table}[H]
+\centering
+\caption{Contraste teórico comparativo de los cinco métodos para la construcción de distribuciones \textit{a priori}.}
+\label{tab:cuadro-comparativo-teorico}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.4cm} @{}}
+\toprule
+\textbf{Criterio teórico} & \textbf{Máxima Entropía (MEP)} & \textbf{Referencia (Bernardo \& Berger)} & \textbf{Power Priors} & \textbf{Quantile Matching} & \textbf{Moment Matching} \\
+\midrule
+\textbf{Contenido informativo} &
+No o débilmente informativa (mínimo compromiso extra). &
+No informativa / objetiva de referencia. &
+Informativa (condicionada a descuento $a_0$). &
+Informativa / subjetiva. &
+Informativa / subjetiva. \\
+\addlinespace[2pt]
+\textbf{Origen de la información} &
+Restricciones parciales verificables (cotas o momentos). &
+Estructura formal de la verosimilitud $L(\theta|\underline{y})$. &
+Datos históricos $\underline{y}_0$ de estudios previos. &
+Juicios cuantitativos elicitados de expertos (cuantiles). &
+Resúmenes numéricos previos (media y varianza). \\
+\addlinespace[2pt]
+\textbf{Naturaleza constructiva} &
+\textbf{Deduce} la forma exponencial óptima vía variacional. &
+\textbf{Deduce} la forma $f_R(\theta)$ vía información KL. &
+\textbf{Modula} una base previa con $L(\theta|\underline{y}_0)^{a_0}$. &
+\textbf{Calibra} hiperparámetros de una familia elegida. &
+\textbf{Calibra} hiperparámetros de una familia elegida. \\
+\addlinespace[2pt]
+\textbf{Requerimiento de info. externa} &
+Bajo a moderado: exige soporte y restricciones finitas. &
+Mínimo: solo modelo muestral y orden de parámetros. &
+Alto: requiere muestra histórica compatible $\underline{y}_0$ y fijar $a_0$. &
+Alto: requiere expertos y al menos $k \ge d$ percentiles. &
+Moderado: requiere conocer o suponer $\mu_0$ y $\sigma_0^2$. \\
+\addlinespace[2pt]
+\textbf{Propiedad de $f(\theta)$ y posterior} &
+Propia si las restricciones garantizan finitud de $Z(\boldsymbol{\lambda})$. &
+Generalmente impropia; exige verificar posterior propia. &
+Propia si $f_0(\theta)$ y el núcleo ponderado integran finito. &
+Siempre propia bajo familias integrables válidas. &
+Siempre propia si $\mu_0$ y $\sigma_0^2$ respetan soporte. \\
+\addlinespace[2pt]
+\textbf{Invarianza a reparametrizaciones} &
+No invariante: la entropía diferencial depende de la escala. &
+Sí invariante continua por bloques; sensible en $\Theta$ finito discreto. &
+Hereda invarianza en $L(\theta|\underline{y}_0)^{a_0}$; sensible en la base $f_0$. &
+Sí invariante bajo transformaciones monótonas estrictas $h(\theta)$. &
+No invariante bajo transformaciones no lineales de $\theta$. \\
+\addlinespace[2pt]
+\textbf{Robustez y comportamiento de colas} &
+Colas exponenciales ligeras; sensible al número de momentos fijados. &
+Evita paradojas marginales en presencia de ruido. &
+Sensible al conflicto previo-datos; $a_0 < 1$ modera el sobre-préstamo. &
+Sesgo de exceso de confianza (colas estrechas), menor que PDF. &
+Ignora incertidumbre de hiperparámetros; colas fijas de la familia. \\
+\addlinespace[2pt]
+\textbf{Tratabilidad analítica y cómputo} &
+Cerrada en familia exponencial; numérica con cotas. &
+Cerrada en exponenciales simples; compleja en multiparamétricos. &
+Rara vez conjugada conjunta; suele exigir integración o MCMC. &
+Totalmente conjugada si se calibra familia conjugada. &
+Máxima simplicidad algebraica y conjugación directa. \\
+\addlinespace[2pt]
+\textbf{Escenarios idóneos} &
+Restricciones físicas o cotas sin forma paramétrica previa. &
+Estudios observacionales sin consenso previo y con parámetros de ruido. &
+Estudios replicados con datos históricos (ensayos, epidemiología). &
+Parámetros asimétricos o clínicos elicitados con especialistas. &
+Modelos conjugados rápidos con medias y varianzas disponibles. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El contraste comparativo revela una tensión estructural inevitable entre automatización objetiva, coherencia formal e incorporación de conocimiento sustantivo. Ningún método domina simultáneamente todas las propiedades: quienes deducen la forma funcional desde principios formales —como la *a priori* de referencia de Bernardo y Berger y el MEP— minimizan los supuestos arbitrarios y ganan rigor axiomático o invarianza continua, pero pagan el precio de posibles distribuciones impropias, dependencia de la parametrización en el MEP o mayor complejidad variacional y analítica con parámetros de ruido. En el extremo opuesto, los métodos calibradores de familias —*Moment Matching* y *Quantile Matching*— sacrifican la deducción intrínseca de la forma funcional a cambio de mantener la conjugación cerrada y una implementación inmediata; entre ambos, el emparejamiento de cuantiles aventaja claramente al de momentos en estabilidad ante transformaciones monótonas e interpretabilidad psicológica (Garthwaite et al., 2005). Finalmente, los *Power Priors* ocupan una posición híbrida singular: convierten la evidencia empírica histórica en una distribución previa continua mediante $a_0$, permitiendo regular matemáticamente cuánto peso merece el pasado frente al riesgo de conflicto con los datos actuales (Ibrahim et al., 2015).
 
 
 # Aplicaciones Prácticas en R
@@ -1025,13 +1130,252 @@ El contraste evidencia con nitidez las propiedades del método MEP en la prácti
 
 ## Modelo 3: Modelo Exponencial — \texorpdfstring{$f(y|\theta) = \theta \exp\{-\theta y\}$}{f(y|theta) = theta exp(-theta y)}
 
-<!-- Sugerencia: Aplicar Método de Cuantiles (ajustando los hiperparámetros de una a priori Gamma \mathcal{G}(\alpha, \beta) a partir de cuantiles/percentiles elicitados de un experto, ej. mediana y percentil 90). -->
-
 ### Planteamiento del ejercicio y deducción de la a priori \texorpdfstring{$f(\theta)$}{f(theta)}
+
+Para ilustrar la calibración de distribuciones *a priori* mediante **Quantile Matching**, se plantea un problema aplicado de ingeniería de confiabilidad en centros de cómputo inspirado en la metodología de elicitación por bisección de **Garthwaite et al. (2005, Sec. 3 y Sec. 5)** y en el ajuste de familias paramétricas por mínimos cuadrados cuantílicos revisado en **Azzolina et al. (2021, Sec. 2 y Sec. 3.1)**. Supóngase que el equipo de infraestructura desea modelar el tiempo aleatorio entre fallas críticas consecutivas de un conjunto de servidores, $Y_i$ (medido en bloques de $100$ horas de operación continua), bajo un modelo Exponencial $\mathcal{E}(\theta)$, donde $\theta > 0$ representa la **tasa de fallas** por cada $100$ horas.
+
+Antes de recolectar los registros de monitoreo actuales, un ingeniero especialista en mantenimiento expresa su incertidumbre sobre $\theta$ mediante los tres cuartiles elicitados por bisección:
+$$Q_1 = Q(0.25) = 0.50, \qquad Q_2 = Q(0.50) = 1.00, \qquad Q_3 = Q(0.75) = 1.80$$
+(es decir, considera igualmente probable que la tasa esté por debajo o por encima de $1.00$ falla por cada $100$ horas, con rango intercuartílico $[0.50,\; 1.80]$). Como la muestra provendrá de una distribución Exponencial y se busca preservar la conjugación en $\Theta = (0, \infty)$, se adopta la familia Gamma $\theta \sim \mathcal{G}(\alpha_0, \beta_0)$ ($d = 2$ hiperparámetros).
+
+Para verificar el comportamiento inferencial de la posterior en un escenario controlado, se simulan en R datos independientes $y_i|\theta_{\text{verdadero}} \sim \mathcal{E}(\theta_{\text{verdadero}})$ bajo una tasa verdadera conocida $\theta_{\text{verdadero}} = 2.0$ (`set.seed(2026)`), contrastando una muestra piloto pequeña ($n = 10$) frente a una muestra grande extendida ($n = 100$).
+
+Siguiendo la estructura del curso, el modelo se formula en tres pasos:
+
+1. **Distribución fundamental:** para cada tiempo entre fallas $i = 1, \dots, n$,
+   $$Y_i|\theta \sim \mathcal{E}(\theta), \qquad f(y|\theta) = \theta\exp\{-\theta y\}I_{(0,\infty)}(y), \qquad \theta > 0$$
+2. **Función de verosimilitud:** dada una muestra aleatoria $\underline{y} = (y_1, \dots, y_n)$ con suma muestral $S = \sum_{i=1}^{n} y_i$ y media $\overline{y} = S/n$,
+   $$L(\theta|\underline{y}) = \prod_{i=1}^{n} \theta\exp\{-\theta y_i\} = \theta^n \exp\left\{-\theta \sum_{i=1}^{n} y_i\right\}$$
+3. **Deducción numérica de la *a priori* $f(\theta)$ por *Quantile Matching*:** al disponer de $k = 3$ cuartiles elicitados frente a $d = 2$ hiperparámetros $(\alpha_0, \beta_0)$ de la familia Gamma, el sistema está sobredeterminado y se resuelve mediante optimización por mínimos cuadrados sobre los cuantiles:
+   $$(\hat{\alpha}_0, \hat{\beta}_0) = \arg\min_{\alpha_0 > 0,\; \beta_0 > 0} \sum_{j=1}^{3} \left[F_{\mathcal{G}}^{-1}(p_j|\alpha_0, \beta_0) - Q_j\right]^2, \qquad p = (0.25,\; 0.50,\; 0.75)$$
+
+```{r m3-prior-qm}
+library(ggplot2)
+
+p.elicit <- c(0.25, 0.50, 0.75)
+Q.elicit <- c(0.50, 1.00, 1.80)
+
+perdida.cuantiles <- function(par) {
+  a <- exp(par[1])
+  b <- exp(par[2])
+  sum((qgamma(p.elicit, shape = a, rate = b) - Q.elicit)^2)
+}
+
+opt.qm <- optim(
+  par = c(0, 0),
+  fn = perdida.cuantiles,
+  method = "BFGS",
+  control = list(reltol = 1e-12, maxit = 1000)
+)
+
+alpha.0 <- exp(opt.qm$par[1])
+beta.0  <- exp(opt.qm$par[2])
+sse.qm  <- opt.qm$value
+Q.ajus  <- qgamma(p.elicit, shape = alpha.0, rate = beta.0)
+
+media.0 <- alpha.0 / beta.0
+de.0    <- sqrt(alpha.0) / beta.0
+ic.0    <- qgamma(c(0.025, 0.975), shape = alpha.0, rate = beta.0)
+```
+
+La minimización numérica converge a los hiperparámetros $\alpha_0 = `r round(alpha.0, 4)`$ y $\beta_0 = `r round(beta.0, 4)`$ (con suma de errores cuadráticos $\text{SSE} = `r formatC(sse.qm, format = "e", digits = 3)`$), produciendo los cuartiles ajustados $(`r paste(round(Q.ajus, 4), collapse = ",\\; ")`)$, prácticamente idénticos a los valores elicitados. Así, la *a priori* calibrada es:
+$$\theta \sim \mathcal{G}(\alpha_0 = `r round(alpha.0, 4)`,\; \beta_0 = `r round(beta.0, 4)`), \qquad f(\theta) = \frac{`r round(beta.0, 4)`^{`r round(alpha.0, 4)`}}{\Gamma(`r round(alpha.0, 4)`)}\theta^{`r round(alpha.0, 4)` - 1}\exp\{-`r round(beta.0, 4)`\theta\}I_{(0,\infty)}(\theta)$$
+con media previa $\mathbb{E}[\theta] = `r round(media.0, 4)`$, desviación estándar previa $\text{DE}(\theta) = `r round(de.0, 4)`$ e intervalo previo al $95\%$ de $[`r round(ic.0[1], 4)`,\; `r round(ic.0[2], 4)`]$.
 
 ### Obtención de la posterior \texorpdfstring{$f(\theta|\protect\underline{y})$}{f(theta|y)} e inferencia en R
 
+```{r m3-datos-posterior}
+theta.true <- 2.0
+RNGkind(sample.kind = "Rejection")
+set.seed(2026)
+y.100 <- rexp(100, rate = theta.true)
+y <- y.100[1:10]
+
+n     <- length(y)
+sum.y <- sum(y)
+y.bar <- mean(y)
+mle.n <- 1 / y.bar
+
+alpha.n <- alpha.0 + n
+beta.n  <- beta.0 + sum.y
+w.prior <- beta.0 / (beta.0 + sum.y)
+
+nucleo <- function(theta) {
+  theta^(alpha.n - 1) * exp(-beta.n * theta)
+}
+k <- 1 / integrate(nucleo, lower = 0, upper = Inf)$value
+posterior <- function(theta) k * nucleo(theta)
+int.check <- integrate(posterior, lower = 0, upper = Inf)$value
+
+theta.est.1 <- alpha.n / beta.n
+theta.est.2 <- qgamma(0.5, shape = alpha.n, rate = beta.n)
+theta.est.3 <- optimize(posterior, interval = c(0.01, 5),
+                        maximum = TRUE, tol = 1e-10)$maximum
+var.exact   <- alpha.n / (beta.n^2)
+de.exact    <- sqrt(var.exact)
+
+q1 <- qgamma(0.025, shape = alpha.n, rate = beta.n)
+q2 <- qgamma(0.975, shape = alpha.n, rate = beta.n)
+
+q.post.m3 <- function(p) qgamma(p, shape = alpha.n, rate = beta.n)
+if (requireNamespace("TeachingDemos", quietly = TRUE)) {
+  ic.hpd <- TeachingDemos::hpd(q.post.m3, conf = 0.95)
+} else {
+  opt.hpd <- optimize(function(u) q.post.m3(u + 0.95) - q.post.m3(u),
+                      interval = c(0, 0.05), tol = 1e-10)
+  ic.hpd <- c(q.post.m3(opt.hpd$minimum), q.post.m3(opt.hpd$minimum + 0.95))
+}
+```
+
+Para la muestra pequeña ($n = 10$), los tiempos simulados arrojan suma total $\sum_{i=1}^{10} y_i = `r round(sum.y, 4)`$, media muestral $\overline{y} = `r round(y.bar, 4)`$ y estimación de máxima verosimilitud $\hat{\theta}_{\text{EMV}} = 1/\overline{y} = `r round(mle.n, 4)`$. Por conjugación Gamma--Exponencial, el núcleo posterior resulta:
+$$f(\theta|\underline{y}) \propto L(\theta|\underline{y})\,f(\theta) \propto \theta^{\alpha_0 + n - 1}\exp\left\{-(\beta_0 + \sum_{i=1}^{n} y_i)\theta\right\}$$
+donde la integración numérica con `integrate()` determina la constante normalizadora $k = `r formatC(k, format = "e", digits = 4)`$ (verificando $\int_0^\infty f(\theta|\underline{y})\,d\theta = `r round(int.check, 6)`$) y confirma la distribución posterior cerrada:
+$$\theta|\underline{y} \sim \mathcal{G}(\alpha_n = `r round(alpha.n, 4)`,\; \beta_n = `r round(beta.n, 4)`)$$
+con peso relativo del tiempo previo equivalente ($\beta_0 / \beta_n$) de $`r round(w.prior * 100, 1)`\%$ frente a $`r round((1 - w.prior) * 100, 1)`\%$ aportado por los $n = 10$ registros actuales.
+
+```{r m3-fig-actualizacion, fig.cap="Modelo 3 (Quantile Matching): actualización bayesiana de la a priori Gamma con muestra pequeña (n = 10)."}
+grid.theta <- seq(0.01, 3.8, length.out = 600)
+df.act.m3 <- data.frame(
+  theta = rep(grid.theta, 3),
+  densidad = c(
+    dgamma(grid.theta, shape = alpha.0, rate = beta.0),
+    dgamma(grid.theta, shape = n + 1, rate = sum.y),
+    dgamma(grid.theta, shape = alpha.n, rate = beta.n)
+  ),
+  curva = factor(
+    rep(c("A priori Gamma (QM)", "Verosimilitud (reescalada)", "Posterior (n = 10)"),
+        each = length(grid.theta)),
+    levels = c("A priori Gamma (QM)", "Verosimilitud (reescalada)", "Posterior (n = 10)")
+  )
+)
+
+ggplot(df.act.m3, aes(x = theta, y = densidad, color = curva, linetype = curva)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = mle.n, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#E67E22", "#1F4E79")) +
+  labs(x = expression(theta ~ "(tasa de fallas por 100 h)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Como ilustra el gráfico de actualización, la *a priori* asimétrica calibrada por cuantiles concentra la masa inicial en valores más bajos que el EMV ($\hat{\theta}_{\text{EMV}} = `r round(mle.n, 4)`$), reduciendo la desviación estándar de $\text{DE}_0 = `r round(de.0, 4)`$ a $\text{DE}_{10} = `r round(de.exact, 4)`$. De la posterior $\mathcal{G}(`r round(alpha.n, 4)`,\; `r round(beta.n, 4)`)$ se obtienen los siguientes resúmenes para $n = 10$:
+
+- **Estimación puntual bajo funciones de pérdida:** por la asimetría positiva de la densidad Gamma, los tres estimadores se ordenan $\text{MAP} < \text{Mediana} < \text{Media}$: media posterior bajo pérdida cuadrática $= `r round(theta.est.1, 4)`$, mediana posterior bajo pérdida de valor absoluto $= `r round(theta.est.2, 4)`$ y moda posterior (MAP) bajo pérdida $0\text{--}1$ $= `r round(theta.est.3, 4)`$.
+- **Intervalos de credibilidad al $95\%$:** el intervalo central es $[`r round(q1, 4)`,\; `r round(q2, 4)`]$ (amplitud $= `r round(q2 - q1, 4)`$), mientras que el intervalo HPD resulta $[`r round(ic.hpd[1], 4)`,\; `r round(ic.hpd[2], 4)`]$ (amplitud $= `r round(ic.hpd[2] - ic.hpd[1], 4)`$), ligeramente más estrecho y desplazado hacia la región de mayor densidad y ambos conteniendo al parámetro verdadero $\theta_{\text{verdadero}} = 2.0$.
+
 ### Simulación de valores y análisis de resultados (\texorpdfstring{$n$}{n} pequeño vs. grande)
+
+```{r m3-montecarlo}
+m <- 5000
+RNGkind(sample.kind = "Rejection")
+set.seed(500)
+theta.sim <- rgamma(m, shape = alpha.n, rate = beta.n)
+
+h.media  <- mean(theta.sim)
+ee.media <- sqrt(var(theta.sim) / m)
+h.var    <- var(theta.sim)
+
+log.exact <- digamma(alpha.n) - log(beta.n)
+h.log     <- mean(log(theta.sim))
+ee.log    <- sqrt(var(log(theta.sim)) / m)
+
+prob.gt2.exact <- pgamma(2, shape = alpha.n, rate = beta.n, lower.tail = FALSE)
+h.prob.gt2     <- mean(theta.sim > 2)
+ee.prob.gt2    <- sqrt(var(theta.sim > 2) / m)
+ic.mc          <- quantile(theta.sim, probs = c(0.025, 0.975))
+
+tab.mc.m3 <- data.frame(
+  Cantidad = c(
+    "$\\mathbb{E}[\\theta|\\underline{y}]$",
+    "$\\text{Var}(\\theta|\\underline{y})$",
+    "$\\mathbb{E}[\\log(\\theta)|\\underline{y}]$",
+    "$\\Pr(\\theta > 2|\\underline{y})$"
+  ),
+  Exacto = sprintf("%.4f", c(theta.est.1, var.exact, log.exact, prob.gt2.exact)),
+  MonteCarlo = sprintf("%.4f", c(h.media, h.var, h.log, h.prob.gt2)),
+  EE_MC = c(sprintf("%.4f", ee.media), "--", sprintf("%.4f", ee.log), sprintf("%.4f", ee.prob.gt2))
+)
+
+knitr::kable(
+  tab.mc.m3,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r"),
+  col.names = c("Cantidad inferencial", "Valor exacto", "Estimación MC ($\\bar{h}$)", "Error estándar ($EE_{\\bar{h}}$)"),
+  caption = "Modelo 3: verificación del método de Monte Carlo (m = 5000) frente a valores analíticos exactos (n = 10)."
+)
+```
+
+Mediante simulación de Monte Carlo (`set.seed(500)`) se extrajeron $m = 5{,}000$ realizaciones independientes $\theta^{(1)}, \dots, \theta^{(m)} \sim \mathcal{G}(`r round(alpha.n, 4)`,\; `r round(beta.n, 4)`)$. Como confirma la tabla, las estimaciones empíricas $\bar{h}$ reproducen los valores exactos (incluida la esperanza logarítmica $\psi(\alpha_n) - \log \beta_n$) dentro de sus errores estándar $EE_{\bar{h}}$, con intervalo empírico al $95\%$ de $[`r round(ic.mc[1], 4)`,\; `r round(ic.mc[2], 4)`]$.
+
+Finalmente, se evalúa la sensibilidad frente al tamaño muestral extendiendo la muestra piloto ($n = 10$) a la muestra completa ($n = 100$) generada bajo $\theta_{\text{verdadero}} = 2.0$.
+
+```{r m3-tabla-sensibilidad}
+n.g       <- length(y.100)
+sum.y.g   <- sum(y.100)
+y.bar.g   <- mean(y.100)
+mle.g     <- 1 / y.bar.g
+alpha.n.g <- alpha.0 + n.g
+beta.n.g  <- beta.0 + sum.y.g
+w.prior.g <- beta.0 / (beta.0 + sum.y.g)
+media.g   <- alpha.n.g / beta.n.g
+de.g      <- sqrt(alpha.n.g) / beta.n.g
+q1.g      <- qgamma(0.025, shape = alpha.n.g, rate = beta.n.g)
+q2.g      <- qgamma(0.975, shape = alpha.n.g, rate = beta.n.g)
+
+tab.sens.m3 <- data.frame(
+  Escenario = c("A priori $\\mathcal{G}(1.37, 1.05)$", "Posterior ($n = 10$)", "Posterior ($n = 100$)"),
+  Peso_prior = c("100.0\\%", paste0(round(w.prior * 100, 1), "\\%"), paste0(round(w.prior.g * 100, 1), "\\%")),
+  Media = sprintf("%.4f", c(media.0, theta.est.1, media.g)),
+  DE = sprintf("%.4f", c(de.0, de.exact, de.g)),
+  IC_95 = c(
+    paste0("[", sprintf("%.4f", ic.0[1]), ", ", sprintf("%.4f", ic.0[2]), "]"),
+    paste0("[", sprintf("%.4f", q1), ", ", sprintf("%.4f", q2), "]"),
+    paste0("[", sprintf("%.4f", q1.g), ", ", sprintf("%.4f", q2.g), "]")
+  ),
+  Longitud_IC = sprintf("%.4f", c(ic.0[2] - ic.0[1], q2 - q1, q2.g - q1.g))
+)
+
+knitr::kable(
+  tab.sens.m3,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  align = c("l", "r", "r", "r", "c", "r"),
+  col.names = c("Escenario", "Peso previo", "Media", "DE", "IC central 95\\% ($\\theta$)", "Amplitud"),
+  caption = "Modelo 3: sensibilidad de la distribución posterior frente al tamaño muestral (n = 10 vs. n = 100)."
+)
+```
+
+```{r m3-fig-sensibilidad, fig.cap="Modelo 3 (Quantile Matching): comparación de la a priori Gamma y las posteriores para n = 10 y n = 100."}
+df.sens.m3 <- data.frame(
+  theta = rep(grid.theta, 3),
+  densidad = c(
+    dgamma(grid.theta, shape = alpha.0, rate = beta.0),
+    dgamma(grid.theta, shape = alpha.n, rate = beta.n),
+    dgamma(grid.theta, shape = alpha.n.g, rate = beta.n.g)
+  ),
+  escenario = factor(
+    rep(c("A priori Gamma (QM)", "Posterior (n = 10)", "Posterior (n = 100)"),
+        each = length(grid.theta)),
+    levels = c("A priori Gamma (QM)", "Posterior (n = 10)", "Posterior (n = 100)")
+  )
+)
+
+ggplot(df.sens.m3, aes(x = theta, y = densidad, color = escenario, linetype = escenario)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = theta.true, linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  scale_color_manual(values = c("#7F8C8D", "#2E86C1", "#1B4F72")) +
+  labs(x = expression(theta ~ "(tasa de fallas por 100 h)"), y = "Densidad", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+```
+
+Los resultados muestran claramente en la práctica el comportamiento del método de cuantiles:
+
+- **Concentración muestral al crecer $n$:** al pasar de $n = 10$ ($\sum y_i = `r round(sum.y, 4)`$, $\hat{\theta}_{\text{EMV}} = `r round(mle.n, 4)`$) a $n = 100$ ($\sum y_i = `r round(sum.y.g, 4)`$, $\hat{\theta}_{\text{EMV}} = `r round(mle.g, 4)`$), el peso relativo del tiempo previo cae de $`r round(w.prior * 100, 1)`\%$ a apenas $`r round(w.prior.g * 100, 1)`\%$, la media posterior se desplaza hacia el valor verdadero $\theta_{\text{verdadero}} = 2.0$ ($\mathbb{E}[\theta|\underline{y}] = `r round(media.g, 4)`$) y la amplitud del intervalo al $95\%$ disminuye de $`r round(q2 - q1, 4)`$ a $`r round(q2.g - q1.g, 4)`$.
+- **Propiedades verificadas:** el *Quantile Matching* transformó tres cuartiles intuitivos en una *a priori* **propia** y **conjugada** ($\mathcal{G}(`r round(alpha.0, 2)`,\; `r round(beta.0, 2)`)$), conservando total tratabilidad analítica en la actualización posterior; no obstante, cuando la mediana elicitada por el experto subestima la tasa real ($1.00$ frente a $2.00$), la muestra pequeña retiene parcialmente ese desplazamiento previo antes de que la evidencia acumulada domine en $n = 100$.
 
 ## Modelo 4: Modelo Normal biparamétrico — \texorpdfstring{$y|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2)$}{y|(mu, sigma2) ~ N(mu, sigma2)}
 
@@ -1588,15 +1932,30 @@ El análisis de sensibilidad confirma empíricamente las propiedades teóricas d
 
 ## Síntesis de los resultados
 
-<!-- Resumen de lo observado en cada ejercicio de forma independiente: qué aportó la a priori construida con el método, cómo influyó el tamaño de muestra n (o a_0) en la posterior y qué requerimientos computacionales hubo. Sin comparar métodos entre sí a partir de los resultados numéricos. -->
+Cada uno de los cinco ejercicios computacionales ilustró de manera independiente el comportamiento de su respectivo método de construcción de *a priori* bajo parámetros verdaderos conocidos y evaluación de sensibilidad:
+
+- **Modelo 1 — Bernoulli (*Moment Matching*):** a partir de resúmenes históricos de incidencia ($\mu_0 = 0.136$, $\sigma_0 = 0.108$), el emparejamiento de momentos calibró en forma cerrada la *a priori* conjugada $\mathcal{BE}(1.4, 8.6)$ (equivalente a $10$ ensayos previos). En la muestra clínica pequeña ($n = 14$, $\overline{y} = 0.2857$), el peso previo alcanzó $41.7\%$ y moderó la media posterior a $0.2250$ (IC central $95\%$ $[0.0854, 0.4078]$; HPD $[0.0733, 0.3898]$). Al aumentar la muestra simulada a $n = 200$ bajo $\theta_{\text{verdadero}} = 0.28$, el peso previo cayó a $4.8\%$, la media posterior convergió a $0.2733$ y la amplitud del IC se redujo de $0.3224$ a $0.1201$, verificándose plena concordancia entre actualización cerrada y Monte Carlo ($m = 5{,}000$).
+- **Modelo 2 — Normal con varianza conocida (MEP):** dos restricciones parciales en desigualdad ($\mathbb{E}[\theta] \ge 164$ y $\mathbb{E}[(\theta - 164)^2] \le 144$) dedujeron variacionalmente la *a priori* propia y conjugada $\mathcal{N}(164, 144)$. Para $n = 10$ ($\sigma = 20$, $\theta_{\text{verdadero}} = 150\text{ lb}$, $\overline{y} = 138.3943$), el peso previo de $21.7\%$ desplazó la posterior hacia $\mathcal{N}(143.9608,\; 31.3043)$ ($\tau_{10} = 5.5950$, IC y HPD $95\%$ coincidentes en $[132.9947, 154.9268]$). Al extender a $n = 100$ ($\overline{y} = 148.0391$), el peso previo descendió a $2.7\%$, la media se aproximó a $148.4705$ y la amplitud se contrajo de $21.93$ a $7.73\text{ lb}$, con verificación exacta por `integrate()` y Monte Carlo.
+- **Modelo 3 — Exponencial (*Quantile Matching*):** tres cuartiles elicitados por bisección ($Q_1 = 0.50$, $Q_2 = 1.00$, $Q_3 = 1.80$) calibraron por mínimos cuadrados la *a priori* conjugada $\mathcal{G}(1.3685, 1.0468)$ ($\text{SSE} = 7.064 \times 10^{-5}$). En la muestra pequeña ($n = 10$, $\theta_{\text{verdadero}} = 2.0$, $\sum y_i = 6.9116$), la *a priori* aportó un peso de $13.2\%$, generando $\mathcal{G}(11.3685, 7.9584)$ (media $1.4285$, mediana $1.3868$, MAP $1.3028$; IC central $[0.7226, 2.3708]$; HPD $[0.6579, 2.2734]$). Al crecer la muestra a $n = 100$ ($\sum y_i = 56.4923$), el peso previo cayó a $1.8\%$, la media subió hacia $1.7617$ y la amplitud se redujo de $1.6482$ a $0.6853$, coincidiendo la solución cerrada con `integrate()` y Monte Carlo.
+- **Modelo 4 — Normal biparamétrico (*Reference Priors*):** en ausencia de información externa y ante el parámetro de ruido $\sigma^2$, el ordenamiento $(\mu, \sigma)$ dedujo la *a priori* impropia $f(\mu, \sigma^2) \propto (\sigma^2)^{-1}$, propia en la posterior desde $n \ge 2$ y con marginal exacta $t_{n-1}(\overline{y}, s^2/n)$. Con $n = 10$ ($\mu_{\text{verdadero}} = 25$, $\sigma_{\text{verdadero}}^2 = 100$, $\overline{y} = 19.1972$, $s^2 = 74.3287$), la inferencia puntual coincidió en $19.1972$ con IC y HPD $95\%$ en $[13.0298, 25.3645]$. Con $n = 100$ ($\overline{y} = 24.0195$, $s^2 = 100.6068$), la estimación convergió hacia los valores verdaderos y la amplitud del intervalo cayó de $12.3348$ a $3.9805$, combinando `integrate()`, `uniroot()` y muestreo por composición ($m = 5{,}000$).
+- **Modelo 5 — Gamma multiparamétrico (*Power Priors*):** integrando datos históricos ($n_0 = 60$, media $5.0828$) y actuales ($n = 15$, media $5.8946$, $\alpha_{\text{verdadero}} = 3.5$, $\beta_{\text{verdadero}} = 0.6$) en un modelo biparamétrico sin conjugación conjunta cerrada, la factorización $\beta|\alpha$ redujo el cálculo a integración 1D (`integrate()`) más muestreo de rechazo con bucle `while` (tasa de aceptación $58.22\%$) y composición. En $a_0 = 0.50$, se obtuvo $\mathbb{E}[\alpha|\underline{y}, \underline{y}_0, 0.5] = 3.2528$ (IC $[2.1366, 4.6121]$) y $\mathbb{E}[\beta|\underline{y}, \underline{y}_0, 0.5] = 0.6109$. Al variar $a_0$ de $0$ a $1.0$, las desviaciones estándar marginales cayeron un $67.2\%$ en $\alpha$ y un $62.9\%$ en $\beta$, con $\text{DIC}$ y $\text{MLC}$ favoreciendo $a_0 = 1.00$ ($\text{MLC} = 74.76$), aunque $a_0 \in [0.2, 0.5]$ resguarda la influencia de la muestra actual frente al mayor tamaño histórico.
 
 ## Conclusiones y recomendaciones
 
-<!-- Hallazgos principales y guía práctica, basada en la clasificación y en el cuadro comparativo teórico, para elegir entre los 5 métodos según la disponibilidad de información previa, existencia de datos históricos o presencia de parámetros de ruido. -->
+1. **No existe un método universalmente óptimo:** la selección de la distribución *a priori* debe responder al tipo de información previa disponible, a la presencia o ausencia de parámetros de ruido y a las propiedades matemáticas exigidas por el problema, más que a preferencias computacionales aisladas.
+2. **Separación entre métodos constructivos y calibradores:** cuando el objetivo es minimizar los supuestos subjetivos, el **Principio de Máxima Entropía (MEP)** y las **a priori de Referencia** deducen analíticamente la forma funcional de $f(\theta)$ (Kass & Wasserman, 1996); en cambio, **Quantile Matching** y **Moment Matching** calibran hiperparámetros dentro de una familia conjugada o flexible asumida de antemano (Azzolina et al., 2021).
+3. **Guía práctica de elección entre los cinco métodos:**
+   - Utilizar **A priori de Referencia (Bernardo & Berger)** en contextos sin consenso informativo previo y, especialmente, en modelos multiparamétricos con parámetros de ruido, donde garantiza invarianza por bloques y evita paradojas marginales (Robert, 2007).
+   - Utilizar **MEP** cuando se conocen únicamente restricciones parciales verificables —como soporte, cotas o momentos esperados— sin justificar una forma paramétrica subjetiva completa (Muñoz-Cobo et al., 2017).
+   - Utilizar **Power Priors** cuando existen muestras históricas comparables de estudios previos y se requiere regular explícitamente su influencia mediante $a_0 \in [0, 1]$ y análisis de sensibilidad con $\text{DIC}$ o $\text{MLC}$ (Ibrahim et al., 2015).
+   - Preferir **Quantile Matching** sobre **Moment Matching** cuando la información proviene de especialistas humanos o afecta escalas positivas asimétricas, pues los cuartiles resultan más intuitivos cognitivamente y preservan invarianza bajo transformaciones monótonas (Garthwaite et al., 2005). Reservar el emparejamiento de momentos para situaciones rápidas con familias conjugadas donde ya se dispone de medias y desviaciones estándar confiables (Gelman et al., 2014).
+4. **Imperativo del análisis de sensibilidad:** independientemente del método elegido, las aplicaciones confirman que con tamaños de muestra pequeños ($n \approx 10\text{--}15$) la *a priori* ejerce un peso determinante ($13\%$ a $42\%$ en los modelos conjugados evaluados o hasta $80\%$ efectivo en *Power Priors* sin descuento), por lo que todo informe bayesiano debe acompañar los estimadores puntuales bajo distintas funciones de pérdida con intervalos HPD y análisis de sensibilidad frente a $n$ o $a_0$.
 
 ## Limitaciones del estudio
 
-<!-- Datos simulados o supuestos, un solo ejercicio por método, información de expertos e históricos supuesta, y dependencia de la parametrización en algunos métodos (ej. MEP). -->
+- **Carácter simulado y unicidad de aplicación por método:** por el alcance metodológico de la investigación, cada método se ilustró en un único modelo paramétrico con conjuntos de datos simulados bajo parámetros verdaderos fijos (y con datos históricos o resúmenes de expertos simulados o supuestos), por lo que los valores numéricos de las aplicaciones no son comparables entre modelos ni constituyen evidencia empírica de campo.
+- **Sensibilidad a la parametrización y supuestos de familia:** métodos como el MEP y el emparejamiento de momentos carecen de invarianza ante transformaciones no lineales, mientras que *Quantile Matching* y *Moment Matching* dependen de la elección previa de la familia paramétrica y pueden subestimar la incertidumbre de las colas cuando existe exceso de confianza en la elicitación o se omite la incertidumbre de los hiperparámetros.
+- **Complejidad en modelos de alta dimensión:** aunque las aplicaciones cubrieron modelos uniparamétricos y biparamétricos resueltos mediante formas cerradas, integración numérica unidimensional (`integrate()`) y muestreo de rechazo o composición, la extensión de MEP con múltiples cotas, *Reference Priors* multiparamétricas generales o *Power Priors* jerárquicos a dimensiones superiores exige algoritmos MCMC especializados (como Gibbs o Hamiltonian Monte Carlo) y verificación rigurosa de convergencia.
 
 <!-- ═══════════════════════════ REFERENCIAS ═══════════════════════════════ -->
 
@@ -1605,9 +1964,13 @@ El análisis de sensibilidad confirma empíricamente las propiedades teóricas d
 \setlength{\parindent}{0em}
 \setlength{\leftskip}{0em}
 
+Azzolina, D., Berchialla, P., Gregori, D., & Baldi, I. (2021). Prior elicitation for use in clinical trial design and analysis: A literature review. *International Journal of Environmental Research and Public Health*, 18(4), 1833. https://doi.org/10.3390/ijerph18041833
+
 Boyd, S., & Vandenberghe, L. (2004). *Convex optimization*. Cambridge University Press.
 
 Dudík, M., Phillips, S. J., & Schapire, R. E. (2007). Maximum entropy density estimation with generalized regularization and an application to species distribution modeling. *Journal of Machine Learning Research*, 8, 1217–1260.
+
+Garthwaite, P. H., Kadane, J. B., & O'Hagan, A. (2005). Statistical methods for eliciting probability distributions. *Journal of the American Statistical Association*, 100(470), 680–701.
 
 Gelfand, I. M., & Fomin, S. V. (1963). *Calculus of variations* (R. A. Silverman, Trad.). Prentice-Hall.
 
@@ -1631,17 +1994,19 @@ Robert, C. P. (2007). *The Bayesian choice: From decision-theoretic foundations 
 
 ## Repositorio del proyecto y scripts en GitHub
 
-Todos los archivos reproducibles de esta investigación —incluido el documento fuente en R Markdown, los scripts computacionales independientes por modelo y las diapositivas de exposición— se encuentran alojados en el repositorio público de GitHub:
+Todos los archivos reproducibles de esta investigación —incluido el documento fuente en R Markdown, los cinco scripts computacionales independientes por modelo y las diapositivas de exposición— se encuentran alojados en el repositorio público de GitHub:
 
 - **Repositorio principal:** [https://github.com/jonnathan2023/prior_distributions_methods](https://github.com/jonnathan2023/prior_distributions_methods)
 - **Directorio de scripts en R (`comandos/`):** [https://github.com/jonnathan2023/prior_distributions_methods/tree/main/comandos](https://github.com/jonnathan2023/prior_distributions_methods/tree/main/comandos)
 
-A continuación se presentan los enlaces directos a los scripts desarrollados en el repositorio (el script correspondiente al Modelo 3 se añadirá al completarse su aplicación):
+A continuación se presentan los enlaces directos a los scripts desarrollados en el repositorio:
 
 - **Modelo 1 — Bernoulli (Emparejamiento de Momentos):**
   - [`comandos/modelo_1_bernoulli.R`](https://github.com/jonnathan2023/prior_distributions_methods/blob/main/comandos/modelo_1_bernoulli.R)
 - **Modelo 2 — Normal con varianza conocida (MEP):**
   - [`comandos/modelo_2_normal.R`](https://github.com/jonnathan2023/prior_distributions_methods/blob/main/comandos/modelo_2_normal.R)
+- **Modelo 3 — Exponencial (*Quantile Matching*):**
+  - [`comandos/modelo_3_exponencial.R`](https://github.com/jonnathan2023/prior_distributions_methods/blob/main/comandos/modelo_3_exponencial.R)
 - **Modelo 4 — Normal biparamétrico (*Reference Priors*):**
   - [`comandos/modelo_4_normal_biparametrico.R`](https://github.com/jonnathan2023/prior_distributions_methods/blob/main/comandos/modelo_4_normal_biparametrico.R)
 - **Modelo 5 — Gamma multiparamétrico (*Power Priors*):**

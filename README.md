@@ -26,21 +26,21 @@ El proyecto desarrolla el fundamento teórico, la clasificación taxonómica y l
 - [x] **Método 1 — Principio de Máxima Entropía (MEP):** cálculo variacional, problemas isoperimétricos, concavidad y condiciones KKT, ejemplos paso a paso (igualdad e inecuaciones) y evaluación de propiedades
 - [x] **Método 2 — *A priori* de Referencia (Bernardo & Berger):** información mutua KL esperada, coincidencia uniparamétrica con Jeffreys, separación interés–ruido en dos bloques $(\theta_1, \theta_2)$ y generalización por grupos ordenados y compactos $\Theta_n$
 - [x] **Método 3 — *A priori* de Potencia (*Power Priors*):** formulación con parámetro de descuento $a_0 \in [0, 1]$, extensión a $K_0$ estudios históricos, derivación cerrada en Bernoulli y Regresión Lineal Normal, criterios DIC/MLC y evaluación de propiedades
-- [ ] **Método 4 — Método de Cuantiles (*Quantile Matching*)**
+- [x] **Método 4 — Método de Cuantiles (*Quantile Matching*):** elicitación por bisección, sistema exacto ($k = d$) y mínimos cuadrados cuantílicos ($k > d$), invarianza monótona y evaluación de propiedades
 - [x] **Método 5 — Emparejamiento de Momentos (*Moment Matching*):** deducción cerrada para familias conjugadas (Beta, Gamma, Normal) y evaluación por propiedades
-- [ ] **Cuadro comparativo teórico**
+- [x] **Cuadro comparativo teórico**
 
 ### 2. Aplicaciones Prácticas en R (`comandos/` e informe)
 Implementación independiente de un método por modelo paramétrico (integración numérica con `integrate()`, Monte Carlo y muestreo de rechazo con tamaño de muestra fijo cuando corresponde):
 
 - [x] **Modelo 1 — Bernoulli** $y|\theta \sim \mathcal{B}(\theta)$ $\longrightarrow$ *Emparejamiento de Momentos*
 - [x] **Modelo 2 — Normal con varianza conocida** $y|\theta \sim \mathcal{N}(\theta, \sigma^2)$ $\longrightarrow$ *Principio de Máxima Entropía (MEP)*
-- [ ] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Método de Cuantiles*
+- [x] **Modelo 3 — Exponencial** $f(y|\theta) = \theta \exp\{-\theta y\}$ $\longrightarrow$ *Método de Cuantiles*
 - [x] **Modelo 4 — Normal biparamétrico** $y|(\mu, \sigma^2) \sim \mathcal{N}(\mu, \sigma^2)$ $\longrightarrow$ *A priori de Referencia (Bernardo & Berger)*
 - [x] **Modelo 5 — Gamma multiparamétrico (2 parámetros)** $y|(\alpha, \beta) \sim \mathcal{G}(\alpha, \beta)$ $\longrightarrow$ *A priori de Potencia*
 
 ### 3. Cierre y Compilación
-- [ ] **Síntesis de resultados, conclusiones, recomendaciones y limitaciones**
+- [x] **Síntesis de resultados, conclusiones, recomendaciones y limitaciones**
 - [x] **Compilación base en R Markdown / XeLaTeX** (`informe/informe_final.pdf`)
 
 ---
