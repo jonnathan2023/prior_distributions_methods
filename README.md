@@ -67,24 +67,12 @@ prior_distributions_methods/
 │   ├── modelo_4_normal_biparametrico.R                # Normal biparamétrico - Referencia
 │   └── modelo_5_gamma_multiparametrico.R            # Gamma multiparamétrico - Power Priors
 │
-├── presentacion/                                    # Diapositivas de exposición
-│   ├── presentacion_metodos_apriori.html
-│   └── logo.png
-│
-└── bibliografia/                                    # Referencias bibliográficas y apuntes del curso
-    ├── apuntes de clases.txt                        # Notación estricta y formulario del curso
-    ├── bayesian_data_analysis_gelman.pdf            # Gelman et al. (2014)
-    ├── prior_rules_kass&wasserman.pdf               # Kass & Wasserman (1996)
-    ├── The Bayesian Choice 2nd ed - C. Robert (2007).pdf  # Robert (2007)
-    ├── Maximum entropy/                             # Bibliografía específica de MEP y optimización
-    │   ├── entropy-19-00486-with-cover.pdf          # Muñoz-Cobo et al. (2017)
-    │   ├── Gelfand, Fomin - Calculus of Variations.pdf  # Gelfand & Fomin (1963)
-    │   ├── MEP_C_Dudik-etal_2007.pdf                # Dudík et al. (2007)
-    │   ├── MEP_C_W03-1018.pdf                       # Kazama & Tsujii (2003)
-    │   └── opti_bv_cvxbook.pdf                      # Boyd & Vandenberghe (2004)
-    └── Power priors/                                # Bibliografía específica de A priori de Potencia
-        └── Ibrahim_etal_2015_The_Power_Prior.pdf    # Ibrahim et al. (2015)
+└── presentacion/                                    # Diapositivas de exposición
+    ├── presentacion_metodos_apriori.html
+    └── logo.png
 ```
+
+> **Nota sobre bibliografía:** Por derechos de autor, los archivos PDF completos de libros y artículos consultados no se redistribuyen en la versión pública del repositorio; todas las citas y referencias completas se encuentran detalladas en `informe/informe_final.Rmd`.
 
 ---
 
