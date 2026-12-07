@@ -84,6 +84,6 @@ prior_distributions_methods/
 - **Docente:** Carlos López de Castilla Vásquez
 - **Grupo 1:**
   - Pedraza Laboriano, Jonnathan Jesús (20231505)
-  - Fuentes *(código pendiente)*
-  - Castillo *(código pendiente)*
-  - Ríos *(código pendiente)*
+  - Fuentes Bueno, Fiorella (20230395)
+  - Castillo Ruiz, Mauricio Gabriel (20230384)
+  - Ríos Vera, Sebastián (20211828)

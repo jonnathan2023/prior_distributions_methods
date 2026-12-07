@@ -54,9 +54,9 @@ knitr::opts_chunk$set(
 \textbf{Integrante} & \textbf{Código} \\
 \midrule
 Pedraza Laboriano, Jonnathan Jesús & 20231505 \\
-Fuentes & IDcode \\
-Castillo & IDcode \\
-Ríos & IDcode \\
+Fuentes Bueno, Fiorella & 20230395 \\
+Castillo Ruiz, Mauricio Gabriel & 20230384 \\
+Ríos Vera, Sebastián & 20211828 \\
 \bottomrule
 \end{tabular}}
 
